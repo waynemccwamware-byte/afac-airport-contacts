@@ -99,37 +99,44 @@ label input,label select{margin-top:3px;color:var(--text)}
 .try button{font-size:13px;min-height:36px;padding:3px 10px}
 .step .ml{border-color:var(--amber);color:var(--amber);font-weight:600}
 /* Email AFAC pop-up */
-#mail{width:min(720px,calc(100vw - 16px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;padding:0 14px 14px;background:var(--panel);color:var(--text);border:1px solid var(--hi);border-radius:10px;box-shadow:0 20px 60px #000a}
+#mail{width:min(1100px,calc(100vw - 16px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;padding:0 14px 14px;background:var(--panel);color:var(--text);border:1px solid var(--hi);border-radius:10px;box-shadow:0 20px 60px #000a}
 #mail::backdrop{background:#000a}
 #mail .mh{position:sticky;top:0;z-index:2;background:var(--panel);display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 -14px;padding:6px 6px 6px 14px;border-bottom:1px solid var(--bezel)}
 #mail h2{font-size:17px;font-weight:600;margin:0}
-#mail fieldset{border:0;margin:14px 0 0;padding:0}
+#mail fieldset{border:0;margin:10px 0 0;padding:0}
 #mail legend{font-size:15px;font-weight:600;color:var(--amber);padding:0;margin-bottom:6px}
 #mail h3{font-size:14.5px;margin:12px 0 0;border-top:1px solid var(--bezel);padding-top:8px}#mail h4{font-size:13px;color:var(--muted);font-weight:500;margin:6px 0 2px}
 #mail button,#mail .go{font:inherit;color:inherit;cursor:pointer;min-height:40px;border-radius:6px;border:1px solid var(--hi);background:transparent;padding:6px 14px;display:inline-flex;align-items:center;text-decoration:none}
 #mail button:hover{border-color:var(--teal)}#mail #m-x{border:0;font-size:22px;width:44px;justify-content:center;padding:0;color:var(--muted)}
 #mail .go{background:var(--amber);border-color:var(--amber);color:#10141a;font-weight:600}#mail .go.dis{opacity:.4;cursor:not-allowed}
-.mg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mg .w{grid-column:1/-1}
-#mail textarea{font:inherit;font-size:16px;color:var(--text);width:100%;margin-top:3px;background:var(--bg);border:1px solid var(--hi);border-radius:6px;padding:8px 10px;resize:vertical}
+.cols{display:grid;gap:0 24px}.two{display:grid;grid-template-columns:auto 1fr;gap:0 18px}
+/* 12 columns; pairs stay together on a phone too */
+.mg{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;align-items:start}.mg>*{grid-column:span 12}.mg .c4{grid-column:span 4}.mg .c6{grid-column:span 6}.mg .c8{grid-column:span 8}
+#m-ldate,.nx #m-lnext,#m-lpax{grid-column:span 7}#m-ltime,#m-lorg{grid-column:span 5}.nx #m-lpax{grid-column:span 12}
+.fp #m-lowner,.fp #m-ldate,.hu #m-lhum,.hu #m-lorg{grid-column:span 6}
+.mg label>span:first-child{white-space:nowrap}.mg .ck>span{white-space:normal!important}.mg input{padding:8px 7px}.hu #m-lhum{align-self:end}.cpy{display:flex;align-items:center;gap:6px}#mail .cpy button{padding:6px 10px}#mail legend small{font-weight:400}
+.cks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:0 12px;align-items:start}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#mail #m-pv .bd{max-height:max(240px,calc(100dvh - 560px))}
+.nx #m-ldate,.nx #m-lnext{grid-column:span 5}.nx #m-ltime{grid-column:span 2}.nx #m-lpax{grid-column:span 7}}
 #mail .ck{display:flex;gap:10px;align-items:center;min-height:44px;padding:4px 0;font-size:14px;color:var(--text);cursor:pointer}#mail .ck b{font-weight:600}
 #mail .ck input{flex:none;width:20px;height:20px;min-height:0;margin:0;accent-color:var(--amber)}
 #mail small,#mail .sub{color:var(--muted);font-size:13px}#mail .em{font-size:13px;overflow-wrap:anywhere}
 .datef{display:flex;align-items:stretch;margin-top:3px}.datef>input{flex:1;color:var(--text);border-radius:6px 0 0 6px}.datef .bad{border-color:var(--bad)}
 .cal{position:relative;flex:none;display:flex;align-items:center;justify-content:center;width:44px;border:1px solid var(--hi);border-left:0;border-radius:0 6px 6px 0;color:var(--amber);overflow:hidden}.cal:hover{background:#f5a6231f}.cal svg{width:18px;height:18px}
 .cal input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;margin:0}
-.dh{display:block;min-height:19px;margin-top:2px}#mail .dh.no{color:var(--bad)}
-#m-pv{background:var(--bg);border:1px solid var(--bezel);border-radius:6px;padding:2px 12px 12px}#m-pv p{margin:8px 0}#m-pv .bd{white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid var(--bezel);padding-top:10px;max-height:340px;overflow:auto}
+.dh{display:block;margin-top:2px}.dh:empty{display:none}#mail .dh{color:var(--bad)}
+#m-pv{background:var(--bg);border:1px solid var(--bezel);border-radius:6px;padding:2px 12px 12px}#m-pv p{margin:8px 0}#m-pv .bd{white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid var(--bezel);padding-top:10px;max-height:210px;overflow:auto}
 #mail mark{background:var(--amber);color:#1a1200;font-weight:600;border-radius:2px;padding:0 2px}
 /* reminders: the suite's inverted amber notice */
 #m-warn{list-style:none;margin:0;padding:0}#m-warn li,#m-att{margin:8px 0;padding:8px 12px;border-radius:8px;background:var(--amber);color:#1a1200;font-size:13.5px;line-height:1.45}
-#m-att ul{margin:4px 0 0;padding-left:18px}#m-att button{border-color:#1a1200!important;min-height:36px;margin:4px 0 0 4px;padding:3px 10px}#m-warn b,#m-att b{font-weight:700}
+#m-att button{border-color:#1a1200!important;min-height:36px;margin:4px 0 0 4px;padding:3px 10px}#m-warn b,#m-att b{font-weight:700}
 .sc{overflow-y:auto;border-bottom:1px solid var(--bezel);padding-right:8px;scrollbar-width:thin}
 .log{border-top:1px solid var(--bezel);padding:8px 0;display:flex;gap:10px;justify-content:space-between;align-items:center;font-size:13.5px}
 .fine,footer{color:var(--muted);font-size:13px;max-width:80ch}
 footer{margin:16px auto 0;border-top:1px solid var(--bezel);padding-top:10px}
 #say{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ok);color:#0b2417;font-weight:600;padding:10px 16px;border-radius:8px;max-width:90vw}
 [hidden]{display:none!important}
-@media(max-width:560px){body{padding-top:20px}}@media(max-width:760px){.row .rep{text-align:left}.row .acts{justify-content:flex-start}.row{grid-template-columns:1fr}.mg{grid-template-columns:1fr}form{grid-template-columns:1fr}.step{padding:10px}}
+@media(max-width:560px){body{padding-top:20px}}@media(max-width:760px){.row .rep{text-align:left}.row .acts{justify-content:flex-start}.row{grid-template-columns:1fr}form{grid-template-columns:1fr}.step{padding:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <!-- GGP-FOOTER-CSS START --><!-- GGP-FOOTER-CSS END -->
@@ -138,7 +145,7 @@ footer{margin:16px auto 0;border-top:1px solid var(--bezel);padding-top:10px}
 <div class="rig">
 <div class="ggp-nav-row"><nav id="ggpNav" class="ggp-nav" data-ggp-nav="home" aria-label="GeezerGeek Pilot apps"></nav>
 <div class="ggp-lang-switch" role="group" aria-label="Language / Idioma"><button type="button" data-ggp-lang="en" lang="en">English</button><button type="button" data-ggp-lang="es" lang="es">Español</button></div></div>
-<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.10.2</span></div>
+<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.11</span></div>
 <div class="purpose"><p class="why" data-s="why"></p><div class="pb"><button type="button" id="share"></button><button type="button" id="refresh"></button></div></div>
 <p class="hold" id="hold" hidden></p>
 <section class="step"><h2><span class="num">1</span><span data-s="find"></span></h2>

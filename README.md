@@ -9,6 +9,7 @@ Netlify publishes `site/` and `netlify/functions/` from `main` on every push. Sh
 - Env var `ADMIN_KEY` (secret): admin link `/#admin=<key>` shows Remove, Restore and Pause posting.
 
 ## Versions
+- v1.7 (28-Dec-2026): caution, without blocking, when a new contact is someone AFAC already lists at that airport; the sticky note shows the post AFAC lists.
 - v1.6 (28-Dec-2026): Recent notes, newest first, shows at most 10 (fewer on a small screen); older ones scroll inside the list.
 - v1.5 (28-Dec-2026): Refresh page button, right of Share this app: reloads the app and the latest notes, on the same airport.
 - v1.4 (28-Dec-2026): "Add an inspector" is its own choice in the correction form. It is stored as a new contact with the post Inspector, so the server is unchanged.

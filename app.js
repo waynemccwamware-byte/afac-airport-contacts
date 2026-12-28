@@ -9,7 +9,7 @@ fine:'Notes appear right away after automatic checks. No person, and not AFAC, h
 src:'Official data: AFAC, Directorio de Autoridades Aeronáuticas, 02-May-2025. ICAO codes: OurAirports.',share:'Share this app',refresh:'Refresh page',copied:'Link copied',
 roles:{c:'Comandante',a:'Acting comandante (encargado)',g:'Comandante General',t:'Comandante T-I',i:'Inspector',n:'Post not stated'},
 official:'AFAC listing',asof:'page dated',nodate:'page date not legible',office:'Office phone',ext:'Cisco ext.',noph:'No phone listed',noem:'No email listed',region:'AFAC region',insp:'Inspectors',
-noteFor:{new:'New {r}',edit:'Correction',gone:'No longer here',office:'Office phone'},instead:'AFAC lists {n}',was:'AFAC lists: ',by:'Pilot-reported {d}, unconfirmed',conf:'Pilot-reported {d}',
+noteFor:{new:'New {r}',edit:'Correction',gone:'No longer here',office:'Office phone'},instead:'AFAC lists {n}',was:'AFAC lists: ',as:'AFAC lists this person as {r}',asq:'AFAC already lists this person as {r}. You can still post it.',by:'Pilot-reported {d}, unconfirmed',conf:'Pilot-reported {d}',
 yes:'Worked',no:"Didn't work",rep0:'No reports yet',w1:'Worked for 1 pilot',wn:'Worked for {n} pilots',x1:"Didn't work for 1 pilot",xn:"Didn't work for {n} pilots",saving:'Saving…',saved:'Saved',hid:"Didn't work for several pilots: {t}",undo:'Remove',undoQ:'Remove this note?',see:'See note',noted:'See sticky note above',
 ok:{name:'Name looks reasonable',email:'Email is a valid AFAC address',phone:'Phone is a valid Mexican number'},need:'Fill in {x}.',needs:{new:'a name',insp:'a name',edit:'at least one correction',gone:'who has left',office:'a phone number'},
 accent:'Accent removed: {0} becomes {1}',near:'Name says "{0}" but the email says "{1}": one may be misspelled',far:'Email does not resemble the name',area:'Area code {0}, but the office line is {1}',
@@ -27,7 +27,7 @@ fine:'Las notas aparecen de inmediato tras una revisión automática. No las ha 
 src:'Datos oficiales: AFAC, Directorio de Autoridades Aeronáuticas, 02-may-2025. Códigos OACI: OurAirports.',share:'Compartir esta app',refresh:'Actualizar página',copied:'Enlace copiado',
 roles:{c:'Comandante',a:'Encargado de la comandancia',g:'Comandante General',t:'Comandante T-I',i:'Inspector',n:'Puesto no indicado'},
 official:'Directorio AFAC',asof:'página con fecha',nodate:'fecha de página ilegible',office:'Teléfono de oficina',ext:'Ext. Cisco',noph:'Sin teléfono en la lista',noem:'Sin correo en la lista',region:'Región AFAC',insp:'Inspectores',
-noteFor:{new:'Nuevo: {r}',edit:'Corrección',gone:'Ya no está aquí',office:'Teléfono de oficina'},instead:'La AFAC indica a {n}',was:'La AFAC indica: ',by:'Reportado por un piloto el {d}, sin confirmar',conf:'Reportado por un piloto el {d}',
+noteFor:{new:'Nuevo: {r}',edit:'Corrección',gone:'Ya no está aquí',office:'Teléfono de oficina'},instead:'La AFAC indica a {n}',was:'La AFAC indica: ',as:'La AFAC indica a esta persona como {r}',asq:'La AFAC ya indica a esta persona como {r}. Aun así puedes publicarlo.',by:'Reportado por un piloto el {d}, sin confirmar',conf:'Reportado por un piloto el {d}',
 yes:'Funcionó',no:'No funcionó',rep0:'Sin reportes aún',w1:'Funcionó para 1 piloto',wn:'Funcionó para {n} pilotos',x1:'No funcionó para 1 piloto',xn:'No funcionó para {n} pilotos',saving:'Guardando…',saved:'Guardado',hid:'No funcionó para varios pilotos: {t}',undo:'Quitar',undoQ:'¿Quitar esta nota?',see:'Ver nota',noted:'Ve la nota adhesiva arriba',
 ok:{name:'El nombre parece razonable',email:'El correo es una dirección válida de la AFAC',phone:'El teléfono es un número mexicano válido'},need:'Falta {x}.',needs:{new:'el nombre',insp:'el nombre',edit:'al menos una corrección',gone:'quién ya no está',office:'el teléfono'},
 accent:'Se quitó el acento: {0} queda como {1}',near:'El nombre dice "{0}" pero el correo dice "{1}": uno puede estar mal escrito',far:'El correo no se parece al nombre',area:'Clave lada {0}, pero la oficina usa {1}',
@@ -67,11 +67,14 @@ const vb=id=>`<div class="vote"><div class="acts"><button type="button" data-v="
 const mail=e=>`<a class="em" href="mailto:${E(e)}">${E(e)}</a>`,tel=p=>`<a class="ph" href="tel:${E(p.replace(/ /g,''))}">${E(p)}</a>`;
 const flagText=f=>fill(L[f[0]]||'',f.slice(1));
 const headOf=n=>{const r=L.roles[n.role]||'';return n.kind==='new'?fill(L.noteFor.new,{r:es?r:r.charAt(0).toLowerCase()+r.slice(1)}):L.noteFor[n.kind]};
+// a "new" contact AFAC already lists at this airport: same email, or same name without titles
+const key=s=>nameWords(s).join(' '),listed=(a,n)=>n.kind==='new'?a.w.find(w=>w[1]!=='n'&&(n.email&&w[2]===n.email||n.name&&key(w[0])===key(n.name))):null;
 function noteHTML(n){
   const a=of(n.a),w=n.who?a.w.find(x=>x[0]===n.who):null,cs=a.w.filter(x=>x[1]!=='i'&&x[1]!=='n');let b='';
   if(n.name)b+=`<div class="who">${E(n.name)}</div>`;else if(n.who)b+=`<div class="who">${n.kind==='gone'?'<s>'+E(n.who)+'</s>':E(n.who)}</div>`;
   if(n.email)b+=`<div>${mail(n.email)}</div>`;if(n.phone)b+=`<div>${tel(n.phone)}</div>`;
   if(n.kind==='new'&&'ca'.includes(n.role)&&cs.length)b+=`<div class="meta">${E(fill(L.instead,{n:cs.map(x=>x[0]+(x[1]==='a'?' (encargado)':'')).join(', ')}))}</div>`;
+  const la=listed(a,n);if(la)b+=`<div class="meta">${E(fill(L.as,{r:L.roles[la[1]]}))}</div>`;
   if(n.kind==='edit'&&w)b+=`<div class="meta">${L.was}${E([n.name?w[0]:'',n.email?w[2]||L.noem:'',n.phone?a.t[0]||L.noph:''].filter(Boolean).join(', '))}</div>`;
   if(n.flags.length)b+='<ul>'+n.flags.map(f=>`<li>${E(flagText(f))}</li>`).join('')+'</ul>';
   const[y,x]=cnt(n.id);
@@ -80,7 +83,7 @@ function noteHTML(n){
   return x>=3&&x>y?`<details class="many"><summary>${E(fill(L.hid,{t:headOf(n)}))}</summary>${h}</details>`:h;
 }
 function rowHTML(w){
-  const a=A(),has=notes.some(n=>n.a===a.id&&(n.who===w[0]||(n.kind==='new'&&'ca'.includes(n.role)&&'ac'.includes(w[1]))));
+  const a=A(),has=notes.some(n=>n.a===a.id&&(n.who===w[0]||listed(a,n)===w||(n.kind==='new'&&'ca'.includes(n.role)&&'ac'.includes(w[1]))));
   return `<div class="row"><div class="l"><b>${E(w[0])}</b> ${w[1]!=='i'?`<span class="role">${L.roles[w[1]]}</span>`:''}<br>${w[2]?mail(w[2]):`<span class="role">${L.noem}</span>`}${has?`<div class="tag">${L.noted}</div>`:''}</div>${w[2]?vb('o:'+a.id+':'+w[2]):''}</div>`;
 }
 function card(){
@@ -158,6 +161,7 @@ function check(){
   const add=(c,t)=>out.push(`<li class="${c}">${E(t)}</li>`);
   for(const key of['name','email','phone']){const x=r.parts[key];if(!x.v)continue;x.bad.forEach(b=>add('no',fill(L[b[0]],b.slice(1))));if(!x.bad.length){if(!x.flag.length||x.flag[0][0]!=='far')add('ok',L.ok[key]+(key==='phone'?': '+x.v:''));x.flag.forEach(f=>add('fl',flagText(f)))}}
   if(r.err==='need'&&(r.parts.name.v||r.parts.email.v||r.parts.phone.v))add('no',fill(L.need,{x:L.needs[k]}));
+  const la=!r.err&&listed(a,r.note);if(la)add('fl',fill(L.asq,{r:L.roles[la[1]]}));
   if(r.err==='dup'||r.err==='dupn')add('no',L[r.err]);
   $('res').innerHTML=out.join('');ready=r.err?null:r.note;$('post').disabled=!ready||paused||busy;
 }

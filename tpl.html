@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AFAC Airport Contacts</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#10141a">
+<meta name="description" content="Unofficial AFAC contacts for Mexican airports, with corrections from pilots. Contactos AFAC no oficiales, con correcciones de pilotos.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AFAC Airport Contacts / Contactos AFAC">
+<meta property="og:description" content="Unofficial AFAC contacts for Mexican airports, with corrections from pilots. English | Español">
+<meta property="og:url" content="https://afac-airport-contacts.netlify.app/">
+<meta property="og:image" content="https://afac-airport-contacts.netlify.app/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icons/icon-192.png" type="image/png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="AFAC Contacts">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg-deep:#10141a;--bg-panel:#1b222c;--amber-dim:#7a5a1e;--text-primary:#e7e4dc;--text-muted:#9aa2b0;--bg:#10141a;--panel:#1b222c;--bezel:#2a323f;--hi:#3a4454;--amber:#f5a623;--text:#e7e4dc;--muted:#9aa2b0;--teal:#4db8b0;--bad:#f08a7c;--ok:#5fd39a;--note:#ffe27a;--ink:#2b2408}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#171d26 0,var(--bg) 60%);color:var(--text);font:14px/1.5 'IBM Plex Sans',system-ui,sans-serif;padding:6px 16px 40px;overflow-x:clip}
+.rig{max-width:1100px;margin:auto}
+.mono,.em,.ph{font-family:'IBM Plex Mono',ui-monospace,monospace}
+a{color:var(--teal);text-underline-offset:3px}
+.step button,.purpose button,input,select{font:inherit;color:inherit}
+input,select{width:100%;min-height:44px;font-size:16px;background:var(--bg);border:1px solid var(--hi);border-radius:6px;padding:8px 10px}
+.step button,.purpose button{cursor:pointer;min-height:40px;border-radius:6px;border:1px solid var(--hi);background:transparent;padding:6px 14px}
+.step button:hover,.purpose button:hover{border-color:var(--teal)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.step .go{background:var(--amber);color:#10141a;border-color:var(--amber);font-weight:600}
+.go:disabled{opacity:.4;cursor:not-allowed}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+h1{font-size:19px;margin:0;font-weight:600}
+.ver{color:var(--muted);font-size:12px;white-space:nowrap}
+.why{color:var(--teal);margin:4px 0 12px;max-width:78ch}
+.step{background:var(--panel);border:1px solid var(--hi);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.step>h2{font-size:15px;font-weight:600;margin:0 0 8px;display:flex;gap:8px;align-items:center}
+.num{flex:none;width:22px;height:22px;border:1.5px solid var(--amber);border-radius:50%;color:var(--amber);font:500 12px/19px 'IBM Plex Mono',monospace;text-align:center}
+.pick{position:relative;max-width:460px}
+.pick input{padding-right:44px}
+.step #x{position:absolute;right:4px;top:2px;width:40px;min-height:40px;border:0;color:var(--muted);font-size:20px;padding:0}
+#list{position:absolute;z-index:50;left:0;right:0;top:calc(100% + 3px);margin:0;padding:4px 0;list-style:none;max-height:min(340px,50vh);overflow:auto;overscroll-behavior:contain;background:var(--panel);border:1px solid var(--hi);border-radius:8px;box-shadow:0 10px 28px #0008}
+#list li{display:grid;grid-template-columns:50px 1fr auto;gap:0 10px;align-items:center;min-height:44px;padding:5px 12px;cursor:pointer}
+#list li.on,#list li:hover{background:#f5a62322}
+#list .mono{color:var(--amber);font-weight:600;font-size:13px}
+#list small{display:block;color:var(--muted);font-size:12.5px}
+#list .nil{display:block;color:var(--muted)}
+.purpose{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;align-items:center;margin-bottom:8px}
+.why{margin:4px 0!important}
+.hold{color:var(--amber);margin:0 0 8px}
+.many{max-width:440px;border:1px dashed #8a7424;border-radius:6px;padding:0 10px}
+.pin{background:var(--note);color:var(--ink);font-size:12px;font-weight:600;padding:0 6px;border-radius:2px;transform:rotate(-3deg)}
+.head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between}
+.head h2{font-size:22px;line-height:1.15;margin:0;font-weight:600}
+.sub{color:var(--muted);font-size:13px}
+/* sticky notes */
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;margin:16px 4px 20px;align-items:start}
+.notes:empty{display:none}
+.note{position:relative;max-width:440px;background:linear-gradient(175deg,#fff0a3,var(--note) 60%,#f9d75d);color:var(--ink);padding:22px 16px 12px;transform:rotate(-.8deg);box-shadow:0 1px 1px #0006,0 14px 18px -8px #000b;border-radius:1px 1px 22px 2px/1px 1px 6px 2px}
+.note:nth-child(even){transform:rotate(.7deg)}
+.note::before{content:"";position:absolute;top:-9px;left:50%;width:86px;height:20px;margin-left:-43px;background:#fff8;transform:rotate(1.5deg);box-shadow:0 1px 2px #0003}
+.note b.t{display:block;font:700 18px/1.25 Kalam,cursive}
+.note .who{font-weight:600;font-size:16px;margin-top:4px}
+.note a{color:#0b4a6b}
+.note .meta{font-size:13px;color:#5b4d14;margin-top:6px}
+.note ul{margin:6px 0 0;padding-left:18px;font-size:13px}
+.step .note button{border-color:#8a7424;min-height:40px;padding:4px 10px;font-size:13px}
+.step .note button:hover{background:#0001}
+.step .note button[aria-pressed=true]{background:#2b2408;color:var(--note)}
+.note.off{filter:saturate(.35);opacity:.75}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.em,.ph{font-size:13.5px;overflow-wrap:anywhere}
+.off1 h3,h3{font-size:13.5px;margin:14px 0 4px;font-weight:600}
+.row{border-top:1px solid var(--bezel);padding:8px 0;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.row .l b{font-weight:600}
+.role{color:var(--muted);font-size:13px}
+.row .acts{margin:0;flex-wrap:nowrap}
+.step .row button{padding:4px 10px;font-size:13px;color:var(--muted)}
+.step .row button[aria-pressed=true]{color:var(--bg);background:var(--teal);border-color:var(--teal)}
+.tag{font-size:13px;color:var(--note)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:13.5px}
+summary::before{content:"▶";color:var(--amber);font-size:11px;margin-right:8px}
+details[open]>summary::before{content:"▼"}
+form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+form .w{grid-column:1/-1}
+label{font-size:13px;color:var(--muted);display:block}
+label input,label select{margin-top:3px;color:var(--text)}
+#res{list-style:none;margin:0;padding:0;font-size:13.5px}
+#res li{padding:2px 0 2px 22px;position:relative}
+#res li::before{position:absolute;left:2px;font-weight:700}
+#res .ok::before{content:"✓";color:var(--ok)}#res .fl::before{content:"!";color:var(--amber)}#res .no::before{content:"✕";color:var(--bad)}
+#res .no{color:var(--bad)}
+.try{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.try button{font-size:13px;min-height:36px;padding:3px 10px}
+.log{border-top:1px solid var(--bezel);padding:8px 0;display:flex;gap:10px;justify-content:space-between;align-items:center;font-size:13.5px}
+.fine,footer{color:var(--muted);font-size:13px;max-width:80ch}
+footer{margin:16px auto 0;border-top:1px solid var(--bezel);padding-top:10px}
+#say{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ok);color:#0b2417;font-weight:600;padding:10px 16px;border-radius:8px;max-width:90vw}
+[hidden]{display:none!important}
+@media(max-width:560px){body{padding-top:20px}}@media(max-width:760px){.row{grid-template-columns:1fr}form{grid-template-columns:1fr}.step{padding:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<!-- GGP-FOOTER-CSS START --><!-- GGP-FOOTER-CSS END -->
+</head>
+<body>
+<div class="rig">
+<div class="ggp-nav-row"><nav id="ggpNav" class="ggp-nav" data-ggp-nav="home" aria-label="GeezerGeek Pilot apps"></nav>
+<div class="ggp-lang-switch" role="group" aria-label="Language / Idioma"><button type="button" data-ggp-lang="en" lang="en">English</button><button type="button" data-ggp-lang="es" lang="es">Español</button></div></div>
+<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.0</span></div>
+<div class="purpose"><p class="why" data-s="why"></p><button type="button" id="share"></button></div>
+<p class="hold" id="hold" hidden></p>
+<section class="step"><h2><span class="num">1</span><span data-s="find"></span></h2>
+<div class="pick"><input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-1p-ignore data-bwignore data-lpignore="true" data-form-type="other"><button id="x" type="button" tabindex="-1">×</button><ul id="list" role="listbox" hidden></ul></div></section>
+<section class="step" id="card"></section>
+<section class="step" id="fix"><h2><span class="num">2</span><span><span data-s="fix"></span>: <span id="at"></span></span></h2>
+<form id="f" autocomplete="off">
+<label class="w"><span data-s="kind"></span><select id="kind"></select></label>
+<label class="w" id="lp"><span data-s="person"></span><select id="person"></select></label>
+<label class="w" id="lr"><span data-s="role"></span><select id="role"></select></label>
+<label class="w" id="ln"><span id="nl"></span><input id="name" maxlength="90"></label>
+<label id="le"><span data-s="email"></span><input id="email" inputmode="email" maxlength="80" autocapitalize="off" spellcheck="false" placeholder="nombre.apellido@afac.gob.mx"></label>
+<label id="lh"><span data-s="phone"></span><input id="phone" inputmode="tel" maxlength="24"></label>
+<ul id="res" class="w" aria-live="polite"></ul>
+<div class="w acts"><button class="go" id="post"></button><button type="button" id="clear" data-s="clear"></button></div>
+<label class="w" style="position:absolute;left:-9999px" aria-hidden="true">Website<input id="site2" tabindex="-1"></label>
+</form></section>
+<section class="step"><h2><span class="num">3</span><span data-s="recent"></span></h2><div id="log"></div></section>
+<p class="fine" data-s="fine"></p>
+<p class="fine" data-s="src"></p>
+<!-- GGP-FOOTER START --><!-- GGP-FOOTER END -->
+</div><div id="say" role="status" hidden></div>
+<script>
+/*CHECKS*/
+</script>
+<script>
+{
+const DATA=/*DATA*/;
+const S={en:{
+title:'AFAC Airport Contacts',why:"Purpose: reach the right AFAC office at any Mexican airport. AFAC's own listing stays as published; pilots' corrections go on top as sticky notes.",
+find:'Find an airport',search:'Airport, ICAO, code or person',none:'No match.',fix:'Post a correction',kind:'What are you reporting?',
+k:{new:'Someone else holds this post',edit:'Fix the name, email or phone of someone listed',gone:'Someone listed has left',office:'Office phone number'},
+person:'Who?',role:'Post',name:'Name',nameFix:'Correct name (only if it changes)',email:'Email (@afac.gob.mx)',phone:'Office phone (10 digits)',clear:'Clear',
+try:'Test the checks:',tr:['Look-alike email','Impossible phone','Good entry'],recent:'Recent notes',
+post:'Post it',
+fine:'Preview: notes and votes you add are saved only in this browser. Notes are posted by pilots after automatic checks and are not verified by a person or by AFAC. Please post office contacts only, no personal cell numbers.',
+src:'Official data: AFAC, Directorio de Autoridades Aeronáuticas, 02-May-2025. ICAO codes: OurAirports.',all:'All Apps',
+roles:{c:'Comandante',a:'Acting comandante (encargado)',g:'Comandante General',t:'Comandante T-I',i:'Inspector',n:'Post not stated'},
+official:'AFAC listing',asof:'page dated',nodate:'page date not legible',office:'Office phone',ext:'Cisco ext.',noph:'No phone listed',noem:'No email listed',region:'AFAC region',insp:'Inspectors',
+noteFor:{new:'New {r}',edit:'Correction',gone:'No longer here',office:'Office phone'},instead:'AFAC lists {n}',was:'AFAC lists: ',by:'Pilot-reported {d}, unconfirmed',conf:'Pilot-reported {d}, worked for {n}',
+yes:'Worked',no:"Didn't work",hid:'Several pilots say this did not work.',undo:'Remove',undoQ:'Remove this note?',keep:'Keep',see:'See note',noted:'See sticky note above',
+ok:{name:'Name looks reasonable',email:'Email is a valid AFAC address',phone:'Phone is a valid Mexican number'},need:'Fill in {x}.',needs:{new:'a name',edit:'at least one correction',gone:'who has left',office:'a phone number'},
+accent:'Accent removed: {0} becomes {1}',near:'Name says "{0}" but the email says "{1}": one may be misspelled',far:'Email does not resemble the name',area:'Area code {0}, but the office line is {1}',
+nameChars:'Name has numbers or symbols in it.',nameShort:'Give a first and last name.',nameOdd:'That does not look like a real name.',
+emailForm:'That is not a complete email address.',emailLook:'{0} is a look-alike, not afac.gob.mx.',emailDomain:'Only @afac.gob.mx addresses are accepted, not {0}.',
+phoneChars:'Phone has letters or symbols in it.',phoneLen:'A Mexican number has 10 digits; this has {0}.',phoneOdd:'That is not a possible Mexican number.',
+dup:'AFAC already lists exactly that.',dupn:'That is already on a sticky note. Tap "Worked" on it instead.',rate:'That is 5 notes in 10 minutes. Please wait a bit.',posted:'Posted as a sticky note',pil:['1 pilot','{n} pilots'],nolog:'No notes yet.',reads:'as typed'
+},es:{
+title:'Contactos AFAC por aeropuerto',why:'Propósito: contactar a la oficina correcta de la AFAC en cualquier aeropuerto de México. El directorio de la AFAC se conserva como fue publicado; las correcciones de los pilotos van encima como notas adhesivas.',
+find:'Buscar aeropuerto',search:'Aeropuerto, OACI, código o persona',none:'Sin resultados.',fix:'Publicar una corrección',kind:'¿Qué desea reportar?',
+k:{new:'Otra persona ocupa el puesto',edit:'Corregir nombre, correo o teléfono de alguien en la lista',gone:'Alguien en la lista ya no está',office:'Teléfono de la oficina'},
+person:'¿Quién?',role:'Puesto',name:'Nombre',nameFix:'Nombre correcto (solo si cambia)',email:'Correo (@afac.gob.mx)',phone:'Teléfono de oficina (10 dígitos)',clear:'Borrar',
+try:'Probar los filtros:',tr:['Correo imitado','Teléfono imposible','Dato válido'],recent:'Notas recientes',
+post:'Publicar',
+fine:'Vista previa: las notas y votos que agregue se guardan solo en este navegador. Las notas las publican pilotos tras una revisión automática; no las verifica una persona ni la AFAC. Publique solo contactos de oficina, no celulares personales.',
+src:'Datos oficiales: AFAC, Directorio de Autoridades Aeronáuticas, 02-May-2025. Códigos OACI: OurAirports.',all:'Todas las apps',
+roles:{c:'Comandante',a:'Encargado de la comandancia',g:'Comandante General',t:'Comandante T-I',i:'Inspector',n:'Puesto no indicado'},
+official:'Directorio AFAC',asof:'página con fecha',nodate:'fecha de página ilegible',office:'Teléfono de oficina',ext:'Ext. Cisco',noph:'Sin teléfono en la lista',noem:'Sin correo en la lista',region:'Región AFAC',insp:'Inspectores',
+noteFor:{new:'Nuevo: {r}',edit:'Corrección',gone:'Ya no está aquí',office:'Teléfono de oficina'},instead:'La AFAC indica a {n}',was:'La AFAC indica: ',by:'Reportado por un piloto el {d}, sin confirmar',conf:'Reportado por un piloto el {d}, funcionó para {n}',
+yes:'Funcionó',no:'No funcionó',hid:'Varios pilotos dicen que no funcionó.',undo:'Quitar',undoQ:'¿Quitar esta nota?',keep:'Conservar',see:'Ver nota',noted:'Vea la nota adhesiva arriba',
+ok:{name:'El nombre parece razonable',email:'El correo es una dirección válida de la AFAC',phone:'El teléfono es un número mexicano válido'},need:'Falta {x}.',needs:{new:'el nombre',edit:'al menos una corrección',gone:'quién ya no está',office:'el teléfono'},
+accent:'Se quitó el acento: {0} queda como {1}',near:'El nombre dice "{0}" pero el correo dice "{1}": uno puede estar mal escrito',far:'El correo no se parece al nombre',area:'Clave lada {0}, pero la oficina usa {1}',
+nameChars:'El nombre contiene números o símbolos.',nameShort:'Escriba nombre y apellido.',nameOdd:'No parece un nombre real.',
+emailForm:'No es una dirección de correo completa.',emailLook:'{0} es una imitación, no es afac.gob.mx.',emailDomain:'Solo se aceptan correos @afac.gob.mx, no {0}.',
+phoneChars:'El teléfono contiene letras o símbolos.',phoneLen:'Un número mexicano tiene 10 dígitos; este tiene {0}.',phoneOdd:'No es un número mexicano posible.',
+dup:'La AFAC ya indica exactamente eso.',dupn:'Ya está en una nota adhesiva. Toque "Funcionó" en ella.',rate:'Son 5 notas en 10 minutos. Espere un poco.',posted:'Publicado como nota adhesiva',pil:['1 piloto','{n} pilotos'],nolog:'Aún no hay notas.',reads:'como se escribió'}};
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fill=(s,a)=>s.replace(/\{(\w+)\}/g,(m,k)=>a[k]??m);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('afacc.'+k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem('afacc.'+k,JSON.stringify(v))}catch{}};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+let lang=get('lang',/^es/.test(navigator.language)?'es':'en'),L=S[lang],notes=get('notes',[]),votes=get('votes',{});
+const date=s=>{const[y,m,d]=s.split('-');return d+'-'+(lang==='es'?MES:MON)[m-1]+'-'+y};
+const now=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const idx=k=>DATA.findIndex(a=>a.k===k&&a.o);
+// First real report, run through the same checks as any other entry
+{const nm='Gral. en Ret. José Manuel Castilo Villaseñor',c=checkEmail('josé.castillov@afac.gob.mx',nm);
+var SEED={id:'gdl1',a:idx('GDL'),kind:'new',role:'c',name:nm,email:c.v,phone:'',flags:c.flag,d:'2026-12-28',seed:1}}
+if(get('noseed',0))SEED=null;
+const all=()=>(SEED?[SEED]:[]).concat(notes);
+let cur=idx('GDL');
+const vote=id=>votes[id]||0;
+const vb=id=>`<button type="button" data-v="${E(id)}" data-n="1" aria-pressed="${vote(id)===1}">${L.yes}</button><button type="button" data-v="${E(id)}" data-n="-1" aria-pressed="${vote(id)===-1}">${L.no}</button>`;
+const mail=e=>`<a class="em" href="mailto:${E(e)}">${E(e)}</a>`,tel=p=>`<a class="ph" href="tel:${E(p.replace(/ /g,''))}">${E(p)}</a>`;
+const flagText=f=>fill(L[f[0]],f.slice(1));
+function noteHTML(n){
+  const a=DATA[n.a],w=n.p!=null?a.w[n.p]:null,cs=a.w.filter(x=>x[1]!=='i'&&x[1]!=='n'),role=L.roles[n.role]||'';
+  const head=n.kind==='new'?fill(L.noteFor.new,{r:lang==='en'?role[0].toLowerCase()+role.slice(1):role}):L.noteFor[n.kind];
+  let b='';
+  if(n.name)b+=`<div class="who">${E(n.name)}</div>`;else if(w)b+=`<div class="who">${n.kind==='gone'?'<s>'+E(w[0])+'</s>':E(w[0])}</div>`;
+  if(n.email)b+=`<div>${mail(n.email)}</div>`;if(n.phone)b+=`<div>${tel(n.phone)}</div>`;
+  if(n.kind==='new'&&n.role==='c'&&cs.length)b+=`<div class="meta">${E(fill(L.instead,{n:cs.map(x=>x[0]+(x[1]==='a'?' (encargado)':'')).join(', ')}))}</div>`;
+  if(n.kind==='edit'&&w)b+=`<div class="meta">${L.was}${E([n.name?w[0]:'',n.email?w[2]||L.noem:''].filter(Boolean).join(', ')||L.noph)}</div>`;
+  if(n.flags.length)b+='<ul>'+n.flags.map(f=>`<li>${E(flagText(f))}</li>`).join('')+'</ul>';
+  const v=vote(n.id);
+  b+=`<div class="meta">${fill(v===1?L.conf:L.by,{d:date(n.d),n:L.pil[0]})}</div>`;
+  return `<article class="note${v===-1?' off':''}" id="n-${E(n.id)}"><b class="t">${E(head)}</b>${b}<div class="acts">${vb(n.id)}</div></article>`;
+}
+function rowHTML(w,i){
+  const id='o'+DATA[cur].k+cur+'-'+i,has=all().some(n=>n.a===cur&&(n.p===i||(n.kind==='new'&&n.role==='c'&&'ac'.includes(w[1]))));
+  return `<div class="row"><div class="l"><b>${E(w[0])}</b> ${w[1]!=='i'?`<span class="role">${L.roles[w[1]]}</span>`:''}<br>${w[2]?mail(w[2]):`<span class="role">${L.noem}</span>`}${has?`<div class="tag">${L.noted}</div>`:''}</div>${w[2]?`<div class="acts">${vb(id)}</div>`:''}</div>`;
+}
+function card(){
+  const a=DATA[cur],ns=all().filter(n=>n.a===cur).reverse(),lead=[],ins=[];
+  a.w.forEach((w,i)=>(w[1]==='i'?ins:lead).push(rowHTML(w,i)));
+  const open=$('ins')?.open&&card.c===cur;card.c=cur;
+  $('card').innerHTML=`<div class="head"><h2>${E(a.n)}</h2><span class="mono sub">${E([a.o,a.k].filter(Boolean).join(' / '))}</span></div>
+<div class="notes">${ns.map(noteHTML).join('')}</div>
+<h3>${L.official} <span class="sub">(${a.d?L.asof+' '+date(a.d):L.nodate}${/^[IVX]+$/.test(a.r)?', '+L.region+' '+a.r:''})</span></h3>
+${lead.join('')}<div class="row"><div><span class="role">${L.office}</span><br>${a.t.length?a.t.map(tel).join('<br>'):`<span class="role">${L.noph}</span>`}${a.x?`<br><span class="role">${L.ext}</span> <span class="ph">${E(a.x)}</span>`:''}</div></div>
+${ins.length?`<details id="ins"${open?' open':''}><summary>${L.insp} (${ins.length})</summary>${ins.join('')}</details>`:''}`;
+}
+function list(){
+  const q=deacc($('q').value).toLowerCase().trim().split(/\s+/),c={};all().forEach(n=>c[n.a]=(c[n.a]||0)+1);
+  const m=DATA.map((a,i)=>[a,i]).filter(([a,i])=>{const h=deacc([a.n,a.k,a.o,...a.w.flatMap(w=>[w[0],w[2]]),...all().filter(n=>n.a===i).map(n=>n.name+' '+n.email)].join(' ')).toLowerCase();return q.every(x=>h.includes(x))});
+  if($('q').value.trim())m.sort((x,y)=>{const s=([a])=>[a.o,a.k,a.n].some(v=>deacc(v).toLowerCase().startsWith(q[0]))?0:1;return s(x)-s(y)});
+  $('list').innerHTML=m.map(([a,i])=>`<li><button type="button" data-a="${i}" aria-current="${i===cur}"><span class="mono">${E(a.o||a.k)}</span><span>${E(a.n)}</span>${c[i]?`<span class="pin">${c[i]}</span>`:''}</button></li>`).join('')||`<li class="sub">${L.none}</li>`;
+}
+function log(){
+  const a=all().slice().reverse();
+  $('log').innerHTML=a.map(n=>`<div class="log"><span><b>${E(DATA[n.a].n)}</b><br><span class="sub">${date(n.d)}, ${E(L.k[n.kind])}</span></span><span class="acts"><button type="button" data-go="${E(n.id)}">${L.see}</button><button type="button" data-u="${E(n.id)}">${L.undo}</button></span></div>`).join('')||`<p class="sub">${L.nolog}</p>`;
+}
+function formShape(keep){$('at').textContent=DATA[cur].n;
+  const k=$('kind').value||'new',a=DATA[cur],p=$('person').value,r=$('role').value;
+  $('kind').innerHTML=Object.entries(L.k).filter(([x])=>a.w.length||x==='new'||x==='office').map(([v,t])=>`<option value="${v}">${t}</option>`).join('');$('kind').value=k;if(!$('kind').value)$('kind').value='new';
+  $('role').innerHTML=['c','a','i'].map(v=>`<option value="${v}">${L.roles[v]}</option>`).join('');$('role').value=r||'c';
+  $('person').innerHTML=a.w.map((w,i)=>`<option value="${i}">${E(w[0])}</option>`).join('');if(keep&&p)$('person').value=p;
+  const K=$('kind').value;$('lp').hidden=!(K==='edit'||K==='gone');$('lr').hidden=K!=='new';$('ln').hidden=K==='gone'||K==='office';$('le').hidden=$('ln').hidden;$('lh').hidden=K==='gone';
+  $('nl').textContent=K==='edit'?L.nameFix:L.name;check();
+}
+let ready=null;
+function check(){
+  const k=$('kind').value,a=DATA[cur],w=a.w[+$('person').value],vis=i=>$('l'+i[0]).hidden?'':$({n:'name',e:'email',h:'phone'}[i[0]]).value;
+  const n=checkName(vis('n')),e=checkEmail(vis('e'),vis('n').trim()||(k==='edit'&&w?w[0]:'')),p=checkPhone(vis('h'),a.t),out=[];
+  const add=(c,t)=>out.push(`<li class="${c}">${E(t)}</li>`);
+  for(const[key,r]of[['name',n],['email',e],['phone',p]]){if(!r.v)continue;r.bad.forEach(b=>add('no',fill(L[b[0]],b.slice(1))));if(!r.bad.length){if(!r.flag.length||r.flag[0][0]!=='far')add('ok',L.ok[key]+(key==='phone'?': '+r.v:''));r.flag.forEach(f=>add('fl',flagText(f)))}}
+  let good=![n,e,p].some(r=>r.bad.length);
+  const has=k==='gone'?!!w:k==='new'?!!n.v:k==='office'?!!p.v:!!(n.v||e.v||p.v);
+  if(good&&!has){good=false;if(e.v||p.v||n.v)add('no',fill(L.need,{x:L.needs[k]}))}
+  if(good){
+    const same=(x,y)=>deacc(x||'').toLowerCase()===deacc(y||'').toLowerCase();
+    if((k==='edit'&&(!n.v||n.v===w[0])&&(!e.v||e.v===w[2])&&(!p.v||a.t.includes(p.v)))||(k==='office'&&a.t.includes(p.v))||(k==='new'&&!p.v&&a.w.some(x=>same(x[0],n.v)&&(!e.v||x[2]===e.v)&&x[1]===$('role').value))){good=false;add('no',L.dup)}
+    else if(all().some(o=>o.a===cur&&o.kind===k&&same(o.name,n.v)&&same(o.email,e.v)&&o.phone===p.v&&(k==='new'||k==='office'||o.p===+$('person').value))){good=false;add('no',L.dupn)}
+  }
+  $('res').innerHTML=out.join('');$('post').disabled=!good;
+  ready=good?{a:cur,kind:k,role:k==='new'?$('role').value:undefined,p:k==='edit'||k==='gone'?+$('person').value:undefined,name:n.v,email:e.v,phone:p.v,flags:[...n.flag,...e.flag,...p.flag]}:null;
+}
+let tm;const say=t=>{$('say').textContent=t;$('say').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('say').hidden=true,2600)};
+const clear=()=>{['name','email','phone'].forEach(i=>$(i).value='');check()};
+function draw(){L=S[lang];document.documentElement.lang=lang;document.querySelectorAll('[data-s]').forEach(e=>e.textContent=L[e.dataset.s]);$('q').placeholder=L.search;$('q').setAttribute('aria-label',L.search);$('post').textContent=L.post;document.querySelectorAll('[data-t]').forEach(b=>b.textContent=L.tr[b.dataset.t]);['en','es'].forEach(x=>$(x).setAttribute('aria-pressed',x===lang));list();card();log();formShape(true)}
+const pick=i=>{cur=i;list();card();formShape()};
+['en','es'].forEach(x=>$(x).onclick=()=>{lang=x;put('lang',x);draw()});
+$('q').oninput=list;$('kind').onchange=()=>formShape(true);['person','role'].forEach(i=>$(i).onchange=check);['name','email','phone'].forEach(i=>$(i).oninput=check);$('clear').onclick=clear;
+const TRY=[{name:'José Manuel Castillo Villaseñor',email:'jose.castillov@afac-gob.mx',phone:''},{name:'José Manuel Castillo Villaseñor',email:'',phone:'33 1234 56'},{name:'Lic. Ana Sofía Prueba Ejemplo',email:'ana.prueba@afac.gob.mx',phone:'33 3629 5020'}];
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.a!=null){pick(+d.a);if(innerWidth<=760)$('card').scrollIntoView({block:'start'})}
+  if(d.v){const n=+d.n;votes[d.v]=vote(d.v)===n?0:n;put('votes',votes);const f=`[data-v="${CSS.escape(d.v)}"][data-n="${n}"]`;card();document.querySelector(f)?.focus()}
+  if(d.t!=null){$('kind').value='new';formShape();const t=TRY[d.t];for(const k in t)$(k).value=t[k];check()}
+  if(d.go){const n=all().find(x=>x.id===d.go);pick(n.a);$('n-'+n.id)?.scrollIntoView({block:'center'})}
+  if(d.u){if(!d.sure){d.sure=1;b.textContent=L.undoQ;setTimeout(()=>{if(b.isConnected){delete d.sure;b.textContent=L.undo}},4000);return}
+    if(d.u==='gdl1'){SEED=null;put('noseed',1)}else{notes=notes.filter(n=>n.id!==d.u);put('notes',notes)}delete votes[d.u];put('votes',votes);draw()}
+});
+$('f').onsubmit=ev=>{ev.preventDefault();check();if(!ready)return;const t=Date.now();
+  if(notes.filter(n=>t-n.at<6e5).length>=5){$('res').innerHTML=`<li class="no">${E(L.rate)}</li>`;return}
+  const n={...ready,id:'u'+t,at:t,d:now()};notes.push(n);put('notes',notes);clear();list();card();log();check();say(L.posted);$('n-'+n.id)?.scrollIntoView({block:'center'})};
+draw();
+}
+</script>
+<!-- GGP-FOOTER-JS START --><!-- GGP-FOOTER-JS END -->
+</body></html>

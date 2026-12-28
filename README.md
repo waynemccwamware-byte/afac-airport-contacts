@@ -1,6 +1,14 @@
 # AFAC Airport Contacts
 Unofficial AFAC contacts for Mexican airports with pilots' corrections as sticky notes. https://afac-airport-contacts.netlify.app
+
+Netlify publishes `site/` and `netlify/functions/` from `main` on every push. Shared by direct link; not on the Control Panel.
+
 - `python3 tools/build.py <control-panel>/tools/ggp-footer/ggp_footer.py` rebuilds `site/index.html` from `tpl.html`, `checks.js`, `app.js`, `data.json`.
 - `netlify/lib/checks.mjs` = `checks.js` + an export line; `netlify/lib/data.mjs` = `data.json`. Keep them in step.
 - `netlify/functions/notes.mjs`: notes and votes in Netlify Blobs (store `afac-notes`; previews use `afac-notes-test`).
 - Env var `ADMIN_KEY` (secret): admin link `/#admin=<key>` shows Remove, Restore and Pause posting.
+
+## Versions
+- v1.2 (28-Dec-2026): the line under the buttons says how many pilots a contact worked or didn't work for.
+- v1.1 (28-Dec-2026): report count and "Saved" under the buttons.
+- v1.0 (28-Dec-2026): first public version; notes and votes shared; ICAO, AFAC, IATA and older airport codes.

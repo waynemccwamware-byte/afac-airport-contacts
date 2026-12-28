@@ -48,6 +48,7 @@ h1{font-size:19px;margin:0;font-weight:600}
 #list .mono{color:var(--amber);font-weight:600;font-size:13px}
 #list small{display:block;color:var(--muted);font-size:12.5px}
 #list .nil{display:block;color:var(--muted)}
+.pb{width:100%;display:flex;gap:8px;justify-content:space-between}
 .purpose{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;align-items:center;margin-bottom:8px}
 .why{margin:4px 0!important}
 .hold{color:var(--amber);margin:0 0 8px}
@@ -110,8 +111,8 @@ footer{margin:16px auto 0;border-top:1px solid var(--bezel);padding-top:10px}
 <div class="rig">
 <div class="ggp-nav-row"><nav id="ggpNav" class="ggp-nav" data-ggp-nav="home" aria-label="GeezerGeek Pilot apps"></nav>
 <div class="ggp-lang-switch" role="group" aria-label="Language / Idioma"><button type="button" data-ggp-lang="en" lang="en">English</button><button type="button" data-ggp-lang="es" lang="es">Español</button></div></div>
-<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.4</span></div>
-<div class="purpose"><p class="why" data-s="why"></p><button type="button" id="share"></button></div>
+<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.5</span></div>
+<div class="purpose"><p class="why" data-s="why"></p><div class="pb"><button type="button" id="share"></button><button type="button" id="refresh"></button></div></div>
 <p class="hold" id="hold" hidden></p>
 <section class="step"><h2><span class="num">1</span><span data-s="find"></span></h2>
 <div class="pick"><input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-1p-ignore data-bwignore data-lpignore="true" data-form-type="other"><button id="x" type="button" tabindex="-1">×</button><ul id="list" role="listbox" hidden></ul></div></section>

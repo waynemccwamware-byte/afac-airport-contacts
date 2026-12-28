@@ -48,6 +48,7 @@ h1{font-size:19px;margin:0;font-weight:600}
 #list .mono{color:var(--amber);font-weight:600;font-size:13px}
 #list small{display:block;color:var(--muted);font-size:12.5px}
 #list .nil{display:block;color:var(--muted)}
+.pb{width:100%;display:flex;gap:8px;justify-content:space-between}
 .purpose{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;align-items:center;margin-bottom:8px}
 .why{margin:4px 0!important}
 .hold{color:var(--amber);margin:0 0 8px}
@@ -335,8 +336,8 @@ footer{margin:16px auto 0;border-top:1px solid var(--bezel);padding-top:10px}
 <div class="rig">
 <div class="ggp-nav-row"><nav id="ggpNav" class="ggp-nav" data-ggp-nav="home" aria-label="GeezerGeek Pilot apps"></nav>
 <div class="ggp-lang-switch" role="group" aria-label="Language / Idioma"><button type="button" data-ggp-lang="en" lang="en">English</button><button type="button" data-ggp-lang="es" lang="es">Español</button></div></div>
-<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.4</span></div>
-<div class="purpose"><p class="why" data-s="why"></p><button type="button" id="share"></button></div>
+<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.5</span></div>
+<div class="purpose"><p class="why" data-s="why"></p><div class="pb"><button type="button" id="share"></button><button type="button" id="refresh"></button></div></div>
 <p class="hold" id="hold" hidden></p>
 <section class="step"><h2><span class="num">1</span><span data-s="find"></span></h2>
 <div class="pick"><input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-1p-ignore data-bwignore data-lpignore="true" data-form-type="other"><button id="x" type="button" tabindex="-1">×</button><ul id="list" role="listbox" hidden></ul></div></section>
@@ -464,7 +465,7 @@ find:'Find an airport',search:'Airport, code or person',clr:'Clear airport',none
 k:{new:'Someone else is comandante',insp:'Add an inspector',edit:'Fix the name, email or phone of someone listed',gone:'Someone listed has left',office:'Office phone number'},
 person:'Who?',role:'Post',name:'Name',nameFix:'Correct name (only if it changes)',email:'Email (@afac.gob.mx)',phone:'Office phone (10 digits)',clear:'Clear',recent:'Recent notes',post:'Post it',posting:'Posting…',
 fine:'Notes appear right away after automatic checks. No person, and not AFAC, has verified them, so confirm anything important before you rely on it. Please post office contacts only, no personal cell numbers. To limit abuse we keep a scrambled code for the device and connection that posted or voted, never your name. To have an entry removed, use the Feedback button.',
-src:'Official data: AFAC, Directorio de Autoridades Aeronáuticas, 02-May-2025. ICAO codes: OurAirports.',share:'Share this app',copied:'Link copied',
+src:'Official data: AFAC, Directorio de Autoridades Aeronáuticas, 02-May-2025. ICAO codes: OurAirports.',share:'Share this app',refresh:'Refresh page',copied:'Link copied',
 roles:{c:'Comandante',a:'Acting comandante (encargado)',g:'Comandante General',t:'Comandante T-I',i:'Inspector',n:'Post not stated'},
 official:'AFAC listing',asof:'page dated',nodate:'page date not legible',office:'Office phone',ext:'Cisco ext.',noph:'No phone listed',noem:'No email listed',region:'AFAC region',insp:'Inspectors',
 noteFor:{new:'New {r}',edit:'Correction',gone:'No longer here',office:'Office phone'},instead:'AFAC lists {n}',was:'AFAC lists: ',by:'Pilot-reported {d}, unconfirmed',conf:'Pilot-reported {d}',
@@ -482,7 +483,7 @@ find:'Busca un aeropuerto',search:'Aeropuerto, código o persona',clr:'Borrar ae
 k:{new:'Otra persona es comandante',insp:'Agregar un inspector',edit:'Corregir nombre, correo o teléfono de alguien en la lista',gone:'Alguien en la lista ya no está',office:'Teléfono de la oficina'},
 person:'¿Quién?',role:'Puesto',name:'Nombre',nameFix:'Nombre correcto (solo si cambia)',email:'Correo (@afac.gob.mx)',phone:'Teléfono de oficina (10 dígitos)',clear:'Borrar',recent:'Notas recientes',post:'Publicar',posting:'Publicando…',
 fine:'Las notas aparecen de inmediato tras una revisión automática. No las ha verificado ninguna persona ni la AFAC, así que confirma lo importante antes de usarlo. Publica solo contactos de oficina, no celulares personales. Para evitar abusos guardamos un código cifrado del dispositivo y la conexión que publica o vota, nunca tu nombre. Para pedir que se quite un dato, usa el botón Comentarios.',
-src:'Datos oficiales: AFAC, Directorio de Autoridades Aeronáuticas, 02-may-2025. Códigos OACI: OurAirports.',share:'Compartir esta app',copied:'Enlace copiado',
+src:'Datos oficiales: AFAC, Directorio de Autoridades Aeronáuticas, 02-may-2025. Códigos OACI: OurAirports.',share:'Compartir esta app',refresh:'Actualizar página',copied:'Enlace copiado',
 roles:{c:'Comandante',a:'Encargado de la comandancia',g:'Comandante General',t:'Comandante T-I',i:'Inspector',n:'Puesto no indicado'},
 official:'Directorio AFAC',asof:'página con fecha',nodate:'fecha de página ilegible',office:'Teléfono de oficina',ext:'Ext. Cisco',noph:'Sin teléfono en la lista',noem:'Sin correo en la lista',region:'Región AFAC',insp:'Inspectores',
 noteFor:{new:'Nuevo: {r}',edit:'Corrección',gone:'Ya no está aquí',office:'Teléfono de oficina'},instead:'La AFAC indica a {n}',was:'La AFAC indica: ',by:'Reportado por un piloto el {d}, sin confirmar',conf:'Reportado por un piloto el {d}',
@@ -634,11 +635,12 @@ document.addEventListener('click',async ev=>{
   if(d.re){const j=await api('restore',{id:d.re});if(j.err)say(L.fail);load()}
   if(d.ad==='out'){admin='';put('adm','');gone=[];log()}else if(d.ad){const j=await api(d.ad,{});if(j.err)say(L.fail);load()}
 });
+$('refresh').onclick=()=>location.reload();
 $('share').onclick=async()=>{const u=location.origin+'/';if(navigator.share&&/iPhone|iPad|Android|Mac/.test(navigator.userAgent)){try{await navigator.share({title:L.title,url:u})}catch{}return}try{await navigator.clipboard.writeText(u);say(L.copied)}catch{say(u)}};
 addEventListener('hashchange',()=>{const i=byHash();if(i>=0&&i!==cur)pick(i)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-load.t>60000){load.t=Date.now();load()}});load.t=Date.now();
 document.title=L.title;document.querySelectorAll('[data-s]').forEach(e=>{const v=L[e.dataset.s];if(e.dataset.s==='why')e.innerHTML=v;else e.textContent=v});
-PK.q.placeholder=L.search;PK.q.setAttribute('aria-label',L.find);$('x').setAttribute('aria-label',L.clr);$('post').textContent=L.post;$('share').textContent=L.share;
+PK.q.placeholder=L.search;PK.q.setAttribute('aria-label',L.find);$('x').setAttribute('aria-label',L.clr);$('post').textContent=L.post;$('share').textContent=L.share;$('refresh').textContent=L.refresh;
 shut();card();log();formShape();load();
 fetch('https://tally.yuki.sh/counters/wamware/afac-airport-contacts',{method:'POST'}).catch(()=>{});
 }

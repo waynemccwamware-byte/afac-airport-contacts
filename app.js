@@ -95,12 +95,17 @@ ${lead.join('')}<div class="row"><div><span class="role">${L.office}</span><br>$
 ${ins.length?`<details id="ins"${open?' open':''}><summary>${L.insp} (${ins.length})</summary>${ins.join('')}</details>`:''}`;
 }
 function log(){
-  const a=notes.slice().sort((x,y)=>y.at-x.at).slice(0,admin?200:10);
+  const a=notes.slice().sort((x,y)=>y.at-x.at),top=$('lg')?.scrollTop||0;
   const rm=n=>admin||mine[n.id]?`<button type="button" data-u="${E(n.id)}">${L.undo}</button>`:'';
   $('log').innerHTML=(admin?`<div class="acts" style="margin-bottom:8px"><b style="color:var(--amber);align-self:center">${L.adm}</b><button type="button" data-ad="${paused?'resume':'pause'}">${paused?L.resume:L.pause}</button><button type="button" data-ad="out">${L.out}</button></div>`:'')+
-  (a.map(n=>`<div class="log"><span><b>${E(of(n.a).n)}</b><br><span class="sub">${date(day(n.at))}, ${E(headOf(n))}${n.name||n.who?': '+E(n.name||n.who):''}</span></span><span class="acts"><button type="button" data-go="${E(n.id)}">${L.see}</button>${rm(n)}</span></div>`).join('')||(loaded>0?`<p class="sub">${L.nolog}</p>`:''))+
+  '<div id="lg">'+(a.map(n=>`<div class="log"><span><b>${E(of(n.a).n)}</b><br><span class="sub">${date(day(n.at))}, ${E(headOf(n))}${n.name||n.who?': '+E(n.name||n.who):''}</span></span><span class="acts"><button type="button" data-go="${E(n.id)}">${L.see}</button>${rm(n)}</span></div>`).join('')||(loaded>0?`<p class="sub">${L.nolog}</p>`:''))+'</div>'+
   gone.map(n=>`<div class="log"><span class="sub"><s>${E(of(n.a)?.n||n.a)}: ${E([n.name||n.who,n.email,n.phone].filter(Boolean).join(', '))}</s></span><button type="button" data-re="${E(n.id)}">${L.restore}</button></div>`).join('');
+  fit();$('lg').scrollTop=top;
 }
+// at most 10 notes show, fewer if they would fill more than 70% of the screen; older ones scroll. Part of the next note always shows, as a hint
+function fit(){const g=$('lg'),c=[...g.children],more=c.length>10,h=k=>c[k].offsetTop-c[0].offsetTop+26;let k=10;
+  if(more)while(k>3&&h(k)>innerHeight*.7)k--;g.classList.toggle('sc',more);g.style.maxHeight=more?h(k)+'px':''}
+addEventListener('resize',()=>{if($('lg'))fit()});
 // ---- pop-up airport list: closed until the field is entered
 const label=a=>[a.o||a.k,a.n].join(' ');let items=[],on=0,open=false,typed=false;
 const PK={q:$('q'),box:$('list')};

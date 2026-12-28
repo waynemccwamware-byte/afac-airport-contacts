@@ -168,7 +168,7 @@ async function translate(){
   const c=new AbortController(),t=setTimeout(()=>c.abort(),35000);
   try{const r=await fetch('.netlify/functions/translate',{method:'POST',signal:c.signal,headers:{'content-type':'application/json'},body:JSON.stringify({client:me,subject:subj,text:en})});j=await r.json()}catch{j={err:'fail'}}finally{clearTimeout(t)}
   T0.busy=false;b.textContent=M.tr;
-  if(j.err||!j.text){n.textContent=M.trE[j.err]||M.trE.fail;n.classList.add('no');return preview()}
+  if(j.err||!j.text){n.textContent=(M.trE[j.err]||M.trE.fail)+(M.trE[j.err]&&j.err!=='fail'?'':` (${j.code||j.err||'N'})`);n.classList.add('no');return preview()}
   $('m-es').value=j.text;T0.en=en;T0.es=mv('es');
   if(j.subject&&subj&&j.subject.toLowerCase()!==subj.toLowerCase()){T0.subj=subj;T0.both=(j.subject+' / '+subj).slice(0,250).trim();$('m-subj').value=T0.both}
   preview();

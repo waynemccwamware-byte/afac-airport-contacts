@@ -9,6 +9,7 @@ Netlify publishes `site/` and `netlify/functions/` from `main` on every push. Sh
 - Env var `ADMIN_KEY` (secret): admin link `/#admin=<key>` shows Remove, Restore and Pause posting.
 
 ## Versions
+- v1.13.1 (28-Dec-2026): translation errors show a short code.
 - v1.13 (28-Dec-2026): Translate to Spanish in the General email (`netlify/functions/translate.mjs`, Claude through Netlify AI Gateway, billed to Netlify credits): at most 10 a day per connection and 50 a day overall. Messages are not stored.
 - v1.12 (28-Dec-2026): third email, General: the pilot's own subject and message, in Spanish, English or both; English alone gets a line of Spanish in front.
 - v1.11.1 (28-Dec-2026): the email preview is a short scrolling box on wide screens too, so the action buttons stay near the top.

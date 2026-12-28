@@ -10,7 +10,7 @@ src:'Official data: AFAC, Directorio de Autoridades Aeronáuticas, 02-May-2025. 
 roles:{c:'Comandante',a:'Acting comandante (encargado)',g:'Comandante General',t:'Comandante T-I',i:'Inspector',n:'Post not stated'},
 official:'AFAC listing',asof:'page dated',nodate:'page date not legible',office:'Office phone',ext:'Cisco ext.',noph:'No phone listed',noem:'No email listed',region:'AFAC region',insp:'Inspectors',
 noteFor:{new:'New {r}',edit:'Correction',gone:'No longer here',office:'Office phone'},instead:'AFAC lists {n}',was:'AFAC lists: ',by:'Pilot-reported {d}, unconfirmed',conf:'Pilot-reported {d}',
-yes:'Worked',no:"Didn't work",rep0:'No reports yet',rep1:'Reported 1 time',repn:'Reported {n} times',saving:'Saving…',saved:'Saved',hid:"Didn't work for several pilots: {t}",undo:'Remove',undoQ:'Remove this note?',see:'See note',noted:'See sticky note above',
+yes:'Worked',no:"Didn't work",rep0:'No reports yet',w1:'Worked for 1 pilot',wn:'Worked for {n} pilots',x1:"Didn't work for 1 pilot",xn:"Didn't work for {n} pilots",saving:'Saving…',saved:'Saved',hid:"Didn't work for several pilots: {t}",undo:'Remove',undoQ:'Remove this note?',see:'See note',noted:'See sticky note above',
 ok:{name:'Name looks reasonable',email:'Email is a valid AFAC address',phone:'Phone is a valid Mexican number'},need:'Fill in {x}.',needs:{new:'a name',edit:'at least one correction',gone:'who has left',office:'a phone number'},
 accent:'Accent removed: {0} becomes {1}',near:'Name says "{0}" but the email says "{1}": one may be misspelled',far:'Email does not resemble the name',area:'Area code {0}, but the office line is {1}',
 nameChars:'Name has numbers or symbols in it.',nameShort:'Give a first and last name.',nameOdd:'That does not look like a real name.',
@@ -28,7 +28,7 @@ src:'Datos oficiales: AFAC, Directorio de Autoridades Aeronáuticas, 02-may-2025
 roles:{c:'Comandante',a:'Encargado de la comandancia',g:'Comandante General',t:'Comandante T-I',i:'Inspector',n:'Puesto no indicado'},
 official:'Directorio AFAC',asof:'página con fecha',nodate:'fecha de página ilegible',office:'Teléfono de oficina',ext:'Ext. Cisco',noph:'Sin teléfono en la lista',noem:'Sin correo en la lista',region:'Región AFAC',insp:'Inspectores',
 noteFor:{new:'Nuevo: {r}',edit:'Corrección',gone:'Ya no está aquí',office:'Teléfono de oficina'},instead:'La AFAC indica a {n}',was:'La AFAC indica: ',by:'Reportado por un piloto el {d}, sin confirmar',conf:'Reportado por un piloto el {d}',
-yes:'Funcionó',no:'No funcionó',rep0:'Sin reportes aún',rep1:'Reportado 1 vez',repn:'Reportado {n} veces',saving:'Guardando…',saved:'Guardado',hid:'No funcionó para varios pilotos: {t}',undo:'Quitar',undoQ:'¿Quitar esta nota?',see:'Ver nota',noted:'Ve la nota adhesiva arriba',
+yes:'Funcionó',no:'No funcionó',rep0:'Sin reportes aún',w1:'Funcionó para 1 piloto',wn:'Funcionó para {n} pilotos',x1:'No funcionó para 1 piloto',xn:'No funcionó para {n} pilotos',saving:'Guardando…',saved:'Guardado',hid:'No funcionó para varios pilotos: {t}',undo:'Quitar',undoQ:'¿Quitar esta nota?',see:'Ver nota',noted:'Ve la nota adhesiva arriba',
 ok:{name:'El nombre parece razonable',email:'El correo es una dirección válida de la AFAC',phone:'El teléfono es un número mexicano válido'},need:'Falta {x}.',needs:{new:'el nombre',edit:'al menos una corrección',gone:'quién ya no está',office:'el teléfono'},
 accent:'Se quitó el acento: {0} queda como {1}',near:'El nombre dice "{0}" pero el correo dice "{1}": uno puede estar mal escrito',far:'El correo no se parece al nombre',area:'Clave lada {0}, pero la oficina usa {1}',
 nameChars:'El nombre contiene números o símbolos.',nameShort:'Escribe nombre y apellido.',nameOdd:'No parece un nombre real.',
@@ -62,8 +62,8 @@ async function load(){const j=await api();if(!j.err){notes=j.notes;tally=j.votes
   $('hold').hidden=!(paused||loaded<0);$('hold').textContent=paused?L.paused:L.nonotes;card();log();check()}
 const vote=id=>votes[id]||0,cnt=id=>tally[id]||[0,0];
 const state={};   // this visit's taps: 'saving' | 'saved'
-const rep=id=>{const[y,x]=cnt(id),n=y+x,t=n===0?L.rep0:n===1?L.rep1:fill(L.repn,{n});return `<div class="rep" role="status">${state[id]==='saving'?L.saving:(state[id]==='saved'?'<b>✓ '+L.saved+'.</b> ':'')+t}</div>`};
-const vb=id=>{const c=cnt(id);return `<div class="vote"><div class="acts"><button type="button" data-v="${E(id)}" data-n="1" aria-pressed="${vote(id)===1}">${L.yes}${c[0]?' '+c[0]:''}</button><button type="button" data-v="${E(id)}" data-n="-1" aria-pressed="${vote(id)===-1}">${L.no}${c[1]?' '+c[1]:''}</button></div>${rep(id)}</div>`};
+const rep=id=>{const[y,x]=cnt(id),t=[y&&`<span class="y">${fill(y===1?L.w1:L.wn,{n:y})}</span>`,x&&`<span class="x">${fill(x===1?L.x1:L.xn,{n:x})}</span>`].filter(Boolean).join('<br>')||L.rep0;return `<div class="rep" role="status">${state[id]==='saving'?L.saving:(state[id]==='saved'?'<b>✓ '+L.saved+'.</b> ':'')+t}</div>`};
+const vb=id=>`<div class="vote"><div class="acts"><button type="button" data-v="${E(id)}" data-n="1" aria-pressed="${vote(id)===1}">${L.yes}</button><button type="button" data-v="${E(id)}" data-n="-1" aria-pressed="${vote(id)===-1}">${L.no}</button></div>${rep(id)}</div>`;
 const mail=e=>`<a class="em" href="mailto:${E(e)}">${E(e)}</a>`,tel=p=>`<a class="ph" href="tel:${E(p.replace(/ /g,''))}">${E(p)}</a>`;
 const flagText=f=>fill(L[f[0]]||'',f.slice(1));
 const headOf=n=>{const r=L.roles[n.role]||'';return n.kind==='new'?fill(L.noteFor.new,{r:es?r:r.charAt(0).toLowerCase()+r.slice(1)}):L.noteFor[n.kind]};

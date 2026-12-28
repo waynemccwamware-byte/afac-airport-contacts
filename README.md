@@ -9,6 +9,7 @@ Netlify publishes `site/` and `netlify/functions/` from `main` on every push. Sh
 - Env var `ADMIN_KEY` (secret): admin link `/#admin=<key>` shows Remove, Restore and Pause posting.
 
 ## Versions
+- v1.8 (28-Dec-2026): Email AFAC button on each airport (`mail.js`): pick a sample email (AIU application, Enhanced AFAC Flight Plan) and the contacts, fill in the flight, and it opens in the pilot’s own email app. Nothing typed there leaves the device through our server.
 - v1.7 (28-Dec-2026): caution, without blocking, when a new contact is someone AFAC already lists at that airport; the sticky note shows the post AFAC lists.
 - v1.6 (28-Dec-2026): Recent notes, newest first, shows at most 10 (fewer on a small screen); older ones scroll inside the list.
 - v1.5 (28-Dec-2026): Refresh page button, right of Share this app: reloads the app and the latest notes, on the same airport.

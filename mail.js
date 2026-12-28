@@ -1,0 +1,154 @@
+// ---- "Email AFAC" pop-up. Builds the email in the page and hands it to the pilot's own email app (mailto); nothing is sent to our server.
+// The emails are always Spanish and English, whatever language the page is in. Remembered on this device only: MK fields below.
+const M=es?{btn:'Enviar correo a la AFAC',which:'¿Qué correo?',aiu:'Solicitud de AIU',fp:'Plan de Vuelo AFAC mejorado (Enhanced)',det:'Datos del vuelo',tail:'Matrícula',pilot:'Nombre del piloto',org:'Organización (opcional)',orgH:'Nombre de la organización',owner:'Propietario registrado',route:'Ruta: salida y luego cada aterrizaje',date:'Fecha de llegada',dateF:'Fecha de vuelo',time:'Hora local de llegada',next:'Fecha de vuelo a {0}',pax:'Pasajeros, separados por comas (opcional)',sig:'Datos de contacto para la firma',hum:'Son vuelos humanitarios',
+who:'¿A quién?',sticky:'Notas adhesivas',formal:'Directorio AFAC',insp:'Inspectores',hq:'Oficinas centrales de la AFAC',left:'Un piloto reporta que ya no está',changed:'Un piloto reporta otro correo',none:'Sin correos para este aeropuerto.',noap:'{0}: no está en este directorio.',notin:'La ruta no incluye {0}.',
+prev:'Tu correo',to:'Para',subj:'Asunto',blanks:'Los espacios marcados siguen en blanco. Complétalos arriba o en tu correo.',att:'Adjunta tú mismo un PDF con los documentos de la lista. La app no puede adjuntarlo.',attF:'Adjunta tú mismo los planes de vuelo. La app no puede adjuntarlos. Nombre del archivo:',open:'Abrir en mi app de correo',cTo:'Copiar direcciones',cS:'Copiar asunto',cB:'Copiar mensaje',cN:'Copiar nombre',done:'Copiado',pick:'Elige al menos una dirección.',long:'Este correo es largo y algunas apps de Windows lo cortan. Si falta texto, usa los botones de copiar.',after:'¿No se abre nada? Usa los botones de copiar. Si un correo rebota, toca "No funcionó" en ese contacto.',mem:'Matrícula, piloto, organización, propietario y firma se guardan solo en este dispositivo.',close:'Cerrar',choose:'Elegir fecha',
+b:{tail:'MATRÍCULA',pilot:'NOMBRE DEL PILOTO',org:'ORGANIZACIÓN',owner:'PROPIETARIO',route:'RUTA',date:'FECHA',time:'HORA',from:'AEROPUERTO DE SALIDA',sig:'TELÉFONO Y CORREO'}}
+:{btn:'Email AFAC',which:'Which email?',aiu:'AIU application',fp:'Enhanced AFAC Flight Plan',det:'Flight details',tail:'Tail number',pilot:'Pilot name',org:'Organization (optional)',orgH:'Organization name',owner:'Registered owner',route:'Route: departure, then each landing',date:'Arrival date',dateF:'Flight date',time:'Arrival time, local',next:'Date you fly on to {0}',pax:'Passengers, separated by commas (optional)',sig:'Contact details for your signature',hum:'These are humanitarian flights',
+who:'Who gets it?',sticky:'Sticky notes',formal:'AFAC listing',insp:'Inspectors',hq:'AFAC headquarters',left:'A pilot reports this person has left',changed:'A pilot reports a different email',none:'No email addresses for this airport.',noap:'{0}: not in this directory.',notin:'The route does not include {0}.',
+prev:'Your email',to:'To',subj:'Subject',blanks:'The marked blanks are still empty. Fill them in above, or in your email.',att:'Attach one PDF with the documents listed. The app cannot attach it for you.',attF:'Attach the flight plans yourself; the app cannot. File name:',open:'Open in my email app',cTo:'Copy addresses',cS:'Copy subject',cB:'Copy message',cN:'Copy name',done:'Copied',pick:'Tick at least one address.',long:'This is a long email, and some Windows email apps cut it off. If text is missing, use the Copy buttons.',after:'Nothing opens? Use the Copy buttons. If an address bounces, tap "Didn\'t work" on that contact.',mem:'Tail number, pilot, organization, owner and signature are remembered on this device only.',close:'Close',choose:'Choose a date',
+b:{tail:'TAIL NUMBER',pilot:'PILOT NAME',org:'ORGANIZATION',owner:'REGISTERED OWNER',route:'ROUTE',date:'DATE',time:'TIME',from:'DEPARTURE AIRPORT',sig:'PHONE AND EMAIL'}};
+const HQ={fp:['coordinacion.safety@afac.gob.mx']},MK=['tail','pilot','org','owner','sig'];
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],mon3={es:MES.map(m=>m.slice(0,3)),en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']};
+const wd={es:['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']};
+const dmy=(s,l)=>{const[y,m,d]=s.split('-');return d+'-'+mon3[l][m-1]+'-'+y},dow=(s,l)=>wd[l][new Date(s+'T12:00').getDay()];
+const D=$('mail'),mv=k=>$('m-'+k).value.trim().replace(/[\u0001\u0002]/g,'');
+const codeName=a=>a.o||a.k,canMail=a=>!a.id.startsWith('R-')&&(a.w.some(w=>w[2])||notes.some(n=>n.a===a.id&&n.email));
+let mk='aiu',ticks={},mOut=null;
+const legs=()=>mv('route').toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean);
+// where to write: the AIU goes to the airport on screen; the flight plan to every Mexican airport landed at on the route
+function stops(){
+  if(mk==='aiu')return{list:[A()],miss:[]};
+  const r=legs(),land=r.length>1?r.slice(1):r,list=[],miss=[];
+  land.forEach(c=>{const i=codeAt(c);if(i>=0&&!DATA[i].id.startsWith('R-')){if(!list.includes(DATA[i]))list.push(DATA[i])}else if(/^(MM|X)/.test(c)&&!miss.includes(c))miss.push(c)});
+  return{list:r.length?list:[A()],miss};
+}
+const bad=id=>{const[y,x]=cnt(id);return x>y};
+function contacts(a){
+  const ns=notes.filter(n=>n.a===a.id).sort((x,y)=>y.at-x.at),seen=new Set(),st=[],li=[],ins=[];
+  for(const n of ns){if(!n.email||seen.has(n.email))continue;seen.add(n.email);const w=a.w.find(x=>x[0]===n.who);
+    st.push({e:n.email,n:n.name||n.who,r:n.kind==='new'?n.role:w?w[1]:'n',on:!bad(n.id),t:rep0(n.id)})}
+  for(const w of a.w){if(!w[2]||seen.has(w[2]))continue;seen.add(w[2]);
+    const g=ns.some(n=>n.kind==='gone'&&n.who===w[0]&&!bad(n.id)),c=ns.some(n=>n.kind==='edit'&&n.who===w[0]&&n.email&&!bad(n.id)),id='o:'+a.id+':'+w[2];
+    (w[1]==='i'?ins:li).push({e:w[2],n:w[0],r:w[1],on:w[1]!=='i'&&!g&&!c&&!bad(id),t:g?M.left:c?M.changed:rep0(id)})}
+  return{st,li,ins};
+}
+const rep0=id=>{const[y,x]=cnt(id);return[y&&fill(y===1?L.w1:L.wn,{n:y}),x&&fill(x===1?L.x1:L.xn,{n:x})].filter(Boolean).join(', ')};
+const isOn=c=>ticks[c.e]??c.on;
+const box=c=>`<label class="ck"><input type="checkbox" data-e="${E(c.e)}"${isOn(c)?' checked':''}><span>${c.n?`<b>${E(c.n)}</b> <small>${E(c.r==='n'?'':L.roles[c.r])}</small><br>`:''}<span class="em">${E(c.e)}</span>${c.t?`<br><small>${E(c.t)}</small>`:''}</span></label>`;
+let all=[];
+function people(){
+  const{list,miss}=stops(),op=new Set([...D.querySelectorAll('details[open]')].map(d=>d.dataset.a));all=(HQ[mk]||[]).map(e=>({e,n:'',on:true}));
+  $('m-who').innerHTML=(all.length?`<h4>${M.hq}</h4>${all.map(box).join('')}`:'')+list.map(a=>{const c=contacts(a);all.push(...c.st,...c.li,...c.ins);
+    return (list.length>1||mk==='fp'?`<h3>${E(codeName(a)+' '+a.n)}</h3>`:'')+(c.st.length?`<h4>${M.sticky}</h4>${c.st.map(box).join('')}`:'')+(c.li.length?`<h4>${M.formal}</h4>${c.li.map(box).join('')}`:'')+
+      (c.ins.length?`<details data-a="${E(a.id)}"${op.has(a.id)?' open':''}><summary>${M.insp} (${c.ins.length})</summary>${c.ins.map(box).join('')}</details>`:'')+(c.st.length+c.li.length+c.ins.length?'':`<p class="sub">${M.none}</p>`)}).join('')+
+    miss.map(c=>`<p class="sub">${E(fill(M.noap,[c]))}</p>`).join('');
+}
+// \u0001…\u0002 marks a blank: [LABEL] in the email, highlighted in the preview
+const or=(v,k)=>v||'\u0001'+M.b[k]+'\u0002',plain=s=>s.replace(/\u0001/g,'[').replace(/\u0002/g,']'),show1=s=>E(s).replace(/&#1;|\u0001/g,'<mark>[').replace(/&#2;|\u0002/g,']</mark>');
+const here=()=>{const r=legs(),i=r.findIndex((c,j)=>(j>0||r.length===1)&&DATA[codeAt(c)]===A());return{r,i,from:i>0?r[i-1]:'',next:i>=0?r[i+1]||'':''}};
+function draft(){
+  const tail=or(mv('tail').toUpperCase().replace(/\s+/g,''),'tail'),pilot=or(mv('pilot'),'pilot'),org=mv('org'),d=mv('date'),sig=or(mv('sig'),'sig'),a=A();
+  if(mk==='aiu'){
+    const px=mv('pax').split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean),h=here(),at=codeName(a)+' ('+a.n+')',from=or(h.from,'from'),t=or(mv('time'),'time'),nd=mv('next');
+    const day=l=>d?dow(d,l)+' '+dmy(d,l):or('','date');
+    return{s:`Solicitud de AIU / AIU Application: ${tail}, llegada ${d?dmy(d,'es'):or('','date')}`,b:`Hola,
+
+Soy ${pilot}${org?` (${org})`:''} y me gustaría solicitar su ayuda para procesar la Autorización de Internación Única (AIU) para ${tail}, válida para salida/reentrada dentro de 180 días.
+
+Se adjunta un PDF con los documentos de ${tail} / Attached is a PDF with the documents for ${tail}:
+- Licencia de piloto / Pilot license
+- Certificado médico del piloto / Pilot medical
+- Certificado de matrícula / Registration
+- Certificado de aeronavegabilidad / Airworthiness
+- Registro del ELT 406 / 406 ELT registration
+- Seguro con cobertura en México / Insurance (binder) showing coverage in Mexico
+- LOPA y datos de la aeronave / LOPA and aircraft details; 1 piloto / pilot (${pilot})${px.length?`, ${px.length} ${px.length===1?'pasajero / passenger':'pasajeros / passengers'} (${px.join(', ')})`:''}
+
+Detalles de nuestra llegada / Details of our planned arrival:
+- ${day('es')}: llegada a ${at} desde ${from}, aprox. ${t} hora local
+- ${day('en')}: arriving ${at} from ${from}, about ${t} local time${h.next?`
+- Próximo destino / Next destination: ${h.next}, ${nd?dmy(nd,'es')+' / '+dmy(nd,'en'):or('','date')}`:''}
+
+¿Puede confirmar que ha recibido este correo electrónico? Por supuesto, avíseme si necesita alguna información adicional. También nos gustaría recibir confirmación una vez que la AIU haya sido aprobada con éxito.
+
+Como siempre, ¡agradezco mucho su ayuda!
+
+Can you confirm that you have received this email? Of course, let me know if you need any additional information. We would also like confirmation once the AIU has been successfully approved.
+
+As always, I'm very grateful for your assistance!
+
+Gracias,
+
+${pilot}
+${sig}`};
+  }
+  const hum=$('m-hum').checked,o=or(org,'org'),own=or(mv('owner').replace(/\s+/g,'-'),'owner'),r=or(legs().join('-'),'route'),[y,m,dd]=d.split('-'),ds=d?dd+MES[m-1]+y:or('','date');
+  return{s:`${ds} / ${tail} / ${own} / ${r}`,f:`${tail}_${own}_${r}_${ds}`,b:`Hola,
+
+Por medio del presente, enviamos para revisión documental los planes de vuelo adjuntos, correspondientes a vuelos privados${hum?' con fines humanitarios':''} bajo la Parte 91 de la FAA.
+
+We hereby submit the attached flight plans for document review, for private Part 91${hum?' humanitarian':''} flights.
+${hum?`
+Nota: Nuestros vuelos de ${o} son con fines humanitarios, y por lo tanto la lista de pasajeros puede variar de vuelo a vuelo y puede diferir de la lista de pasajeros de la solicitud AIU.
+
+Note: Our ${o} flights are for humanitarian purposes, and therefore the list of passengers can vary from flight to flight and may differ from the AIU application list of passengers.
+`:''}
+Las fechas de vuelo se encuentran en el Campo 18 DOF (YYMMDD) de los Planes de Vuelo.
+Dates of Flight are in Field 18 DOF (YYMMDD) of the Flight Plans.
+
+En espera de su amable respuesta. / Looking forward to your kind response.
+
+Gracias,
+
+${pilot}, Piloto / Pilot
+${sig}`};
+}
+function preview(){
+  const to=[...new Set(all.filter(isOn).map(c=>c.e))],o=draft(),raw=o.s+o.b+(o.f||'');
+  mOut={to:to.join(', '),s:plain(o.s),b:plain(o.b),f:plain(o.f||'')};
+  const u=`mailto:${to.join(',')}?subject=${encodeURIComponent(mOut.s)}&body=${encodeURIComponent(mOut.b.replace(/\n/g,'\r\n'))}`;
+  $('m-pv').innerHTML=`<p><small>${M.to}</small><br><span class="em">${to.length?E(mOut.to):`<mark>${M.pick}</mark>`}</span></p><p><small>${M.subj}</small><br>${show1(o.s)}</p><div class="bd">${show1(o.b)}</div>`;
+  $('m-open').href=to.length?u:'';$('m-open').classList.toggle('dis',!to.length);$('m-open').setAttribute('aria-disabled',!to.length);
+  const h=here(),w=[];if(mk==='aiu'&&h.r.length&&h.i<0)w.push(fill(M.notin,[codeName(A())]));if(raw.includes('\u0001'))w.push(M.blanks);if(/Windows/.test(navigator.userAgent)&&u.length>2000)w.push(M.long);
+  $('m-warn').innerHTML=w.map(t=>`<li>${E(t)}</li>`).join('');
+  $('m-att').innerHTML=mk==='aiu'?E(M.att):`${E(M.attF)}<br><span class="em">${show1(o.f)}</span> <button type="button" data-c="f">${M.cN}</button>`;
+  const nx=mk==='aiu'?h.next:'';$('m-lnext').hidden=!nx;$('m-lnext').firstElementChild.textContent=fill(M.next,[nx]);
+}
+function shape(){
+  const f=mk==='fp',H=$('m-hum').checked;D.querySelectorAll('[name=mk]').forEach(r=>r.checked=r.value===mk);
+  for(const i of['ltime','lpax'])$('m-'+i).hidden=f;$('m-lowner').hidden=$('m-lhum').hidden=!f;$('m-lorg').hidden=f&&!H;
+  $('m-lorg').firstElementChild.textContent=f?M.orgH:M.org;$('m-ldate').firstElementChild.textContent=f?M.dateF:M.date;
+  people();preview();
+}
+const dates=()=>D.querySelectorAll('.dt').forEach(e=>{const v=e.querySelector('input').value,l=es?'es':'en';e.querySelector('b').textContent=v?dow(v,l).slice(0,3)+' '+dmy(v,l):M.choose;e.classList.toggle('no',!v)});
+function mailOpen(){
+  const a=A();ticks={};$('m-ap').textContent=codeName(a)+' '+a.n;$('m-route').placeholder=a.o==='MMLT'?'KSDM-MMSF-MMLT':`KSDM-${codeName(a)}-MMLT`;
+  D.querySelectorAll('[type=date]').forEach(e=>e.min=day(Date.now()));dates();shape();D.showModal();D.scrollTop=0;
+}
+D.innerHTML=`<div class="mh"><h2>${M.btn}: <span id="m-ap"></span></h2><button type="button" id="m-x" aria-label="${M.close}">×</button></div>
+<fieldset><legend>${M.which}</legend>${['aiu','fp'].map(k=>`<label class="ck"><input type="radio" name="mk" value="${k}"><span><b>${M[k]}</b></span></label>`).join('')}</fieldset>
+<fieldset><legend>${M.det}</legend><div class="mg">
+<label><span>${M.tail}</span><input id="m-tail" maxlength="10" autocapitalize="characters" spellcheck="false" placeholder="N123AB"></label>
+<label><span>${M.pilot}</span><input id="m-pilot" maxlength="60" autocomplete="name"></label>
+<label class="w" id="m-lowner"><span>${M.owner}</span><input id="m-owner" maxlength="60"></label>
+<label class="w"><span>${M.route}</span><input id="m-route" maxlength="60" autocapitalize="characters" autocorrect="off" spellcheck="false"></label>
+<label id="m-ldate"><span></span><span class="dt"><b></b><input type="date" id="m-date"></span></label>
+<label id="m-ltime"><span>${M.time}</span><input id="m-time" maxlength="12" placeholder="11:00"></label>
+<label class="w" id="m-lnext"><span></span><span class="dt"><b></b><input type="date" id="m-next"></span></label>
+<label class="w" id="m-lpax"><span>${M.pax}</span><input id="m-pax" maxlength="200"></label>
+<label class="ck w" id="m-lhum"><input type="checkbox" id="m-hum"><span>${M.hum}</span></label>
+<label class="w" id="m-lorg"><span></span><input id="m-org" maxlength="60"></label>
+<label class="w"><span>${M.sig}</span><textarea id="m-sig" rows="2" maxlength="200" placeholder="+1 805 555 0100&#10;name@example.com"></textarea></label>
+</div><p class="sub">${M.mem}</p></fieldset>
+<fieldset><legend>${M.who}</legend><div id="m-who"></div></fieldset>
+<fieldset><legend>${M.prev}</legend><div id="m-pv"></div><ul id="m-warn" aria-live="polite"></ul><p id="m-att"></p>
+<div class="acts"><a id="m-open" class="go">${M.open}</a><button type="button" data-c="to">${M.cTo}</button><button type="button" data-c="s">${M.cS}</button><button type="button" data-c="b">${M.cB}</button></div><p class="sub">${M.after}</p></fieldset>`;
+MK.forEach(k=>$('m-'+k).value=get('m.'+k,''));
+D.addEventListener('input',e=>{const t=e.target,k=t.id.slice(2);
+  if(t.name==='mk'){mk=t.value;return shape()}if(t.dataset.e){ticks[t.dataset.e]=t.checked;D.querySelectorAll('[data-e]').forEach(x=>{if(x.dataset.e===t.dataset.e)x.checked=t.checked})}
+  if(MK.includes(k))put('m.'+k,t.value);if(k==='hum')return shape();if(k==='route')people();if(t.type==='date')dates();preview()});
+D.addEventListener('click',async e=>{const b=e.target.closest('button,a');
+  if(e.target===D||b?.id==='m-x')return D.close();if(b?.id==='m-open'&&b.getAttribute('aria-disabled')==='true')return e.preventDefault();
+  if(b?.dataset.c){let ok=1;try{await navigator.clipboard.writeText(mOut[b.dataset.c])}catch{ok=0}if(ok){const t=b.dataset.t||(b.dataset.t=b.textContent);b.textContent='✓ '+M.done;setTimeout(()=>b.textContent=t,1600)}}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-mail]'))mailOpen()});

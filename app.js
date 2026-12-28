@@ -92,6 +92,7 @@ function card(){
   a.w.forEach(w=>(w[1]==='i'?ins:lead).push(rowHTML(w)));
   const open=$('ins')?.open&&card.c===cur;card.c=cur;
   $('card').innerHTML=`<div class="head"><h2>${E(a.n)}</h2><span class="mono sub">${E([a.o,a.k].filter(Boolean).join(' / ')+(a.f?' ('+a.f.split(' ').join(', ')+')':''))}</span></div>
+${canMail(a)?`<div class="acts"><button type="button" class="ml" data-mail aria-haspopup="dialog">✉ ${M.btn}</button></div>`:''}
 <div class="notes">${ns.map(noteHTML).join('')}</div>
 <h3>${L.official} <span class="sub">(${a.d?L.asof+' '+date(a.d):L.nodate}${/^[IVX]+$/.test(a.r)?', '+L.region+' '+a.r:''})</span></h3>
 ${lead.join('')}<div class="row"><div><span class="role">${L.office}</span><br>${a.t.length?a.t.map(tel).join('<br>'):`<span class="role">${L.noph}</span>`}${a.x?`<br><span class="role">${L.ext}</span> <span class="ph">${E(a.x)}</span>`:''}</div></div>
@@ -191,6 +192,7 @@ addEventListener('hashchange',()=>{const i=byHash();if(i>=0&&i!==cur)pick(i)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-load.t>60000){load.t=Date.now();load()}});load.t=Date.now();
 document.title=L.title;document.querySelectorAll('[data-s]').forEach(e=>{const v=L[e.dataset.s];if(e.dataset.s==='why')e.innerHTML=v;else e.textContent=v});
 PK.q.placeholder=L.search;PK.q.setAttribute('aria-label',L.find);$('x').setAttribute('aria-label',L.clr);$('post').textContent=L.post;$('share').textContent=L.share;$('refresh').textContent=L.refresh;
+/*MAIL*/
 shut();card();log();formShape();load();
 fetch('https://tally.yuki.sh/counters/wamware/afac-airport-contacts',{method:'POST'}).catch(()=>{});
 }

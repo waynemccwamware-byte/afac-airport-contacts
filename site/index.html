@@ -104,7 +104,7 @@ footer{margin:16px auto 0;border-top:1px solid var(--bezel);padding-top:10px}
 @media(max-width:560px){body{padding-top:20px}}@media(max-width:760px){.row .rep{text-align:left}.row .acts{justify-content:flex-start}.row{grid-template-columns:1fr}form{grid-template-columns:1fr}.step{padding:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
-<!-- GGP-FOOTER-CSS START v1.23 · 21-Dec-2026 · shared footer styles + language core, App Conventions §5b · master: Control Panel repo tools/ggp-footer -->
+<!-- GGP-FOOTER-CSS START v1.24 · 28-Dec-2026 · shared footer styles + language core, App Conventions §5b · master: Control Panel repo tools/ggp-footer -->
 <script>
 (function () {
   if (window.ggpCount) return;
@@ -207,7 +207,8 @@ footer{margin:16px auto 0;border-top:1px solid var(--bezel);padding-top:10px}
       if (l === 'es' && !es) { try { fetch('https://tally.yuki.sh/counters/wamware/ggp-es-picked', { method: 'POST', keepalive: true }); } catch (e) {} }
       if (l === lang && explicit) return;
       var u = new URL(location.href); u.searchParams.delete('lang');
-      location.replace(u.toString());
+      // v1.24: with a #part in the address, replacing it with itself only jumps within the page, so reload for real
+      if (u.hash && u.toString() === location.href) location.reload(); else location.replace(u.toString());
     }
   };
   // English | Español switch: any .ggp-lang-switch holding buttons with data-ggp-lang="en" / "es".
@@ -334,7 +335,7 @@ footer{margin:16px auto 0;border-top:1px solid var(--bezel);padding-top:10px}
 <div class="rig">
 <div class="ggp-nav-row"><nav id="ggpNav" class="ggp-nav" data-ggp-nav="home" aria-label="GeezerGeek Pilot apps"></nav>
 <div class="ggp-lang-switch" role="group" aria-label="Language / Idioma"><button type="button" data-ggp-lang="en" lang="en">English</button><button type="button" data-ggp-lang="es" lang="es">Español</button></div></div>
-<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.3.1</span></div>
+<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.3.2</span></div>
 <div class="purpose"><p class="why" data-s="why"></p><button type="button" id="share"></button></div>
 <p class="hold" id="hold" hidden></p>
 <section class="step"><h2><span class="num">1</span><span data-s="find"></span></h2>
@@ -355,7 +356,7 @@ footer{margin:16px auto 0;border-top:1px solid var(--bezel);padding-top:10px}
 <section class="step"><h2><span class="num" id="lognum">3</span><span data-s="recent"></span></h2><div id="log"></div></section>
 <p class="fine" data-s="fine"></p>
 <p class="fine" data-s="src"></p>
-<!-- GGP-FOOTER START v1.23 · 21-Dec-2026 · shared footer, App Conventions §5a · master: Control Panel repo tools/ggp-footer -->
+<!-- GGP-FOOTER START v1.24 · 28-Dec-2026 · shared footer, App Conventions §5a · master: Control Panel repo tools/ggp-footer -->
 <footer class="ggp-footer" data-ggp-app="AFAC Airport Contacts">
   <div class="ggp-back"><a href="https://geezer-geek-pilot-control-panel.netlify.app/" data-es="&larr; Volver a las apps de GeezerGeek Pilot">&larr; Back to GeezerGeek Pilot Apps</a></div>
   <div class="ggp-credit">Wayne McClelland (<a href="https://geezer-geek-pilot-control-panel.netlify.app/airports/" target="_blank" rel="noopener" data-es="aeropuertos visitados">airports visited</a>), <a href="https://youtube.com/@GeezerGeekPilot" target="_blank" rel="noopener">GeezerGeek Pilot</a>, <a href="https://geezer-geek-pilot-control-panel.netlify.app/reference" target="_blank" rel="noopener" data-es="Material de referencia">Reference Materials</a>, <a href="https://geezer-geek-pilot-control-panel.netlify.app/data-sources/" target="_blank" rel="noopener" data-es="Fuentes de datos">Data sources</a></div>
@@ -494,8 +495,6 @@ phoneChars:'El teléfono contiene letras o símbolos.',phoneLen:'Un número mexi
 dup:'La AFAC ya indica exactamente eso.',dupn:'Ya está en una nota adhesiva. Toca "Funcionó" en ella.',rate:'Demasiadas notas desde esta conexión. Intenta de nuevo en unos minutos.',busy:'Se está publicando mucho en este momento. Intenta más tarde.',paused:'Las publicaciones están en pausa. Aún puedes consultar los contactos.',fail:'No se pudo enviar. Intenta de nuevo.',nonotes:'No se pudieron cargar las notas de los pilotos. El directorio AFAC sigue disponible.',posted:'Publicado como nota adhesiva',removed:'Nota quitada',nolog:'Aún no hay notas.',
 adm:'Admin',pause:'Pausar publicaciones',resume:'Reanudar publicaciones',restore:'Restaurar',out:'Salir de admin'}};
 const G=window.ggpLang||{es:false},es=!!G.es,L=es?S.es:S.en;
-// The shared switch reloads by address; with #MMLT on the end the browser only sees a jump within the page. So: drop ?lang=, then really reload.
-if(G.set){const set0=G.set;G.set=l=>{if(l===G.lang)return set0(l);const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u);set0(l);location.reload()}}
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const fill=(s,a)=>s.replace(/\{(\w+)\}/g,(m,k)=>a[k]??m);
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('afacc.'+k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem('afacc.'+k,JSON.stringify(v))}catch{}};
@@ -643,7 +642,7 @@ shut();card();log();formShape();load();
 fetch('https://tally.yuki.sh/counters/wamware/afac-airport-contacts',{method:'POST'}).catch(()=>{});
 }
 </script>
-<!-- GGP-FOOTER-JS START v1.23 · 21-Dec-2026 · shared footer script, App Conventions §6a/§6b · master: Control Panel repo tools/ggp-footer -->
+<!-- GGP-FOOTER-JS START v1.24 · 28-Dec-2026 · shared footer script, App Conventions §6a/§6b · master: Control Panel repo tools/ggp-footer -->
 <script>
 (() => {
   if (window.__ggpFooter) return;

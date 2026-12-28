@@ -9,6 +9,7 @@ Netlify publishes `site/` and `netlify/functions/` from `main` on every push. Sh
 - Env var `ADMIN_KEY` (secret): admin link `/#admin=<key>` shows Remove, Restore and Pause posting.
 
 ## Versions
+- v1.3.2 (28-Dec-2026): the language fix now comes from the shared footer (v1.24), not this app.
 - v1.3.1 (28-Dec-2026): English | Español works with an airport code in the address (#MMLT), where the shared switch did not reload.
 - v1.3 (28-Dec-2026): the × in the airport field clears the page (App Conventions §3j); the Worked / Didn't work buttons stay put after a tap.
 - v1.2 (28-Dec-2026): the line under the buttons says how many pilots a contact worked or didn't work for.

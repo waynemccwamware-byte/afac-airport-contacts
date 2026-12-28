@@ -37,8 +37,6 @@ phoneChars:'El teléfono contiene letras o símbolos.',phoneLen:'Un número mexi
 dup:'La AFAC ya indica exactamente eso.',dupn:'Ya está en una nota adhesiva. Toca "Funcionó" en ella.',rate:'Demasiadas notas desde esta conexión. Intenta de nuevo en unos minutos.',busy:'Se está publicando mucho en este momento. Intenta más tarde.',paused:'Las publicaciones están en pausa. Aún puedes consultar los contactos.',fail:'No se pudo enviar. Intenta de nuevo.',nonotes:'No se pudieron cargar las notas de los pilotos. El directorio AFAC sigue disponible.',posted:'Publicado como nota adhesiva',removed:'Nota quitada',nolog:'Aún no hay notas.',
 adm:'Admin',pause:'Pausar publicaciones',resume:'Reanudar publicaciones',restore:'Restaurar',out:'Salir de admin'}};
 const G=window.ggpLang||{es:false},es=!!G.es,L=es?S.es:S.en;
-// The shared switch reloads by address; with #MMLT on the end the browser only sees a jump within the page. So: drop ?lang=, then really reload.
-if(G.set){const set0=G.set;G.set=l=>{if(l===G.lang)return set0(l);const u=new URL(location.href);u.searchParams.delete('lang');history.replaceState(null,'',u);set0(l);location.reload()}}
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const fill=(s,a)=>s.replace(/\{(\w+)\}/g,(m,k)=>a[k]??m);
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('afacc.'+k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem('afacc.'+k,JSON.stringify(v))}catch{}};

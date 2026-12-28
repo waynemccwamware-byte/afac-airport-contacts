@@ -335,7 +335,7 @@ footer{margin:16px auto 0;border-top:1px solid var(--bezel);padding-top:10px}
 <div class="rig">
 <div class="ggp-nav-row"><nav id="ggpNav" class="ggp-nav" data-ggp-nav="home" aria-label="GeezerGeek Pilot apps"></nav>
 <div class="ggp-lang-switch" role="group" aria-label="Language / Idioma"><button type="button" data-ggp-lang="en" lang="en">English</button><button type="button" data-ggp-lang="es" lang="es">Español</button></div></div>
-<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.3.2</span></div>
+<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.4</span></div>
 <div class="purpose"><p class="why" data-s="why"></p><button type="button" id="share"></button></div>
 <p class="hold" id="hold" hidden></p>
 <section class="step"><h2><span class="num">1</span><span data-s="find"></span></h2>
@@ -461,7 +461,7 @@ const DATA=[{"n":"Acapulco","k":"ACA","o":"MMAA","r":"VI","d":"2023-06-16","p":"
 const S={en:{
 title:'AFAC Airport Contacts',why:"<b>Purpose:</b> Reach the right AFAC office at any Mexican airport. AFAC's own listing stays as published; pilots' corrections go on top as sticky notes. Unofficial: not run by or connected with AFAC.",
 find:'Find an airport',search:'Airport, code or person',clr:'Clear airport',none:'No match.',fix:'Post a correction',kind:'What are you reporting?',
-k:{new:'Someone else holds this post',edit:'Fix the name, email or phone of someone listed',gone:'Someone listed has left',office:'Office phone number'},
+k:{new:'Someone else is comandante',insp:'Add an inspector',edit:'Fix the name, email or phone of someone listed',gone:'Someone listed has left',office:'Office phone number'},
 person:'Who?',role:'Post',name:'Name',nameFix:'Correct name (only if it changes)',email:'Email (@afac.gob.mx)',phone:'Office phone (10 digits)',clear:'Clear',recent:'Recent notes',post:'Post it',posting:'Posting…',
 fine:'Notes appear right away after automatic checks. No person, and not AFAC, has verified them, so confirm anything important before you rely on it. Please post office contacts only, no personal cell numbers. To limit abuse we keep a scrambled code for the device and connection that posted or voted, never your name. To have an entry removed, use the Feedback button.',
 src:'Official data: AFAC, Directorio de Autoridades Aeronáuticas, 02-May-2025. ICAO codes: OurAirports.',share:'Share this app',copied:'Link copied',
@@ -469,7 +469,7 @@ roles:{c:'Comandante',a:'Acting comandante (encargado)',g:'Comandante General',t
 official:'AFAC listing',asof:'page dated',nodate:'page date not legible',office:'Office phone',ext:'Cisco ext.',noph:'No phone listed',noem:'No email listed',region:'AFAC region',insp:'Inspectors',
 noteFor:{new:'New {r}',edit:'Correction',gone:'No longer here',office:'Office phone'},instead:'AFAC lists {n}',was:'AFAC lists: ',by:'Pilot-reported {d}, unconfirmed',conf:'Pilot-reported {d}',
 yes:'Worked',no:"Didn't work",rep0:'No reports yet',w1:'Worked for 1 pilot',wn:'Worked for {n} pilots',x1:"Didn't work for 1 pilot",xn:"Didn't work for {n} pilots",saving:'Saving…',saved:'Saved',hid:"Didn't work for several pilots: {t}",undo:'Remove',undoQ:'Remove this note?',see:'See note',noted:'See sticky note above',
-ok:{name:'Name looks reasonable',email:'Email is a valid AFAC address',phone:'Phone is a valid Mexican number'},need:'Fill in {x}.',needs:{new:'a name',edit:'at least one correction',gone:'who has left',office:'a phone number'},
+ok:{name:'Name looks reasonable',email:'Email is a valid AFAC address',phone:'Phone is a valid Mexican number'},need:'Fill in {x}.',needs:{new:'a name',insp:'a name',edit:'at least one correction',gone:'who has left',office:'a phone number'},
 accent:'Accent removed: {0} becomes {1}',near:'Name says "{0}" but the email says "{1}": one may be misspelled',far:'Email does not resemble the name',area:'Area code {0}, but the office line is {1}',
 nameChars:'Name has numbers or symbols in it.',nameShort:'Give a first and last name.',nameOdd:'That does not look like a real name.',
 emailForm:'That is not a complete email address.',emailLook:'{0} is a look-alike, not afac.gob.mx.',emailDomain:'Only @afac.gob.mx addresses are accepted, not {0}.',
@@ -479,7 +479,7 @@ adm:'Admin',pause:'Pause posting',resume:'Resume posting',restore:'Restore',out:
 },es:{
 title:'Contactos AFAC por aeropuerto',why:'<b>Propósito:</b> contacta a la oficina correcta de la AFAC en cualquier aeropuerto de México. El directorio de la AFAC se conserva como fue publicado; las correcciones de los pilotos van encima como notas adhesivas. No oficial: sin relación con la AFAC.',
 find:'Busca un aeropuerto',search:'Aeropuerto, código o persona',clr:'Borrar aeropuerto',none:'Sin resultados.',fix:'Publica una corrección',kind:'¿Qué quieres reportar?',
-k:{new:'Otra persona ocupa el puesto',edit:'Corregir nombre, correo o teléfono de alguien en la lista',gone:'Alguien en la lista ya no está',office:'Teléfono de la oficina'},
+k:{new:'Otra persona es comandante',insp:'Agregar un inspector',edit:'Corregir nombre, correo o teléfono de alguien en la lista',gone:'Alguien en la lista ya no está',office:'Teléfono de la oficina'},
 person:'¿Quién?',role:'Puesto',name:'Nombre',nameFix:'Nombre correcto (solo si cambia)',email:'Correo (@afac.gob.mx)',phone:'Teléfono de oficina (10 dígitos)',clear:'Borrar',recent:'Notas recientes',post:'Publicar',posting:'Publicando…',
 fine:'Las notas aparecen de inmediato tras una revisión automática. No las ha verificado ninguna persona ni la AFAC, así que confirma lo importante antes de usarlo. Publica solo contactos de oficina, no celulares personales. Para evitar abusos guardamos un código cifrado del dispositivo y la conexión que publica o vota, nunca tu nombre. Para pedir que se quite un dato, usa el botón Comentarios.',
 src:'Datos oficiales: AFAC, Directorio de Autoridades Aeronáuticas, 02-may-2025. Códigos OACI: OurAirports.',share:'Compartir esta app',copied:'Enlace copiado',
@@ -487,7 +487,7 @@ roles:{c:'Comandante',a:'Encargado de la comandancia',g:'Comandante General',t:'
 official:'Directorio AFAC',asof:'página con fecha',nodate:'fecha de página ilegible',office:'Teléfono de oficina',ext:'Ext. Cisco',noph:'Sin teléfono en la lista',noem:'Sin correo en la lista',region:'Región AFAC',insp:'Inspectores',
 noteFor:{new:'Nuevo: {r}',edit:'Corrección',gone:'Ya no está aquí',office:'Teléfono de oficina'},instead:'La AFAC indica a {n}',was:'La AFAC indica: ',by:'Reportado por un piloto el {d}, sin confirmar',conf:'Reportado por un piloto el {d}',
 yes:'Funcionó',no:'No funcionó',rep0:'Sin reportes aún',w1:'Funcionó para 1 piloto',wn:'Funcionó para {n} pilotos',x1:'No funcionó para 1 piloto',xn:'No funcionó para {n} pilotos',saving:'Guardando…',saved:'Guardado',hid:'No funcionó para varios pilotos: {t}',undo:'Quitar',undoQ:'¿Quitar esta nota?',see:'Ver nota',noted:'Ve la nota adhesiva arriba',
-ok:{name:'El nombre parece razonable',email:'El correo es una dirección válida de la AFAC',phone:'El teléfono es un número mexicano válido'},need:'Falta {x}.',needs:{new:'el nombre',edit:'al menos una corrección',gone:'quién ya no está',office:'el teléfono'},
+ok:{name:'El nombre parece razonable',email:'El correo es una dirección válida de la AFAC',phone:'El teléfono es un número mexicano válido'},need:'Falta {x}.',needs:{new:'el nombre',insp:'el nombre',edit:'al menos una corrección',gone:'quién ya no está',office:'el teléfono'},
 accent:'Se quitó el acento: {0} queda como {1}',near:'El nombre dice "{0}" pero el correo dice "{1}": uno puede estar mal escrito',far:'El correo no se parece al nombre',area:'Clave lada {0}, pero la oficina usa {1}',
 nameChars:'El nombre contiene números o símbolos.',nameShort:'Escribe nombre y apellido.',nameOdd:'No parece un nombre real.',
 emailForm:'No es una dirección de correo completa.',emailLook:'{0} es una imitación, no es afac.gob.mx.',emailDomain:'Solo se aceptan correos @afac.gob.mx, no {0}.',
@@ -596,8 +596,8 @@ document.addEventListener('pointerdown',e=>{if(open&&!e.target.closest('.pick'))
 // ---- form
 function formShape(keep){if(cur<0)return;$('at').textContent=A().n;
   const k=$('kind').value||'new',a=A(),p=$('person').value,r=$('role').value;
-  $('kind').innerHTML=Object.entries(L.k).filter(([x])=>a.w.length||x==='new'||x==='office').map(([v,t])=>`<option value="${v}">${t}</option>`).join('');$('kind').value=k;if(!$('kind').value)$('kind').value='new';
-  $('role').innerHTML=['c','a','i'].map(v=>`<option value="${v}">${L.roles[v]}</option>`).join('');$('role').value=r||'c';
+  $('kind').innerHTML=Object.entries(L.k).filter(([x])=>a.w.length||x==='new'||x==='insp'||x==='office').map(([v,t])=>`<option value="${v}">${t}</option>`).join('');$('kind').value=k;if(!$('kind').value)$('kind').value='new';
+  $('role').innerHTML=['c','a'].map(v=>`<option value="${v}">${L.roles[v]}</option>`).join('');$('role').value=r||'c';
   $('person').innerHTML=a.w.map((w,i)=>`<option value="${i}">${E(w[0])}</option>`).join('');if(keep&&p)$('person').value=p;
   const K=$('kind').value;$('lp').hidden=!(K==='edit'||K==='gone');$('lr').hidden=K!=='new';$('ln').hidden=K==='gone'||K==='office';$('le').hidden=$('ln').hidden;$('lh').hidden=K==='gone';
   $('nl').textContent=K==='edit'?L.nameFix:L.name;check();
@@ -606,7 +606,8 @@ let ready=null,busy=false;
 function check(){
   if(cur<0){ready=null;return}
   const k=$('kind').value,a=A(),w=a.w[+$('person').value],vis=(l,i)=>$(l).hidden?'':$(i).value;
-  const r=checkNote({kind:k,role:$('role').value,who:k==='edit'||k==='gone'?w&&w[0]:'',name:vis('ln','name'),email:vis('le','email'),phone:vis('lh','phone')},a,notes.filter(n=>n.a===a.id)),out=[];
+  const r=checkNote({kind:k==='insp'?'new':k,role:k==='insp'?'i':$('role').value,   // 'insp' is saved as kind new, post inspector
+    who:k==='edit'||k==='gone'?w&&w[0]:'',name:vis('ln','name'),email:vis('le','email'),phone:vis('lh','phone')},a,notes.filter(n=>n.a===a.id)),out=[];
   const add=(c,t)=>out.push(`<li class="${c}">${E(t)}</li>`);
   for(const key of['name','email','phone']){const x=r.parts[key];if(!x.v)continue;x.bad.forEach(b=>add('no',fill(L[b[0]],b.slice(1))));if(!x.bad.length){if(!x.flag.length||x.flag[0][0]!=='far')add('ok',L.ok[key]+(key==='phone'?': '+x.v:''));x.flag.forEach(f=>add('fl',flagText(f)))}}
   if(r.err==='need'&&(r.parts.name.v||r.parts.email.v||r.parts.phone.v))add('no',fill(L.need,{x:L.needs[k]}));

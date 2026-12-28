@@ -50,7 +50,7 @@ const codeAt=h=>{let i=DATA.findIndex(a=>a.id===h||a.o===h);if(i<0)i=DATA.findIn
 const byHash=()=>{const h=decodeURIComponent(location.hash.slice(1)).toUpperCase();return h?codeAt(h):-1};
 if(/^#admin=/.test(location.hash)){put('adm',location.hash.slice(7));history.replaceState(null,'',location.pathname+location.search)}
 let admin=get('adm',''),votes=get('votes',{}),mine=get('mine',{}),notes=[],tally={},paused=false,gone=[],loaded=0;
-let cur=byHash();if(cur<0)cur=DATA.findIndex(a=>a.id===get('last','GDL'));if(cur<0)cur=0;
+let cur=byHash();if(cur<0){const l=get('last','GDL');cur=l===''?-1:Math.max(0,DATA.findIndex(a=>a.id===l))}   // -1 = no airport (cleared with the ×)
 const A=()=>DATA[cur],of=id=>DATA.find(a=>a.id===id);
 // ---- shared notes
 async function api(op,body){
@@ -84,6 +84,7 @@ function rowHTML(w){
   return `<div class="row"><div class="l"><b>${E(w[0])}</b> ${w[1]!=='i'?`<span class="role">${L.roles[w[1]]}</span>`:''}<br>${w[2]?mail(w[2]):`<span class="role">${L.noem}</span>`}${has?`<div class="tag">${L.noted}</div>`:''}</div>${w[2]?vb('o:'+a.id+':'+w[2]):''}</div>`;
 }
 function card(){
+  $('card').hidden=$('fix').hidden=cur<0;$('lognum').textContent=cur<0?2:3;if(cur<0){card.c=cur;return}
   const a=A(),ns=notes.filter(n=>n.a===a.id).sort((x,y)=>y.at-x.at),lead=[],ins=[];
   a.w.forEach(w=>(w[1]==='i'?ins:lead).push(rowHTML(w)));
   const open=$('ins')?.open&&card.c===cur;card.c=cur;
@@ -119,19 +120,23 @@ function show(){
   PK.box.hidden=false;PK.q.setAttribute('aria-expanded','true');hi();
 }
 function hi(){[...PK.box.children].forEach((e,j)=>{e.classList.toggle('on',j===on);e.setAttribute('aria-selected',j===on)});const e=PK.box.children[on];if(e){PK.box.scrollTop=Math.max(0,e.offsetTop-PK.box.clientHeight/2+20);PK.q.setAttribute('aria-activedescendant','o'+on)}}
-function shut(){open=false;typed=false;PK.box.hidden=true;PK.q.setAttribute('aria-expanded','false');PK.q.value=label(A())}
+function shut(){open=false;typed=false;PK.box.hidden=true;PK.q.setAttribute('aria-expanded','false');PK.q.removeAttribute('aria-activedescendant');PK.q.value=cur<0?'':label(A());xb()}
+const xb=()=>{$('x').hidden=!PK.q.value};
+// the ×, or leaving the field empty: no airport, and nothing left from the last one (App Conventions §3j)
+function wipe(){cur=-1;put('last','');history.replaceState(null,'',location.pathname+location.search);clear();shut();card()}
+const leave=()=>{if(typed&&!PK.q.value.trim())wipe();else shut()};
 const pick=i=>{cur=i;put('last',A().id);history.replaceState(null,'','#'+(A().o&&DATA.filter(a=>a.o===A().o).length===1?A().o:A().id));shut();card();formShape()};
 PK.q.onfocus=()=>{if(!open){show();PK.q.select();setTimeout(()=>{if(!typed)PK.q.select()},0)}};PK.q.onclick=()=>{if(!open)show()};
-PK.q.oninput=()=>{typed=true;show()};
+PK.q.oninput=()=>{typed=true;xb();show()};
 PK.q.onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];
   if(d){e.preventDefault();if(!open)return show();if(items.length){on=(on+d+items.length)%items.length;hi()}}
   else if(e.key==='Enter'){e.preventDefault();if(open&&items[on]){pick(items[on].i);PK.q.blur()}}
-  else if(e.key==='Escape'){shut();PK.q.blur()}else if(e.key==='Tab'&&open){if(typed&&items[on])pick(items[on].i);else shut()}};
-$('x').onclick=()=>{PK.q.value='';typed=true;PK.q.focus();show()};
+  else if(e.key==='Escape'){shut();PK.q.blur()}else if(e.key==='Tab'&&open){if(typed&&PK.q.value.trim()&&items[on])pick(items[on].i);else leave()}};
+$('x').onclick=()=>{wipe();PK.q.focus();show()};
 PK.box.onclick=e=>{const li=e.target.closest('[data-j]');if(li){pick(items[+li.dataset.j].i);PK.q.blur()}};
-document.addEventListener('pointerdown',e=>{if(open&&!e.target.closest('.pick'))shut()});
+document.addEventListener('pointerdown',e=>{if(open&&!e.target.closest('.pick'))leave()});
 // ---- form
-function formShape(keep){$('at').textContent=A().n;
+function formShape(keep){if(cur<0)return;$('at').textContent=A().n;
   const k=$('kind').value||'new',a=A(),p=$('person').value,r=$('role').value;
   $('kind').innerHTML=Object.entries(L.k).filter(([x])=>a.w.length||x==='new'||x==='office').map(([v,t])=>`<option value="${v}">${t}</option>`).join('');$('kind').value=k;if(!$('kind').value)$('kind').value='new';
   $('role').innerHTML=['c','a','i'].map(v=>`<option value="${v}">${L.roles[v]}</option>`).join('');$('role').value=r||'c';
@@ -141,6 +146,7 @@ function formShape(keep){$('at').textContent=A().n;
 }
 let ready=null,busy=false;
 function check(){
+  if(cur<0){ready=null;return}
   const k=$('kind').value,a=A(),w=a.w[+$('person').value],vis=(l,i)=>$(l).hidden?'':$(i).value;
   const r=checkNote({kind:k,role:$('role').value,who:k==='edit'||k==='gone'?w&&w[0]:'',name:vis('ln','name'),email:vis('le','email'),phone:vis('lh','phone')},a,notes.filter(n=>n.a===a.id)),out=[];
   const add=(c,t)=>out.push(`<li class="${c}">${E(t)}</li>`);

@@ -114,10 +114,10 @@ label input,label select{margin-top:3px;color:var(--text)}
 #mail .ck{display:flex;gap:10px;align-items:center;min-height:44px;padding:4px 0;font-size:14px;color:var(--text);cursor:pointer}#mail .ck b{font-weight:600}
 #mail .ck input{flex:none;width:20px;height:20px;min-height:0;margin:0;accent-color:var(--amber)}
 #mail small,#mail .sub{color:var(--muted);font-size:13px}#mail .em{font-size:13px;overflow-wrap:anywhere}
-.dt{position:relative;display:flex;align-items:center;min-height:44px;margin-top:3px;background:var(--bg);border:1px solid var(--hi);border-radius:6px;padding:8px 10px;font-size:16px;color:var(--text)}
-.dt b{font-weight:400}.dt.no b{color:var(--muted)}.dt:focus-within{outline:2px solid var(--amber);outline-offset:2px}
-.dt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;-webkit-appearance:none}
-.dt input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.datef{display:flex;align-items:stretch;margin-top:3px}.datef>input{flex:1;color:var(--text);border-radius:6px 0 0 6px}.datef .bad{border-color:var(--bad)}
+.cal{position:relative;flex:none;display:flex;align-items:center;justify-content:center;width:44px;border:1px solid var(--hi);border-left:0;border-radius:0 6px 6px 0;color:var(--amber);overflow:hidden}.cal:hover{background:#f5a6231f}.cal svg{width:18px;height:18px}
+.cal input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0;margin:0}
+.dh{display:block;min-height:19px;margin-top:2px}#mail .dh.no{color:var(--bad)}
 #m-pv{background:var(--bg);border:1px solid var(--bezel);border-radius:6px;padding:2px 12px 12px}#m-pv p{margin:8px 0}#m-pv .bd{white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid var(--bezel);padding-top:10px;max-height:340px;overflow:auto}
 #mail mark{background:var(--note);color:var(--ink);font-weight:600;border-radius:2px;padding:0 2px}
 #m-warn{list-style:none;margin:8px 0;padding:0;color:var(--amber);font-size:13.5px}#m-att{margin:8px 0;font-size:14px}
@@ -136,7 +136,7 @@ footer{margin:16px auto 0;border-top:1px solid var(--bezel);padding-top:10px}
 <div class="rig">
 <div class="ggp-nav-row"><nav id="ggpNav" class="ggp-nav" data-ggp-nav="home" aria-label="GeezerGeek Pilot apps"></nav>
 <div class="ggp-lang-switch" role="group" aria-label="Language / Idioma"><button type="button" data-ggp-lang="en" lang="en">English</button><button type="button" data-ggp-lang="es" lang="es">Español</button></div></div>
-<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.8</span></div>
+<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.9</span></div>
 <div class="purpose"><p class="why" data-s="why"></p><div class="pb"><button type="button" id="share"></button><button type="button" id="refresh"></button></div></div>
 <p class="hold" id="hold" hidden></p>
 <section class="step"><h2><span class="num">1</span><span data-s="find"></span></h2>

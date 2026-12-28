@@ -9,6 +9,7 @@ Netlify publishes `site/` and `netlify/functions/` from `main` on every push. Sh
 - Env var `ADMIN_KEY` (secret): admin link `/#admin=<key>` shows Remove, Restore and Pause posting.
 
 ## Versions
+- v1.10.2 (28-Dec-2026): if the route skips the airport on screen, the AIU email goes to the first landing on the route, with an amber note.
 - v1.10.1 (28-Dec-2026): arrival time starts at 11:00 (then the last time used), a real value; the other grey values say "e.g.". The signature has its own email field, under the phone.
 - v1.10 (28-Dec-2026): sample emails are all Spanish first, then all English under a divider; reminders (blanks still to fill in, documents to attach) name each item in inverted amber.
 - v1.9.1 (28-Dec-2026): dates also take a weekday in front, the month first (Feb 11, 2027) and no year (the next time that day comes).

@@ -109,12 +109,13 @@ label input,label select{margin-top:3px;color:var(--text)}
 #mail button,#mail .go{font:inherit;color:inherit;cursor:pointer;min-height:40px;border-radius:6px;border:1px solid var(--hi);background:transparent;padding:6px 14px;display:inline-flex;align-items:center;text-decoration:none}
 #mail button:hover{border-color:var(--teal)}#mail #m-x{border:0;font-size:22px;width:44px;justify-content:center;padding:0;color:var(--muted)}
 #mail .go{background:var(--amber);border-color:var(--amber);color:#10141a;font-weight:600}#mail .go.dis{opacity:.4;cursor:not-allowed}
-.cols{display:grid;gap:0 24px}.two{display:grid;grid-template-columns:auto 1fr;gap:0 18px}
+.cols{display:grid;gap:0 24px}.two{display:grid;grid-template-columns:auto auto auto;justify-content:start;gap:0 16px}
 /* 12 columns; pairs stay together on a phone too */
 .mg{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;align-items:start}.mg>*{grid-column:span 12}.mg .c4{grid-column:span 4}.mg .c6{grid-column:span 6}.mg .c8{grid-column:span 8}
 #m-ldate,.nx #m-lnext,#m-lpax{grid-column:span 7}#m-ltime,#m-lorg{grid-column:span 5}.nx #m-lpax{grid-column:span 12}
 .fp #m-lowner,.fp #m-ldate,.hu #m-lhum,.hu #m-lorg{grid-column:span 6}
-.mg label>span:first-child{white-space:nowrap}.mg .ck>span{white-space:normal!important}.mg input{padding:8px 7px}.hu #m-lhum{align-self:end}.cpy{display:flex;align-items:center;gap:6px}#mail .cpy button{padding:6px 10px}#mail legend small{font-weight:400}
+.mg label>span:first-child{white-space:nowrap}.mg .ck>span{white-space:normal!important}.mg input{padding:8px 7px}#mail textarea{display:block;font:inherit;font-size:16px;color:var(--text);width:100%;margin-top:3px;background:var(--bg);border:1px solid var(--hi);border-radius:6px;padding:8px 7px;resize:vertical}.hu #m-lhum{align-self:end}.cpy{display:flex;align-items:center;gap:6px}#mail .cpy button{padding:6px 10px}#mail legend small{font-weight:400}
+@media(max-width:560px){.two{gap:0 12px}#mail .two .ck{gap:6px;font-size:13px;line-height:1.35}}
 .cks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:0 12px;align-items:start}
 @media(min-width:900px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#mail #m-pv .bd{max-height:250px}
 .nx #m-ldate,.nx #m-lnext{grid-column:span 5}.nx #m-ltime{grid-column:span 2}.nx #m-lpax{grid-column:span 7}}
@@ -145,7 +146,7 @@ footer{margin:16px auto 0;border-top:1px solid var(--bezel);padding-top:10px}
 <div class="rig">
 <div class="ggp-nav-row"><nav id="ggpNav" class="ggp-nav" data-ggp-nav="home" aria-label="GeezerGeek Pilot apps"></nav>
 <div class="ggp-lang-switch" role="group" aria-label="Language / Idioma"><button type="button" data-ggp-lang="en" lang="en">English</button><button type="button" data-ggp-lang="es" lang="es">Español</button></div></div>
-<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.11.1</span></div>
+<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.12</span></div>
 <div class="purpose"><p class="why" data-s="why"></p><div class="pb"><button type="button" id="share"></button><button type="button" id="refresh"></button></div></div>
 <p class="hold" id="hold" hidden></p>
 <section class="step"><h2><span class="num">1</span><span data-s="find"></span></h2>

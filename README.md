@@ -9,6 +9,7 @@ Netlify publishes `site/` and `netlify/functions/` from `main` on every push. Sh
 - Env var `ADMIN_KEY` (secret): admin link `/#admin=<key>` shows Remove, Restore and Pause posting.
 
 ## Versions
+- v1.12 (28-Dec-2026): third email, General: the pilot's own subject and message, in Spanish, English or both; English alone gets a line of Spanish in front.
 - v1.11.1 (28-Dec-2026): the email preview is a short scrolling box on wide screens too, so the action buttons stay near the top.
 - v1.11 (28-Dec-2026): Email AFAC is wider and shorter: form and preview side by side from 900 px, related fields share a line on phones.
 - v1.10.2 (28-Dec-2026): if the route skips the airport on screen, the AIU email goes to the first landing on the route, with an amber note.

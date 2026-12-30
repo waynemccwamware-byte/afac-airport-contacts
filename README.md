@@ -9,6 +9,7 @@ Netlify publishes `site/` and `netlify/functions/` from `main` on every push. Sh
 - Env var `ADMIN_KEY` (secret): admin link `/#admin=<key>` shows Remove, Restore and Pause posting.
 
 ## Versions
+- v1.15 (29-Dec-2026): the humanitarian checkbox and note are in the AIU application email too; Enhanced AFAC Flight Plan has a checkbox for getting a new AIU on arrival, which adds a note in both languages.
 - v1.14 (29-Dec-2026): Email AFAC is now Compose Email to AFAC; sticky notes are smaller and titled PIREP; the Cisco extension is off the page (still in `data.json`); the Enhanced AFAC Flight Plan reminder lists the documents to merge and attach.
 - v1.13.2 (28-Dec-2026): link to the suggested filing process in the Enhanced AFAC Flight Plan email.
 - v1.13.1 (28-Dec-2026): translation errors show a short code.

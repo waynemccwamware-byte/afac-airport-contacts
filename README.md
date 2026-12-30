@@ -9,6 +9,7 @@ Netlify publishes `site/` and `netlify/functions/` from `main` on every push. Sh
 - Env var `ADMIN_KEY` (secret): admin link `/#admin=<key>` shows Remove, Restore and Pause posting.
 
 ## Versions
+- v1.14 (29-Dec-2026): Email AFAC is now Compose Email to AFAC; sticky notes are smaller and titled PIREP; the Cisco extension is off the page (still in `data.json`); the Enhanced AFAC Flight Plan reminder lists the documents to merge and attach.
 - v1.13.2 (28-Dec-2026): link to the suggested filing process in the Enhanced AFAC Flight Plan email.
 - v1.13.1 (28-Dec-2026): translation errors show a short code.
 - v1.13 (28-Dec-2026): Translate to Spanish in the General email (`netlify/functions/translate.mjs`, Claude through Netlify AI Gateway, billed to Netlify credits): at most 10 a day per connection and 50 a day overall. Messages are not stored.

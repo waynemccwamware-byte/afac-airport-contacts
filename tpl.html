@@ -52,23 +52,23 @@ h1{font-size:19px;margin:0;font-weight:600}
 .purpose{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;align-items:center;margin-bottom:8px}
 .why{margin:4px 0!important}
 .hold{color:var(--amber);margin:0 0 8px}
-.many{max-width:440px;border:1px dashed #8a7424;border-radius:6px;padding:0 10px}
+.many{max-width:330px;border:1px dashed #8a7424;border-radius:6px;padding:0 10px}
 .pin{background:var(--note);color:var(--ink);font-size:12px;font-weight:600;padding:0 6px;border-radius:2px;transform:rotate(-3deg)}
 .head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between}
 .head h2{font-size:22px;line-height:1.15;margin:0;font-weight:600}
 .sub{color:var(--muted);font-size:13px}
 /* sticky notes */
-.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;margin:16px 4px 20px;align-items:start}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:14px 4px 14px;align-items:start}
 .notes:empty{display:none}
-.note{position:relative;max-width:440px;background:linear-gradient(175deg,#fff0a3,var(--note) 60%,#f9d75d);color:var(--ink);padding:22px 16px 12px;transform:rotate(-.8deg);box-shadow:0 1px 1px #0006,0 14px 18px -8px #000b;border-radius:1px 1px 22px 2px/1px 1px 6px 2px}
+.note{position:relative;max-width:330px;font-size:13px;line-height:1.35;background:linear-gradient(175deg,#fff0a3,var(--note) 60%,#f9d75d);color:var(--ink);padding:13px 12px 8px;transform:rotate(-.8deg);box-shadow:0 1px 1px #0006,0 14px 18px -8px #000b;border-radius:1px 1px 22px 2px/1px 1px 6px 2px}
 .note:nth-child(even){transform:rotate(.7deg)}
-.note::before{content:"";position:absolute;top:-9px;left:50%;width:86px;height:20px;margin-left:-43px;background:#fff8;transform:rotate(1.5deg);box-shadow:0 1px 2px #0003}
-.note b.t{display:block;font:700 18px/1.25 Kalam,cursive}
-.note .who{font-weight:600;font-size:16px;margin-top:4px}
+.note::before{content:"";position:absolute;top:-8px;left:50%;width:64px;height:15px;margin-left:-32px;background:#fff8;transform:rotate(1.5deg);box-shadow:0 1px 2px #0003}
+.note b.t{display:block;font:700 15px/1.25 Kalam,cursive}
+.note .who{font-weight:600;font-size:14px;margin-top:1px}
 .note a{color:#0b4a6b}
-.note .meta{font-size:13px;color:#5b4d14;margin-top:6px}
-.note ul{margin:6px 0 0;padding-left:18px;font-size:13px}
-.step .note button{border-color:#8a7424;min-height:40px;padding:4px 10px;font-size:13px}
+.note .meta{font-size:12px;color:#5b4d14;margin-top:3px}.note .em,.note .ph{font-size:12.5px}.note .vote{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:5px}.note .acts,.note .rep{margin:0}
+.note ul{margin:3px 0 0;padding-left:16px;font-size:12px}
+.step .note button{border-color:#8a7424;min-height:32px;padding:2px 9px;font-size:12px}
 .step .note button:hover{background:#0001}
 .step .note button[aria-pressed=true]{background:#2b2408;color:var(--note)}
 .note.off{filter:saturate(.35);opacity:.75}
@@ -98,7 +98,7 @@ label input,label select{margin-top:3px;color:var(--text)}
 .try{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
 .try button{font-size:13px;min-height:36px;padding:3px 10px}
 .step .ml{border-color:var(--amber);color:var(--amber);font-weight:600}
-/* Email AFAC pop-up */
+/* Compose Email to AFAC pop-up */
 #mail{width:min(1100px,calc(100vw - 16px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;padding:0 14px 14px;background:var(--panel);color:var(--text);border:1px solid var(--hi);border-radius:10px;box-shadow:0 20px 60px #000a}
 #mail::backdrop{background:#000a}
 #mail .mh{position:sticky;top:0;z-index:2;background:var(--panel);display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 -14px;padding:6px 6px 6px 14px;border-bottom:1px solid var(--bezel)}
@@ -132,6 +132,7 @@ label input,label select{margin-top:3px;color:var(--text)}
 /* reminders: the suite's inverted amber notice */
 #m-warn{list-style:none;margin:0;padding:0}#m-warn li,#m-att{margin:8px 0;padding:8px 12px;border-radius:8px;background:var(--amber);color:#1a1200;font-size:13.5px;line-height:1.45}
 #m-att button{border-color:#1a1200!important;min-height:36px;margin:4px 0 0 4px;padding:3px 10px}#m-warn b,#m-att b{font-weight:700}
+#m-att ol{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:4px 0;padding-left:22px;line-height:1.35}#m-att li:nth-child(n+9){grid-column:1/-1}
 #m-doc{margin:10px 0;font-size:14px}
 .sc{overflow-y:auto;border-bottom:1px solid var(--bezel);padding-right:8px;scrollbar-width:thin}
 .log{border-top:1px solid var(--bezel);padding:8px 0;display:flex;gap:10px;justify-content:space-between;align-items:center;font-size:13.5px}
@@ -148,7 +149,7 @@ footer{margin:16px auto 0;border-top:1px solid var(--bezel);padding-top:10px}
 <div class="rig">
 <div class="ggp-nav-row"><nav id="ggpNav" class="ggp-nav" data-ggp-nav="home" aria-label="GeezerGeek Pilot apps"></nav>
 <div class="ggp-lang-switch" role="group" aria-label="Language / Idioma"><button type="button" data-ggp-lang="en" lang="en">English</button><button type="button" data-ggp-lang="es" lang="es">Español</button></div></div>
-<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.13.2</span></div>
+<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.14</span></div>
 <div class="purpose"><p class="why" data-s="why"></p><div class="pb"><button type="button" id="share"></button><button type="button" id="refresh"></button></div></div>
 <p class="hold" id="hold" hidden></p>
 <section class="step"><h2><span class="num">1</span><span data-s="find"></span></h2>

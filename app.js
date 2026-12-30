@@ -8,7 +8,7 @@ person:'Who?',role:'Post',name:'Name',nameFix:'Correct name (only if it changes)
 fine:'Notes appear right away after automatic checks. No person, and not AFAC, has verified them, so confirm anything important before you rely on it. Please post office contacts only, no personal cell numbers. To limit abuse we keep a scrambled code for the device and connection that posted, voted or translated, never your name. To have an entry removed, use the Feedback button.',
 src:'Official data: AFAC, Directorio de Autoridades Aeronáuticas, 02-May-2025. ICAO codes: OurAirports.',share:'Share this app',refresh:'Refresh page',copied:'Link copied',
 roles:{c:'Comandante',a:'Acting comandante (encargado)',g:'Comandante General',t:'Comandante T-I',i:'Inspector',n:'Post not stated'},
-official:'AFAC listing',asof:'page dated',nodate:'page date not legible',office:'Office phone',ext:'Cisco ext.',noph:'No phone listed',noem:'No email listed',region:'AFAC region',insp:'Inspectors',
+official:'AFAC listing',asof:'page dated',nodate:'page date not legible',office:'Office phone',noph:'No phone listed',noem:'No email listed',region:'AFAC region',insp:'Inspectors',
 noteFor:{new:'New {r}',edit:'Correction',gone:'No longer here',office:'Office phone'},instead:'AFAC lists {n}',was:'AFAC lists: ',as:'AFAC lists this person as {r}',asq:'AFAC already lists this person as {r}. You can still post it.',by:'Pilot-reported {d}, unconfirmed',conf:'Pilot-reported {d}',
 yes:'Worked',no:"Didn't work",rep0:'No reports yet',w1:'Worked for 1 pilot',wn:'Worked for {n} pilots',x1:"Didn't work for 1 pilot",xn:"Didn't work for {n} pilots",saving:'Saving…',saved:'Saved',hid:"Didn't work for several pilots: {t}",undo:'Remove',undoQ:'Remove this note?',see:'See note',noted:'See sticky note above',
 ok:{name:'Name looks reasonable',email:'Email is a valid AFAC address',phone:'Phone is a valid Mexican number'},need:'Fill in {x}.',needs:{new:'a name',insp:'a name',edit:'at least one correction',gone:'who has left',office:'a phone number'},
@@ -26,7 +26,7 @@ person:'¿Quién?',role:'Puesto',name:'Nombre',nameFix:'Nombre correcto (solo si
 fine:'Las notas aparecen de inmediato tras una revisión automática. No las ha verificado ninguna persona ni la AFAC, así que confirma lo importante antes de usarlo. Publica solo contactos de oficina, no celulares personales. Para evitar abusos guardamos un código cifrado del dispositivo y la conexión que publica, vota o traduce, nunca tu nombre. Para pedir que se quite un dato, usa el botón Comentarios.',
 src:'Datos oficiales: AFAC, Directorio de Autoridades Aeronáuticas, 02-may-2025. Códigos OACI: OurAirports.',share:'Compartir esta app',refresh:'Actualizar página',copied:'Enlace copiado',
 roles:{c:'Comandante',a:'Encargado de la comandancia',g:'Comandante General',t:'Comandante T-I',i:'Inspector',n:'Puesto no indicado'},
-official:'Directorio AFAC',asof:'página con fecha',nodate:'fecha de página ilegible',office:'Teléfono de oficina',ext:'Ext. Cisco',noph:'Sin teléfono en la lista',noem:'Sin correo en la lista',region:'Región AFAC',insp:'Inspectores',
+official:'Directorio AFAC',asof:'página con fecha',nodate:'fecha de página ilegible',office:'Teléfono de oficina',noph:'Sin teléfono en la lista',noem:'Sin correo en la lista',region:'Región AFAC',insp:'Inspectores',
 noteFor:{new:'Nuevo: {r}',edit:'Corrección',gone:'Ya no está aquí',office:'Teléfono de oficina'},instead:'La AFAC indica a {n}',was:'La AFAC indica: ',as:'La AFAC indica a esta persona como {r}',asq:'La AFAC ya indica a esta persona como {r}. Aun así puedes publicarlo.',by:'Reportado por un piloto el {d}, sin confirmar',conf:'Reportado por un piloto el {d}',
 yes:'Funcionó',no:'No funcionó',rep0:'Sin reportes aún',w1:'Funcionó para 1 piloto',wn:'Funcionó para {n} pilotos',x1:'No funcionó para 1 piloto',xn:'No funcionó para {n} pilotos',saving:'Guardando…',saved:'Guardado',hid:'No funcionó para varios pilotos: {t}',undo:'Quitar',undoQ:'¿Quitar esta nota?',see:'Ver nota',noted:'Ve la nota adhesiva arriba',
 ok:{name:'El nombre parece razonable',email:'El correo es una dirección válida de la AFAC',phone:'El teléfono es un número mexicano válido'},need:'Falta {x}.',needs:{new:'el nombre',insp:'el nombre',edit:'al menos una corrección',gone:'quién ya no está',office:'el teléfono'},
@@ -79,7 +79,7 @@ function noteHTML(n){
   if(n.flags.length)b+='<ul>'+n.flags.map(f=>`<li>${E(flagText(f))}</li>`).join('')+'</ul>';
   const[y,x]=cnt(n.id);
   b+=`<div class="meta">${fill(y?L.conf:L.by,{d:date(day(n.at))})}</div>`;
-  const h=`<article class="note${x>y?' off':''}" id="n-${E(n.id)}"><b class="t">${E(headOf(n))}</b>${b}${vb(n.id)}</article>`;
+  const h=`<article class="note${x>y?' off':''}" id="n-${E(n.id)}"><b class="t">PIREP: ${E(headOf(n))}</b>${b}${vb(n.id)}</article>`;
   return x>=3&&x>y?`<details class="many"><summary>${E(fill(L.hid,{t:headOf(n)}))}</summary>${h}</details>`:h;
 }
 function rowHTML(w){
@@ -95,7 +95,7 @@ function card(){
 ${canMail(a)?`<div class="acts"><button type="button" class="ml" data-mail aria-haspopup="dialog">✉ ${M.btn}</button></div>`:''}
 <div class="notes">${ns.map(noteHTML).join('')}</div>
 <h3>${L.official} <span class="sub">(${a.d?L.asof+' '+date(a.d):L.nodate}${/^[IVX]+$/.test(a.r)?', '+L.region+' '+a.r:''})</span></h3>
-${lead.join('')}<div class="row"><div><span class="role">${L.office}</span><br>${a.t.length?a.t.map(tel).join('<br>'):`<span class="role">${L.noph}</span>`}${a.x?`<br><span class="role">${L.ext}</span> <span class="ph">${E(a.x)}</span>`:''}</div></div>
+${lead.join('')}<div class="row"><div><span class="role">${L.office}</span><br>${a.t.length?a.t.map(tel).join('<br>'):`<span class="role">${L.noph}</span>`}</div></div>
 ${ins.length?`<details id="ins"${open?' open':''}><summary>${L.insp} (${ins.length})</summary>${ins.join('')}</details>`:''}`;
 }
 function log(){

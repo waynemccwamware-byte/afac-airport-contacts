@@ -374,7 +374,7 @@ footer{margin:16px auto 0;border-top:1px solid var(--bezel);padding-top:10px}
 <div class="rig">
 <div class="ggp-nav-row"><nav id="ggpNav" class="ggp-nav" data-ggp-nav="home" aria-label="GeezerGeek Pilot apps"></nav>
 <div class="ggp-lang-switch" role="group" aria-label="Language / Idioma"><button type="button" data-ggp-lang="en" lang="en">English</button><button type="button" data-ggp-lang="es" lang="es">Español</button></div></div>
-<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.15.2</span></div>
+<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.15.3</span></div>
 <div class="purpose"><p class="why" data-s="why"></p><div class="pb"><button type="button" id="share"></button><button type="button" id="refresh"></button></div></div>
 <p class="hold" id="hold" hidden></p>
 <section class="step"><h2><span class="num">1</span><span data-s="find"></span></h2>
@@ -525,7 +525,7 @@ fine:'Las notas aparecen de inmediato tras una revisión automática. No las ha 
 src:'Datos oficiales: AFAC, Directorio de Autoridades Aeronáuticas, 02-may-2025. Códigos OACI: OurAirports.',share:'Compartir esta app',refresh:'Actualizar página',copied:'Enlace copiado',
 roles:{c:'Comandante',a:'Encargado de la comandancia',g:'Comandante General',t:'Comandante T-I',i:'Inspector',n:'Puesto no indicado'},
 official:'Directorio AFAC',asof:'página con fecha',nodate:'fecha de página ilegible',office:'Teléfono de oficina',noph:'Sin teléfono en la lista',noem:'Sin correo en la lista',region:'Región AFAC',insp:'Inspectores',
-noteFor:{new:'Nuevo: {r}',edit:'Corrección',gone:'Ya no está aquí',office:'Teléfono de oficina'},instead:'La AFAC indica a {n}',was:'La AFAC indica: ',as:'La AFAC indica a esta persona como {r}',asq:'La AFAC ya indica a esta persona como {r}. Aun así puedes publicarlo.',by:'Reportado por un piloto el {d}, sin confirmar',conf:'Reportado por un piloto el {d}',
+noteFor:{new:'Nuevo {r}',edit:'Corrección',gone:'Ya no está aquí',office:'Teléfono de oficina'},instead:'La AFAC indica a {n}',was:'La AFAC indica: ',as:'La AFAC indica a esta persona como {r}',asq:'La AFAC ya indica a esta persona como {r}. Aun así puedes publicarlo.',by:'Reportado por un piloto el {d}, sin confirmar',conf:'Reportado por un piloto el {d}',
 yes:'Funcionó',no:'No funcionó',rep0:'Sin reportes aún',w1:'Funcionó para 1 piloto',wn:'Funcionó para {n} pilotos',x1:'No funcionó para 1 piloto',xn:'No funcionó para {n} pilotos',saving:'Guardando…',saved:'Guardado',hid:'No funcionó para varios pilotos: {t}',undo:'Quitar',undoQ:'¿Quitar esta nota?',see:'Ver nota',noted:'Ve la nota adhesiva arriba',
 ok:{name:'El nombre parece razonable',email:'El correo es una dirección válida de la AFAC',phone:'El teléfono es un número mexicano válido'},need:'Falta {x}.',needs:{new:'el nombre',insp:'el nombre',edit:'al menos una corrección',gone:'quién ya no está',office:'el teléfono'},
 accent:'Se quitó el acento: {0} queda como {1}',near:'El nombre dice "{0}" pero el correo dice "{1}": uno puede estar mal escrito',far:'El correo no se parece al nombre',area:'Clave lada {0}, pero la oficina usa {1}',
@@ -564,7 +564,7 @@ const rep=id=>{const[y,x]=cnt(id),t=[y&&`<span class="y">${fill(y===1?L.w1:L.wn,
 const vb=id=>`<div class="vote"><div class="acts"><button type="button" data-v="${E(id)}" data-n="1" aria-pressed="${vote(id)===1}">${L.yes}</button><button type="button" data-v="${E(id)}" data-n="-1" aria-pressed="${vote(id)===-1}">${L.no}</button></div>${rep(id)}</div>`;
 const mail=e=>`<a class="em" href="mailto:${E(e)}">${E(e)}</a>`,tel=p=>`<a class="ph" href="tel:${E(p.replace(/ /g,''))}">${E(p)}</a>`;
 const flagText=f=>fill(L[f[0]]||'',f.slice(1));
-const headOf=n=>{const r=L.roles[n.role]||'';return n.kind==='new'?fill(L.noteFor.new,{r:es?r:r.charAt(0).toLowerCase()+r.slice(1)}):L.noteFor[n.kind]};
+const headOf=n=>{const r=L.roles[n.role]||'';return n.kind==='new'?fill(L.noteFor.new,{r:r.charAt(0).toLowerCase()+r.slice(1)}):L.noteFor[n.kind]};
 // a "new" contact AFAC already lists at this airport: same email, or same name without titles
 const key=s=>nameWords(s).join(' '),listed=(a,n)=>n.kind==='new'?a.w.find(w=>w[1]!=='n'&&(n.email&&w[2]===n.email||n.name&&key(w[0])===key(n.name))):null;
 function noteHTML(n){

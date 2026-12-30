@@ -143,7 +143,7 @@ footer{margin:16px auto 0;border-top:1px solid var(--bezel);padding-top:10px}
 @media(max-width:560px){body{padding-top:20px}}@media(max-width:760px){.row .rep{text-align:left}.row .acts{justify-content:flex-start}.row{grid-template-columns:1fr}form{grid-template-columns:1fr}.step{padding:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
-<!-- GGP-FOOTER-CSS START v1.24 · 28-Dec-2026 · shared footer styles + language core, App Conventions §5b · master: Control Panel repo tools/ggp-footer -->
+<!-- GGP-FOOTER-CSS START v1.25 · 30-Dec-2026 · shared footer styles + language core, App Conventions §5b · master: Control Panel repo tools/ggp-footer -->
 <script>
 (function () {
   if (window.ggpCount) return;
@@ -177,7 +177,7 @@ footer{margin:16px auto 0;border-top:1px solid var(--bezel);padding-top:10px}
 
 (function () {
   if (window.ggpLang) return;
-  var KEY = 'ggp-lang', I18N = true, SITES = ['geezer-geek-pilot-control-panel','weather-history-probability','digital-autopilots-quiz','tec-route-lookup','atc-chair-fly-trainer','days-flight-schedule','fuel-to-add','clearance-delivery','piston-ga-stats','claude-foreflight-primer','airfield-kml-builder','emergency-airstrips-mexico','tracking-piston-ga-accidents','calibrating-plan-to-actual','fly-the-route','fly-the-approach-at-any-airport'];
+  var KEY = 'ggp-lang', I18N = true, SITES = ['geezer-geek-pilot-control-panel','weather-history-probability','digital-autopilots-quiz','tec-route-lookup','atc-chair-fly-trainer','days-flight-schedule','fuel-to-add','clearance-delivery','piston-ga-stats','claude-foreflight-primer','airfield-kml-builder','emergency-airstrips-mexico','tracking-piston-ga-accidents','calibrating-plan-to-actual','fly-the-route','fly-the-approach-at-any-airport','checklist-outside-usa'];
   var q = null, saved = null, lang, explicit = false;
   try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
   try { saved = localStorage.getItem(KEY); } catch (e) {}
@@ -374,7 +374,7 @@ footer{margin:16px auto 0;border-top:1px solid var(--bezel);padding-top:10px}
 <div class="rig">
 <div class="ggp-nav-row"><nav id="ggpNav" class="ggp-nav" data-ggp-nav="home" aria-label="GeezerGeek Pilot apps"></nav>
 <div class="ggp-lang-switch" role="group" aria-label="Language / Idioma"><button type="button" data-ggp-lang="en" lang="en">English</button><button type="button" data-ggp-lang="es" lang="es">Español</button></div></div>
-<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.15</span></div>
+<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.15.1</span></div>
 <div class="purpose"><p class="why" data-s="why"></p><div class="pb"><button type="button" id="share"></button><button type="button" id="refresh"></button></div></div>
 <p class="hold" id="hold" hidden></p>
 <section class="step"><h2><span class="num">1</span><span data-s="find"></span></h2>
@@ -396,7 +396,7 @@ footer{margin:16px auto 0;border-top:1px solid var(--bezel);padding-top:10px}
 <dialog id="mail" aria-labelledby="m-ap"></dialog>
 <p class="fine" data-s="fine"></p>
 <p class="fine" data-s="src"></p>
-<!-- GGP-FOOTER START v1.24 · 28-Dec-2026 · shared footer, App Conventions §5a · master: Control Panel repo tools/ggp-footer -->
+<!-- GGP-FOOTER START v1.25 · 30-Dec-2026 · shared footer, App Conventions §5a · master: Control Panel repo tools/ggp-footer -->
 <footer class="ggp-footer" data-ggp-app="AFAC Airport Contacts">
   <div class="ggp-back"><a href="https://geezer-geek-pilot-control-panel.netlify.app/" data-es="&larr; Volver a las apps de GeezerGeek Pilot">&larr; Back to GeezerGeek Pilot Apps</a></div>
   <div class="ggp-credit">Wayne McClelland (<a href="https://geezer-geek-pilot-control-panel.netlify.app/airports/" target="_blank" rel="noopener" data-es="aeropuertos visitados">airports visited</a>), <a href="https://youtube.com/@GeezerGeekPilot" target="_blank" rel="noopener">GeezerGeek Pilot</a>, <a href="https://geezer-geek-pilot-control-panel.netlify.app/reference" target="_blank" rel="noopener" data-es="Material de referencia">Reference Materials</a>, <a href="https://geezer-geek-pilot-control-panel.netlify.app/data-sources/" target="_blank" rel="noopener" data-es="Fuentes de datos">Data sources</a></div>
@@ -922,7 +922,7 @@ D.addEventListener('input',e=>{const t=e.target,k=t.id.slice(2);
   if(t.name==='mk'){mk=t.value;return shape()}if(t.dataset.e){ticks[t.dataset.e]=t.checked;D.querySelectorAll('[data-e]').forEach(x=>{if(x.dataset.e===t.dataset.e)x.checked=t.checked})}
   if(MK.includes(k))put('m.'+k,t.value);if(k==='hum')return shape();if(k==='route')people();if(t.type==='date'){const x=$('m-'+t.dataset.for);x.value=t.value?dmy(t.value,es?'es':'en'):''}dates(t);preview()});
 D.addEventListener('change',e=>{const k=e.target.id;if(k==='m-date'||k==='m-next'){const v=parseDay(e.target.value);if(v)e.target.value=dmy(v,es?'es':'en');dates()}});
-D.querySelectorAll('.cal input').forEach(d=>{d.addEventListener('pointerdown',()=>{d.value=dv(d.dataset.for)});d.addEventListener('click',()=>{try{d.showPicker()}catch{}})});
+D.querySelectorAll('.cal input').forEach(d=>{d.addEventListener('pointerdown',()=>{const k=d.dataset.for,v=dv(k),lo=k==='next'?dv('date'):'';if(lo)d.min=lo;else d.removeAttribute('min');d.value=lo&&v<lo?'':v});d.addEventListener('click',()=>{try{d.showPicker()}catch{}})});
 D.addEventListener('click',async e=>{const b=e.target.closest('button,a');
   if(e.target===D||b?.id==='m-x')return D.close();if(b?.id==='m-tr')return translate();if(b?.id==='m-open'&&b.getAttribute('aria-disabled')==='true')return e.preventDefault();
   if(b?.dataset.c){let ok=1;try{await navigator.clipboard.writeText(mOut[b.dataset.c])}catch{ok=0}if(ok){const t=b.dataset.t||(b.dataset.t=b.textContent);b.textContent='✓ '+M.done;setTimeout(()=>b.textContent=t,1600)}}});
@@ -932,7 +932,7 @@ shut();card();log();formShape();load();
 fetch('https://tally.yuki.sh/counters/wamware/afac-airport-contacts',{method:'POST'}).catch(()=>{});
 }
 </script>
-<!-- GGP-FOOTER-JS START v1.24 · 28-Dec-2026 · shared footer script, App Conventions §6a/§6b · master: Control Panel repo tools/ggp-footer -->
+<!-- GGP-FOOTER-JS START v1.25 · 30-Dec-2026 · shared footer script, App Conventions §6a/§6b · master: Control Panel repo tools/ggp-footer -->
 <script>
 (() => {
   if (window.__ggpFooter) return;

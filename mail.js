@@ -230,7 +230,7 @@ D.addEventListener('input',e=>{const t=e.target,k=t.id.slice(2);
   if(t.name==='mk'){mk=t.value;return shape()}if(t.dataset.e){ticks[t.dataset.e]=t.checked;D.querySelectorAll('[data-e]').forEach(x=>{if(x.dataset.e===t.dataset.e)x.checked=t.checked})}
   if(MK.includes(k))put('m.'+k,t.value);if(k==='hum')return shape();if(k==='route')people();if(t.type==='date'){const x=$('m-'+t.dataset.for);x.value=t.value?dmy(t.value,es?'es':'en'):''}dates(t);preview()});
 D.addEventListener('change',e=>{const k=e.target.id;if(k==='m-date'||k==='m-next'){const v=parseDay(e.target.value);if(v)e.target.value=dmy(v,es?'es':'en');dates()}});
-D.querySelectorAll('.cal input').forEach(d=>{d.addEventListener('pointerdown',()=>{d.value=dv(d.dataset.for)});d.addEventListener('click',()=>{try{d.showPicker()}catch{}})});
+D.querySelectorAll('.cal input').forEach(d=>{d.addEventListener('pointerdown',()=>{const k=d.dataset.for,v=dv(k),lo=k==='next'?dv('date'):'';if(lo)d.min=lo;else d.removeAttribute('min');d.value=lo&&v<lo?'':v});d.addEventListener('click',()=>{try{d.showPicker()}catch{}})});
 D.addEventListener('click',async e=>{const b=e.target.closest('button,a');
   if(e.target===D||b?.id==='m-x')return D.close();if(b?.id==='m-tr')return translate();if(b?.id==='m-open'&&b.getAttribute('aria-disabled')==='true')return e.preventDefault();
   if(b?.dataset.c){let ok=1;try{await navigator.clipboard.writeText(mOut[b.dataset.c])}catch{ok=0}if(ok){const t=b.dataset.t||(b.dataset.t=b.textContent);b.textContent='✓ '+M.done;setTimeout(()=>b.textContent=t,1600)}}});

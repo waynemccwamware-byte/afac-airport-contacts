@@ -9,6 +9,7 @@ Netlify publishes `site/` and `netlify/functions/` from `main` on every push. Sh
 - Env var `ADMIN_KEY` (secret): admin link `/#admin=<key>` shows Remove, Restore and Pause posting.
 
 ## Versions
+- v1.15.2 (30-Dec-2026): iPhone and iPad ignore an earliest date, so the onward flight's calendar is given the flight date to open on.
 - v1.15.1 (30-Dec-2026): the onward flight's calendar starts at the flight date, so it never opens on an earlier month.
 - v1.15 (29-Dec-2026): the humanitarian checkbox and note are in the AIU application email too; Enhanced AFAC Flight Plan has a checkbox for getting a new AIU on arrival, which adds a note in both languages.
 - v1.14 (29-Dec-2026): Email AFAC is now Compose Email to AFAC; sticky notes are smaller and titled PIREP; the Cisco extension is off the page (still in `data.json`); the Enhanced AFAC Flight Plan reminder lists the documents to merge and attach.

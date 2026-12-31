@@ -9,6 +9,7 @@ Netlify publishes `site/` and `netlify/functions/` from `main` on every push. Sh
 - Env var `ADMIN_KEY` (secret): admin link `/#admin=<key>` shows Remove, Restore and Pause posting.
 
 ## Versions
+- v1.20 (31-Dec-2026): every sample value in an empty box starts with "e.g." (App Conventions 3d); date boxes show dd-mmm-yyyy; hints fit their boxes on phones.
 - v1.19 (31-Dec-2026): "More below" stays until about half a screen has been scrolled.
 - v1.18 (31-Dec-2026): the email pop-up shows "More below" and a fade while there is more to scroll to, and keeps clear of the iPhone clock (App Conventions 3w).
 - v1.17 (31-Dec-2026): look matched to the established apps (App Conventions 3a to 3d, 4; measured against Mexican Airstrips, GA Accident Stats, Weather, Fuel, TEC and Emergency Airstrips): palette greys and teal, primary and plain buttons, 11.5 px labels, 36 px fields, step numbers, white Purpose label, airport name 15 px, line spacing. Sticky notes keep their own look.

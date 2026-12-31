@@ -196,7 +196,7 @@ $('share').onclick=async()=>{const u=location.origin+'/';if(navigator.share&&/iP
 addEventListener('hashchange',()=>{const i=byHash();if(i>=0&&i!==cur)pick(i)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-load.t>60000){load.t=Date.now();load()}});load.t=Date.now();
 document.title=L.title;document.querySelectorAll('[data-s]').forEach(e=>{const v=L[e.dataset.s];if(e.dataset.s==='why')e.innerHTML=v;else e.textContent=v});
-PK.q.placeholder=L.search;PK.q.setAttribute('aria-label',L.find);$('x').setAttribute('aria-label',L.clr);$('post').textContent=L.post;$('share').textContent=L.share;
+PK.q.placeholder=L.search;$('email').placeholder=(es?'p. ej. ':'e.g. ')+'nombre.apellido@afac.gob.mx';PK.q.setAttribute('aria-label',L.find);$('x').setAttribute('aria-label',L.clr);$('post').textContent=L.post;$('share').textContent=L.share;
 /*MAIL*/
 shut();card();log();formShape();load();
 fetch('https://tally.yuki.sh/counters/wamware/afac-airport-contacts',{method:'POST'}).catch(()=>{});

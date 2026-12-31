@@ -230,9 +230,9 @@ ${dateF('next','')}
 D.querySelectorAll('input:not([type]),textarea').forEach(e=>{for(const[k,v]of[['data-1p-ignore',''],['data-bwignore',''],['data-lpignore','true'],['data-form-type','other']])e.setAttribute(k,v)});
 MK.forEach(k=>$('m-'+k).value=get('m.'+k,''));{const o=String(get('m.sig','')),m=/\S+@\S+\.\S+/.exec(o);if(m||/\n/.test(o)){const v=o.replace(m?m[0]:'','').trim().replace(/\s*\n\s*/g,', ');$('m-sig').value=v;put('m.sig',v);if(m&&!mv('email')){$('m-email').value=m[0];put('m.email',m[0])}}}   // until v1.10 phone and email shared one box
 if(!mv('time'))$('m-time').value='11:00';   // a real default, then the last time used
-// more to see below: a fade at the bottom edge while there is more, and a button until the first scroll (App Conventions 3w)
+// more to see below: a fade at the bottom edge while there is more, and a button until about half a screen has been scrolled (App Conventions 3w)
 let seen=0;const MB=document.createElement('div');MB.className='dmore';MB.innerHTML=`<button type="button" class="mb">${M.more}</button>`;D.append(MB);
-const more=()=>{if(!D.open)return;const left=D.scrollHeight-D.scrollTop-D.clientHeight>12;if(D.scrollTop>16)seen=1;MB.classList.toggle('hasmore',left);MB.firstChild.hidden=!left||!!seen};
+const more=()=>{if(!D.open)return;const left=D.scrollHeight-D.scrollTop-D.clientHeight>12;if(D.scrollTop>D.clientHeight*.4)seen=1;MB.classList.toggle('hasmore',left);MB.firstChild.hidden=!left||!!seen};
 const hint=()=>{D.scrollTop=0;seen=0;more();requestAnimationFrame(()=>{if(D.scrollTop<=16)seen=0;more()})};
 D.addEventListener('scroll',more,{passive:true});{const o=new ResizeObserver(more);o.observe(D);o.observe(D.querySelector('.cols'))}
 MB.firstChild.onclick=()=>D.scrollBy({top:D.clientHeight*.8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});

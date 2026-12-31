@@ -76,13 +76,15 @@ h1{font-size:19px;margin:0;font-weight:600}
 .rep{font-size:12px;color:var(--muted);margin-top:4px}.rep b{color:var(--ok);font-weight:600}.rep .y{color:var(--ok)}.rep .x{color:var(--bad)}.note .rep{color:#5b4d14}.note .rep .y{color:#1d5b34}.note .rep .x{color:#9a2413}.note .rep b{color:#1d5b34}.row .rep{text-align:right}.row .acts{justify-content:flex-end}
 .em,.ph{font-size:13.5px;overflow-wrap:anywhere}
 .off1 h3,h3{font-size:13.5px;margin:14px 0 4px;font-weight:600}
-.row{border-top:1px solid var(--bezel);padding:8px 0;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.row{padding:5px 0;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
 .row .l b{font-weight:600}
 .role{color:var(--muted);font-size:13px}
-.row .acts{margin:0;flex-wrap:nowrap}
-.step .row button{padding:4px 10px;font-size:13px;color:var(--muted)}
+.row .acts{margin:0;flex-wrap:nowrap}.row .vote{display:flex;flex-direction:row-reverse;align-items:center;gap:4px 10px}.row .rep{margin:0}
+/* one line, between the two sections; the headings do the grouping */
+#card summary{min-height:36px}#ins{border-top:1px solid var(--bezel);margin-top:6px}
+.step .row button{padding:3px 10px;font-size:13px;min-height:34px;color:var(--muted)}
 .step .row button[aria-pressed=true]{color:var(--bg);background:var(--teal);border-color:var(--teal)}
-.tag{font-size:13px;color:var(--note)}.caut{font-size:12.5px;color:var(--amber);margin-top:2px;max-width:60ch}
+.tag{font-size:13px;color:var(--note)}.caut{font-size:12.5px;color:var(--amber);margin-top:2px}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:13.5px}
 summary::before{content:"▶";color:var(--amber);font-size:11px;margin-right:8px}
 details[open]>summary::before{content:"▼"}
@@ -139,7 +141,7 @@ label input,label select{margin-top:3px;color:var(--text)}
 footer{margin:16px auto 0;border-top:1px solid var(--bezel);padding-top:10px}
 #say{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ok);color:#0b2417;font-weight:600;padding:10px 16px;border-radius:8px;max-width:90vw}
 [hidden]{display:none!important}
-@media(max-width:560px){body{padding-top:20px}}@media(max-width:760px){.row .rep{text-align:left}.row .acts{justify-content:flex-start}.row{grid-template-columns:1fr}form{grid-template-columns:1fr}.step{padding:10px}}
+@media(max-width:560px){body{padding-top:20px}}@media(max-width:760px){.row .rep{text-align:left}.row .vote{flex-direction:row;flex-wrap:wrap;margin-top:3px}#card summary{min-height:44px}.step .row button{min-height:38px}.row .acts{justify-content:flex-start}.row{grid-template-columns:1fr}form{grid-template-columns:1fr}.step{padding:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <!-- GGP-FOOTER-CSS START --><!-- GGP-FOOTER-CSS END -->
@@ -148,7 +150,7 @@ footer{margin:16px auto 0;border-top:1px solid var(--bezel);padding-top:10px}
 <div class="rig">
 <div class="ggp-nav-row"><nav id="ggpNav" class="ggp-nav" data-ggp-nav="home" aria-label="GeezerGeek Pilot apps"></nav>
 <div class="ggp-lang-switch" role="group" aria-label="Language / Idioma"><button type="button" data-ggp-lang="en" lang="en">English</button><button type="button" data-ggp-lang="es" lang="es">Español</button></div></div>
-<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.16.1</span></div>
+<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.16.2</span></div>
 <div class="purpose"><p class="why" data-s="why"></p><div class="pb"><button type="button" id="share"></button></div></div>
 <p class="hold" id="hold" hidden></p>
 <section class="step"><h2><span class="num">1</span><span data-s="find"></span></h2>

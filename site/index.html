@@ -21,20 +21,23 @@
 :root{color-scheme:dark;--bg-deep:#10141a;--bg-panel:#1b222c;--amber-dim:#7a5a1e;--text-primary:#e7e4dc;--text-muted:#9aa2b0;--bg:#10141a;--panel:#1b222c;--bezel:#2a323f;--hi:#3a4454;--amber:#f5a623;--text:#e7e4dc;--muted:#9aa2b0;--teal:#4db8b0;--bad:#f08a7c;--ok:#5fd39a;--note:#ffe27a;--ink:#2b2408}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
-body{margin:0;background:radial-gradient(ellipse at 50% 0,#171d26 0,var(--bg) 60%);color:var(--text);font:14px/1.5 'IBM Plex Sans',system-ui,sans-serif;padding:6px 16px 40px;overflow-x:clip}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#171d26 0,var(--bg) 60%);color:var(--text);font:14px/1.5 'IBM Plex Sans',system-ui,sans-serif;padding:6px 12px 40px;overflow-x:clip}
 .rig{max-width:1100px;margin:auto}
 .mono,.em,.ph{font-family:'IBM Plex Mono',ui-monospace,monospace}
 a{color:var(--teal);text-underline-offset:3px}
 .step button,.purpose button,input,select{font:inherit;color:inherit}
 input,select{width:100%;min-height:44px;font-size:16px;background:var(--bg);border:1px solid var(--hi);border-radius:6px;padding:8px 10px}
+/* Safari ignores a pull-down's height unless its own look is off, so the arrow is drawn here */
+select{-webkit-appearance:none;appearance:none;height:44px;padding-right:34px;text-overflow:ellipsis;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23f5a623' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center/12px 8px}
 .step button,.purpose button{cursor:pointer;min-height:40px;border-radius:6px;border:1px solid var(--hi);background:transparent;padding:6px 14px}
 .step button:hover,.purpose button:hover{border-color:var(--teal)}
 :focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .step .go{background:var(--amber);color:#10141a;border-color:var(--amber);font-weight:600}
 .go:disabled{opacity:.4;cursor:not-allowed}
+.top,.purpose,body .ggp-nav-row{padding:0 4px}
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 h1{font-size:19px;margin:0;font-weight:600}
-.ver{color:var(--muted);font-size:12px;white-space:nowrap}
+.ver{color:var(--muted);font-size:11px;white-space:nowrap}
 .why{color:var(--teal);margin:4px 0 12px;max-width:78ch}
 .step{background:var(--panel);border:1px solid var(--hi);border-radius:10px;padding:10px 12px;margin-bottom:8px}
 .step>h2{font-size:15px;font-weight:600;margin:0 0 8px;display:flex;gap:8px;align-items:center}
@@ -50,12 +53,12 @@ h1{font-size:19px;margin:0;font-weight:600}
 #list .nil{display:block;color:var(--muted)}
 .pb{width:100%;display:flex;gap:8px;justify-content:space-between}
 .purpose{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;align-items:center;margin-bottom:8px}
-.why{margin:4px 0!important}
+.why{margin:4px 0!important;font-size:12.5px;max-width:88ch}
 .hold{color:var(--amber);margin:0 0 8px}
 .many{max-width:330px;border:1px dashed #8a7424;border-radius:6px;padding:0 10px}
 .pin{background:var(--note);color:var(--ink);font-size:12px;font-weight:600;padding:0 6px;border-radius:2px;transform:rotate(-3deg)}
 .head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between}
-.head h2{font-size:22px;line-height:1.15;margin:0;font-weight:600}
+.head h2{font-size:17px;line-height:1.15;margin:0;font-weight:600}
 .sub{color:var(--muted);font-size:13px}
 /* sticky notes */
 .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:14px 4px 14px;align-items:start}
@@ -375,7 +378,7 @@ footer{margin:16px auto 0;border-top:1px solid var(--bezel);padding-top:10px}
 <div class="rig">
 <div class="ggp-nav-row"><nav id="ggpNav" class="ggp-nav" data-ggp-nav="home" aria-label="GeezerGeek Pilot apps"></nav>
 <div class="ggp-lang-switch" role="group" aria-label="Language / Idioma"><button type="button" data-ggp-lang="en" lang="en">English</button><button type="button" data-ggp-lang="es" lang="es">Español</button></div></div>
-<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.16.3</span></div>
+<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.16.4</span></div>
 <div class="purpose"><p class="why" data-s="why"></p><div class="pb"><button type="button" id="share"></button></div></div>
 <p class="hold" id="hold" hidden></p>
 <section class="step"><h2><span class="num">1</span><span data-s="find"></span></h2>

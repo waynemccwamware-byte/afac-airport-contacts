@@ -9,6 +9,7 @@ Netlify publishes `site/` and `netlify/functions/` from `main` on every push. Sh
 - Env var `ADMIN_KEY` (secret): admin link `/#admin=<key>` shows Remove, Restore and Pause posting.
 
 ## Versions
+- v1.16 (31-Dec-2026): Comandancia section (open by default) with the comandante, office phone and the position-based address `comandancia.<IATA>@afac.gob.mx` (pilot-reported format; `i` in `data.json` = IATA code, set only where INM's 2026 list and OurAirports, or AFAC's own code and OurAirports, agree); it can be voted on, and is listed unticked in Compose Email. Correction choices reworded; no phone box when fixing a name or email. AIU form says Est arrival time (local). Reload on the All Apps pill.
 - v1.15.4 (30-Dec-2026): the Enhanced AFAC Flight Plan attachment list is one short line, with a How to file link to the process doc (replaces the link under the box).
 - v1.15.3 (30-Dec-2026): Spanish sticky titles read "Nuevo inspector", without a second colon.
 - v1.15.2 (30-Dec-2026): iPhone and iPad ignore an earliest date, so the onward flight's calendar is given the flight date to open on.

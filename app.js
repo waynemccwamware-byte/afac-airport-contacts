@@ -3,12 +3,12 @@ const DATA=/*DATA*/;
 const S={en:{
 title:'AFAC Airport Contacts',why:"<b>Purpose:</b> Reach the right AFAC office at any Mexican airport. AFAC's own listing stays as published; pilots' corrections go on top as sticky notes. Unofficial: not run by or connected with AFAC.",
 find:'Find an airport',search:'Airport, code or person',clr:'Clear airport',none:'No match.',fix:'Post a correction',kind:'What are you reporting?',
-k:{new:'Someone else is comandante',insp:'Add an inspector',edit:'Fix the name, email or phone of someone listed',gone:'Someone listed has left',office:'Office phone number'},
+k:{new:'Someone else is comandante',insp:'Add an inspector',edit:'Fix the name or email of someone listed',gone:'Someone listed has left',office:'Fix or add office phone numbers'},
 person:'Who?',role:'Post',name:'Name',nameFix:'Correct name (only if it changes)',email:'Email (@afac.gob.mx)',phone:'Office phone (10 digits)',clear:'Clear',recent:'Recent notes',post:'Post it',posting:'Posting…',
 fine:'Notes appear right away after automatic checks. No person, and not AFAC, has verified them, so confirm anything important before you rely on it. Please post office contacts only, no personal cell numbers. To limit abuse we keep a scrambled code for the device and connection that posted, voted or translated, never your name. To have an entry removed, use the Feedback button.',
-src:'Official data: AFAC, Directorio de Autoridades Aeronáuticas, 02-May-2025. ICAO codes: OurAirports.',share:'Share this app',refresh:'Refresh page',copied:'Link copied',
+src:'Official data: AFAC, Directorio de Autoridades Aeronáuticas, 02-May-2025. ICAO and IATA codes: OurAirports.',share:'Share this app',refresh:'Refresh page',reload:'Reload',copied:'Link copied',
 roles:{c:'Comandante',a:'Acting comandante (encargado)',g:'Comandante General',t:'Comandante T-I',i:'Inspector',n:'Post not stated'},
-official:'AFAC listing',asof:'page dated',nodate:'page date not legible',office:'Office phone',noph:'No phone listed',noem:'No email listed',region:'AFAC region',insp:'Inspectors',
+official:'AFAC listing',asof:'page dated',nodate:'page date not legible',office:'Office phone',noph:'No phone listed',noem:'No email listed',region:'AFAC region',insp:'Inspectors',com:'Comandancia',pos:'Position-based address',posC:'May not be monitored regularly. A pilot reported this address format; it is not in the AFAC listing.',
 noteFor:{new:'New {r}',edit:'Correction',gone:'No longer here',office:'Office phone'},instead:'AFAC lists {n}',was:'AFAC lists: ',as:'AFAC lists this person as {r}',asq:'AFAC already lists this person as {r}. You can still post it.',by:'Pilot-reported {d}, unconfirmed',conf:'Pilot-reported {d}',
 yes:'Worked',no:"Didn't work",rep0:'No reports yet',w1:'Worked for 1 pilot',wn:'Worked for {n} pilots',x1:"Didn't work for 1 pilot",xn:"Didn't work for {n} pilots",saving:'Saving…',saved:'Saved',hid:"Didn't work for several pilots: {t}",undo:'Remove',undoQ:'Remove this note?',see:'See note',noted:'See sticky note above',
 ok:{name:'Name looks reasonable',email:'Email is a valid AFAC address',phone:'Phone is a valid Mexican number'},need:'Fill in {x}.',needs:{new:'a name',insp:'a name',edit:'at least one correction',gone:'who has left',office:'a phone number'},
@@ -21,12 +21,12 @@ adm:'Admin',pause:'Pause posting',resume:'Resume posting',restore:'Restore',out:
 },es:{
 title:'Contactos AFAC por aeropuerto',why:'<b>Propósito:</b> contacta a la oficina correcta de la AFAC en cualquier aeropuerto de México. El directorio de la AFAC se conserva como fue publicado; las correcciones de los pilotos van encima como notas adhesivas. No oficial: sin relación con la AFAC.',
 find:'Busca un aeropuerto',search:'Aeropuerto, código o persona',clr:'Borrar aeropuerto',none:'Sin resultados.',fix:'Publica una corrección',kind:'¿Qué quieres reportar?',
-k:{new:'Otra persona es comandante',insp:'Agregar un inspector',edit:'Corregir nombre, correo o teléfono de alguien en la lista',gone:'Alguien en la lista ya no está',office:'Teléfono de la oficina'},
+k:{new:'Otra persona es comandante',insp:'Agregar un inspector',edit:'Corregir nombre o correo de alguien en la lista',gone:'Alguien en la lista ya no está',office:'Corregir o agregar teléfonos de la oficina'},
 person:'¿Quién?',role:'Puesto',name:'Nombre',nameFix:'Nombre correcto (solo si cambia)',email:'Correo (@afac.gob.mx)',phone:'Teléfono de oficina (10 dígitos)',clear:'Borrar',recent:'Notas recientes',post:'Publicar',posting:'Publicando…',
 fine:'Las notas aparecen de inmediato tras una revisión automática. No las ha verificado ninguna persona ni la AFAC, así que confirma lo importante antes de usarlo. Publica solo contactos de oficina, no celulares personales. Para evitar abusos guardamos un código cifrado del dispositivo y la conexión que publica, vota o traduce, nunca tu nombre. Para pedir que se quite un dato, usa el botón Comentarios.',
-src:'Datos oficiales: AFAC, Directorio de Autoridades Aeronáuticas, 02-may-2025. Códigos OACI: OurAirports.',share:'Compartir esta app',refresh:'Actualizar página',copied:'Enlace copiado',
+src:'Datos oficiales: AFAC, Directorio de Autoridades Aeronáuticas, 02-may-2025. Códigos OACI e IATA: OurAirports.',share:'Compartir esta app',refresh:'Actualizar página',reload:'Recargar',copied:'Enlace copiado',
 roles:{c:'Comandante',a:'Encargado de la comandancia',g:'Comandante General',t:'Comandante T-I',i:'Inspector',n:'Puesto no indicado'},
-official:'Directorio AFAC',asof:'página con fecha',nodate:'fecha de página ilegible',office:'Teléfono de oficina',noph:'Sin teléfono en la lista',noem:'Sin correo en la lista',region:'Región AFAC',insp:'Inspectores',
+official:'Directorio AFAC',asof:'página con fecha',nodate:'fecha de página ilegible',office:'Teléfono de oficina',noph:'Sin teléfono en la lista',noem:'Sin correo en la lista',region:'Región AFAC',insp:'Inspectores',com:'Comandancia',pos:'Correo del puesto',posC:'Quizá no lo revisen con regularidad. Un piloto reportó este formato de correo; no está en el directorio de la AFAC.',
 noteFor:{new:'Nuevo {r}',edit:'Corrección',gone:'Ya no está aquí',office:'Teléfono de oficina'},instead:'La AFAC indica a {n}',was:'La AFAC indica: ',as:'La AFAC indica a esta persona como {r}',asq:'La AFAC ya indica a esta persona como {r}. Aun así puedes publicarlo.',by:'Reportado por un piloto el {d}, sin confirmar',conf:'Reportado por un piloto el {d}',
 yes:'Funcionó',no:'No funcionó',rep0:'Sin reportes aún',w1:'Funcionó para 1 piloto',wn:'Funcionó para {n} pilotos',x1:'No funcionó para 1 piloto',xn:'No funcionó para {n} pilotos',saving:'Guardando…',saved:'Guardado',hid:'No funcionó para varios pilotos: {t}',undo:'Quitar',undoQ:'¿Quitar esta nota?',see:'Ver nota',noted:'Ve la nota adhesiva arriba',
 ok:{name:'El nombre parece razonable',email:'El correo es una dirección válida de la AFAC',phone:'El teléfono es un número mexicano válido'},need:'Falta {x}.',needs:{new:'el nombre',insp:'el nombre',edit:'al menos una corrección',gone:'quién ya no está',office:'el teléfono'},
@@ -90,12 +90,13 @@ function card(){
   $('card').hidden=$('fix').hidden=cur<0;$('lognum').textContent=cur<0?2:3;if(cur<0){card.c=cur;return}
   const a=A(),ns=notes.filter(n=>n.a===a.id).sort((x,y)=>y.at-x.at),lead=[],ins=[];
   a.w.forEach(w=>(w[1]==='i'?ins:lead).push(rowHTML(w)));
-  const open=$('ins')?.open&&card.c===cur;card.c=cur;
+  const open=$('ins')?.open&&card.c===cur,com=card.c!==cur||($('com')?.open??true),pe=posOf(a);card.c=cur;
   $('card').innerHTML=`<div class="head"><h2>${E(a.n)}</h2><span class="mono sub">${E([a.o,a.k].filter(Boolean).join(' / ')+(a.f?' ('+a.f.split(' ').join(', ')+')':''))}</span></div>
 ${canMail(a)?`<div class="acts"><button type="button" class="ml" data-mail aria-haspopup="dialog">✉ ${M.btn}</button></div>`:''}
 <div class="notes">${ns.map(noteHTML).join('')}</div>
 <h3>${L.official} <span class="sub">(${a.d?L.asof+' '+date(a.d):L.nodate}${/^[IVX]+$/.test(a.r)?', '+L.region+' '+a.r:''})</span></h3>
-${lead.join('')}<div class="row"><div><span class="role">${L.office}</span><br>${a.t.length?a.t.map(tel).join('<br>'):`<span class="role">${L.noph}</span>`}</div></div>
+<details id="com"${com?' open':''}><summary>${L.com}</summary>${lead.join('')}<div class="row"><div><span class="role">${L.office}</span><br>${a.t.length?a.t.map(tel).join('<br>'):`<span class="role">${L.noph}</span>`}</div></div>${pe?`
+<div class="row"><div class="l"><span class="role">${L.pos}</span><br>${mail(pe)}<div class="caut">${L.posC}</div></div>${vb('o:'+a.id+':'+pe)}</div>`:''}</details>
 ${ins.length?`<details id="ins"${open?' open':''}><summary>${L.insp} (${ins.length})</summary>${ins.join('')}</details>`:''}`;
 }
 function log(){
@@ -150,7 +151,7 @@ function formShape(keep){if(cur<0)return;$('at').textContent=A().n;
   $('kind').innerHTML=Object.entries(L.k).filter(([x])=>a.w.length||x==='new'||x==='insp'||x==='office').map(([v,t])=>`<option value="${v}">${t}</option>`).join('');$('kind').value=k;if(!$('kind').value)$('kind').value='new';
   $('role').innerHTML=['c','a'].map(v=>`<option value="${v}">${L.roles[v]}</option>`).join('');$('role').value=r||'c';
   $('person').innerHTML=a.w.map((w,i)=>`<option value="${i}">${E(w[0])}</option>`).join('');if(keep&&p)$('person').value=p;
-  const K=$('kind').value;$('lp').hidden=!(K==='edit'||K==='gone');$('lr').hidden=K!=='new';$('ln').hidden=K==='gone'||K==='office';$('le').hidden=$('ln').hidden;$('lh').hidden=K==='gone';
+  const K=$('kind').value;$('lp').hidden=!(K==='edit'||K==='gone');$('lr').hidden=K!=='new';$('ln').hidden=K==='gone'||K==='office';$('le').hidden=$('ln').hidden;$('lh').hidden=K==='gone'||K==='edit';
   $('nl').textContent=K==='edit'?L.nameFix:L.name;check();
 }
 let ready=null,busy=false;
@@ -187,6 +188,11 @@ document.addEventListener('click',async ev=>{
   if(d.ad==='out'){admin='';put('adm','');gone=[];log()}else if(d.ad){const j=await api(d.ad,{});if(j.err)say(L.fail);load()}
 });
 $('refresh').onclick=()=>location.reload();
+// Reload on the All Apps pill, same icon and class as ggp-nav.js v1.4. That one shows only in full screen on the Control Panel's address; here it always shows
+{const nav=$('ggpNav'),add=()=>{if(!nav.querySelector('.ggp-nav-all')||nav.querySelector('.ggp-nav-reload'))return;
+  nav.insertAdjacentHTML('beforeend',`<a class="ggp-nav-reload" href="#" title="${L.reload}" aria-label="${L.reload}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></svg></a>`);
+  nav.querySelector('.ggp-nav-reload').onclick=e=>{e.preventDefault();location.reload()}};
+new MutationObserver(add).observe(nav,{childList:true});add()}
 $('share').onclick=async()=>{const u=location.origin+'/';if(navigator.share&&/iPhone|iPad|Android|Mac/.test(navigator.userAgent)){try{await navigator.share({title:L.title,url:u})}catch{}return}try{await navigator.clipboard.writeText(u);say(L.copied)}catch{say(u)}};
 addEventListener('hashchange',()=>{const i=byHash();if(i>=0&&i!==cur)pick(i)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-load.t>60000){load.t=Date.now();load()}});load.t=Date.now();

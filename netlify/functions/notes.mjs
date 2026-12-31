@@ -12,7 +12,7 @@
 import { getStore } from '@netlify/blobs';
 import { createHmac, timingSafeEqual, randomBytes } from 'node:crypto';
 import DATA from '../lib/data.mjs';
-import { checkNote } from '../lib/checks.mjs';
+import { checkNote, posOf } from '../lib/checks.mjs';
 
 const seen = new Map();   // notes don't change, so a warm function keeps them
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
@@ -69,7 +69,8 @@ export default async (req, context) => {
   }
   if (b.op === 'vote') {
     const t = String(b.target || ''), o = /^o:([^:]+):(.+)$/.exec(t);
-    const ok = o ? DATA.find(a => a.id === o[1])?.w.some(w => w[2] && w[2] === o[2]) : /^[a-z0-9]+-[0-9a-f]{8}$/.test(t) && !!(seen.get(t) || await st.get('n/' + t));
+    const at = o && DATA.find(a => a.id === o[1]);
+    const ok = o ? !!at && (at.w.some(w => w[2] && w[2] === o[2]) || posOf(at) === o[2]) : /^[a-z0-9]+-[0-9a-f]{8}$/.test(t) && !!(seen.get(t) || await st.get('n/' + t));
     if (!ok || ![1, 0, -1].includes(b.v)) return fail('bad');
     const p = 'v/' + encodeURIComponent(t) + '/', want = b.v ? `${cl}.${conn}.${b.v === 1 ? 1 : 0}` : '';
     const had = (await keys(p)).filter(k => k.startsWith(cl + '.'));

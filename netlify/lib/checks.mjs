@@ -67,6 +67,8 @@ function checkPhone(raw, officePhones) {
   if (known.length && !known.includes(areaOf(d))) out.flag.push(['area', areaOf(d), known[0]]);
   return out;
 }
+// AFAC's position-based address, comandancia.<IATA>@afac.gob.mx (a pilot in La Paz, 31-Dec-2026). '' where the IATA code is not certain
+const posOf = a => a.i ? 'comandancia.' + a.i + '@afac.gob.mx' : '';
 // One whole entry against its airport `a` and the notes already there. err: '' | 'bad' | 'need' | 'dup' | 'dupn'
 function checkNote(n, a, there) {
   const k = n.kind, w = a.w.find(x => x[0] === n.who), str = s => typeof s === 'string' ? s.slice(0, 120) : '';
@@ -83,4 +85,4 @@ function checkNote(n, a, there) {
   else if ((there || []).some(o => o.kind === k && (o.role || '') === note.role && (o.who || '') === note.who && same(o.name, nm.v) && same(o.email, em.v) && (o.phone || '') === ph.v)) err = 'dupn';
   return { parts, note, err };
 }
-export { checkNote };
+export { checkNote, posOf };

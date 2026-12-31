@@ -6,7 +6,7 @@ find:'Find an airport',search:'Airport, code or person',clr:'Clear airport',none
 k:{new:'Someone else is comandante',insp:'Add an inspector',edit:'Fix the name or email of someone listed',gone:'Someone listed has left',office:'Fix or add office phone numbers'},
 person:'Who?',role:'Post',name:'Name',nameFix:'Correct name (only if it changes)',email:'Email (@afac.gob.mx)',phone:'Office phone (10 digits)',clear:'Clear',recent:'Recent notes',post:'Post it',posting:'Posting…',
 fine:'Notes appear right away after automatic checks. No person, and not AFAC, has verified them, so confirm anything important before you rely on it. Please post office contacts only, no personal cell numbers. To limit abuse we keep a scrambled code for the device and connection that posted, voted or translated, never your name. To have an entry removed, use the Feedback button.',
-src:'Official data: AFAC, Directorio de Autoridades Aeronáuticas, 02-May-2025. ICAO and IATA codes: OurAirports.',share:'Share this app',refresh:'Refresh page',reload:'Reload',copied:'Link copied',
+src:'Official data: AFAC, Directorio de Autoridades Aeronáuticas, 02-May-2025. ICAO and IATA codes: OurAirports.',share:'Share this app',reload:'Reload',copied:'Link copied',
 roles:{c:'Comandante',a:'Acting comandante (encargado)',g:'Comandante General',t:'Comandante T-I',i:'Inspector',n:'Post not stated'},
 official:'AFAC listing',asof:'page dated',nodate:'page date not legible',office:'Office phone',noph:'No phone listed',noem:'No email listed',region:'AFAC region',insp:'Inspectors',com:'Comandancia',pos:'Position-based address',posC:'May not be monitored regularly. A pilot reported this address format; it is not in the AFAC listing.',
 noteFor:{new:'New {r}',edit:'Correction',gone:'No longer here',office:'Office phone'},instead:'AFAC lists {n}',was:'AFAC lists: ',as:'AFAC lists this person as {r}',asq:'AFAC already lists this person as {r}. You can still post it.',by:'Pilot-reported {d}, unconfirmed',conf:'Pilot-reported {d}',
@@ -24,7 +24,7 @@ find:'Busca un aeropuerto',search:'Aeropuerto, código o persona',clr:'Borrar ae
 k:{new:'Otra persona es comandante',insp:'Agregar un inspector',edit:'Corregir nombre o correo de alguien en la lista',gone:'Alguien en la lista ya no está',office:'Corregir o agregar teléfonos de la oficina'},
 person:'¿Quién?',role:'Puesto',name:'Nombre',nameFix:'Nombre correcto (solo si cambia)',email:'Correo (@afac.gob.mx)',phone:'Teléfono de oficina (10 dígitos)',clear:'Borrar',recent:'Notas recientes',post:'Publicar',posting:'Publicando…',
 fine:'Las notas aparecen de inmediato tras una revisión automática. No las ha verificado ninguna persona ni la AFAC, así que confirma lo importante antes de usarlo. Publica solo contactos de oficina, no celulares personales. Para evitar abusos guardamos un código cifrado del dispositivo y la conexión que publica, vota o traduce, nunca tu nombre. Para pedir que se quite un dato, usa el botón Comentarios.',
-src:'Datos oficiales: AFAC, Directorio de Autoridades Aeronáuticas, 02-may-2025. Códigos OACI e IATA: OurAirports.',share:'Compartir esta app',refresh:'Actualizar página',reload:'Recargar',copied:'Enlace copiado',
+src:'Datos oficiales: AFAC, Directorio de Autoridades Aeronáuticas, 02-may-2025. Códigos OACI e IATA: OurAirports.',share:'Compartir esta app',reload:'Recargar',copied:'Enlace copiado',
 roles:{c:'Comandante',a:'Encargado de la comandancia',g:'Comandante General',t:'Comandante T-I',i:'Inspector',n:'Puesto no indicado'},
 official:'Directorio AFAC',asof:'página con fecha',nodate:'fecha de página ilegible',office:'Teléfono de oficina',noph:'Sin teléfono en la lista',noem:'Sin correo en la lista',region:'Región AFAC',insp:'Inspectores',com:'Comandancia',pos:'Correo del puesto',posC:'Quizá no lo revisen con regularidad. Un piloto reportó este formato de correo; no está en el directorio de la AFAC.',
 noteFor:{new:'Nuevo {r}',edit:'Corrección',gone:'Ya no está aquí',office:'Teléfono de oficina'},instead:'La AFAC indica a {n}',was:'La AFAC indica: ',as:'La AFAC indica a esta persona como {r}',asq:'La AFAC ya indica a esta persona como {r}. Aun así puedes publicarlo.',by:'Reportado por un piloto el {d}, sin confirmar',conf:'Reportado por un piloto el {d}',
@@ -187,7 +187,6 @@ document.addEventListener('click',async ev=>{
   if(d.re){const j=await api('restore',{id:d.re});if(j.err)say(L.fail);load()}
   if(d.ad==='out'){admin='';put('adm','');gone=[];log()}else if(d.ad){const j=await api(d.ad,{});if(j.err)say(L.fail);load()}
 });
-$('refresh').onclick=()=>location.reload();
 // Reload on the All Apps pill, same icon and class as ggp-nav.js v1.4. That one shows only in full screen on the Control Panel's address; here it always shows
 {const nav=$('ggpNav'),add=()=>{if(!nav.querySelector('.ggp-nav-all')||nav.querySelector('.ggp-nav-reload'))return;
   nav.insertAdjacentHTML('beforeend',`<a class="ggp-nav-reload" href="#" title="${L.reload}" aria-label="${L.reload}"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></svg></a>`);
@@ -197,7 +196,7 @@ $('share').onclick=async()=>{const u=location.origin+'/';if(navigator.share&&/iP
 addEventListener('hashchange',()=>{const i=byHash();if(i>=0&&i!==cur)pick(i)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-load.t>60000){load.t=Date.now();load()}});load.t=Date.now();
 document.title=L.title;document.querySelectorAll('[data-s]').forEach(e=>{const v=L[e.dataset.s];if(e.dataset.s==='why')e.innerHTML=v;else e.textContent=v});
-PK.q.placeholder=L.search;PK.q.setAttribute('aria-label',L.find);$('x').setAttribute('aria-label',L.clr);$('post').textContent=L.post;$('share').textContent=L.share;$('refresh').textContent=L.refresh;
+PK.q.placeholder=L.search;PK.q.setAttribute('aria-label',L.find);$('x').setAttribute('aria-label',L.clr);$('post').textContent=L.post;$('share').textContent=L.share;
 /*MAIL*/
 shut();card();log();formShape();load();
 fetch('https://tally.yuki.sh/counters/wamware/afac-airport-contacts',{method:'POST'}).catch(()=>{});

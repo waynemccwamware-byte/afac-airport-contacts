@@ -82,6 +82,8 @@ en:['Pilot license','Pilot medical','Registration','Airworthiness certificate','
 const FDOCS=es?['AIU','Recibo de la AIU','Matrícula','Aeronavegabilidad','Seguro','Licencia de piloto','Certificado médico del piloto','LOPA / plano de cabina','Manifiesto de pasajeros','Plan de vuelo de cada tramo']
 :['AIU','AIU receipt','Registration','Airworthiness','Insurance','Pilot license','Pilot medical','LOPA / cabin layout','Passenger manifest','Flight plan for each leg'];
 const HOW='https://docs.google.com/document/d/1kSFcgkQgupOKxaXpfuuMgzvEPCf_RJ19T1q_2541drI/edit?tab=t.0#heading=h.8ex5ezglopgs';
+// the owner in the subject and in the PDF's file name: plain letters, digits and single hyphens, so "A/C Holdings, Ltd." becomes A-C-Holdings-Ltd.
+const fn=s=>deacc(s).replace(/['’.]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 function draft(){
   const tail=or(mv('tail').toUpperCase().replace(/\s+/g,''),'tail'),pilot=or(mv('pilot'),'pilot'),org=mv('org'),d=dv('date'),sig=or(mv('sig'),'sig')+'\n'+or(mv('email'),'email'),a=target(),hum=$('m-hum').checked;
   if(mk==='aiu'){
@@ -133,8 +135,8 @@ As always, I'm very grateful for your assistance!`};
   }
   // a new AIU is issued at the airport of entry: the first landing on the route that is in Mexico
   const nw=$('m-new').checked,lg=legs(),ae=(lg.length>1?lg.slice(1):lg).find(c=>/^MM/.test(c)||at3(c)>=0)||'',aoe=ae?` (${ae})`:'';
-  const o=or(org,'org'),own=or(mv('owner').replace(/\s+/g,'-'),'owner'),r=or(legs().join('-'),'route'),[y,m,dd]=d.split('-'),ds=d?dd+MES[m-1]+y:or('','date');
-  return{s:`${ds} / ${tail} / ${own} / ${r}`,f:`${tail}_${own}_${r}_${ds}`,b:`Hola,
+  const o=or(org,'org'),own=or(fn(mv('owner')),'owner'),r=or(legs().join('-'),'route'),[y,m,dd]=d.split('-'),ds=d?dd+MES[m-1]+y:or('','date');
+  return{s:`${ds} / ${tail} / ${own} / ${r}`,f:`${or(fn(mv('tail').toUpperCase().replace(/\s+/g,'')),'tail')}_${own}_${r}_${ds}`,b:`Hola,
 
 Por medio del presente, enviamos para revisión documental los planes de vuelo adjuntos, correspondientes a vuelos privados${hum?' con fines humanitarios':''} bajo la Parte 91 de la FAA.
 ${hum?`

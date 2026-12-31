@@ -9,6 +9,7 @@ Netlify publishes `site/` and `netlify/functions/` from `main` on every push. Sh
 - Env var `ADMIN_KEY` (secret): admin link `/#admin=<key>` shows Remove, Restore and Pause posting.
 
 ## Versions
+- v1.16.3 (31-Dec-2026): the registered owner is reduced to letters, digits and hyphens in the subject and the suggested PDF file name.
 - v1.16.2 (31-Dec-2026): the AFAC listing has one line, between Comandancia and Inspectors, and less height; vote counts sit beside the buttons.
 - v1.16.1 (31-Dec-2026): Refresh page button removed; Reload on the All Apps pill does it, as in the other apps.
 - v1.16 (31-Dec-2026): Comandancia section (open by default) with the comandante, office phone and the position-based address `comandancia.<IATA>@afac.gob.mx` (pilot-reported format; `i` in `data.json` = IATA code, set only where INM's 2026 list and OurAirports, or AFAC's own code and OurAirports, agree); it can be voted on, and is listed unticked in Compose Email. Correction choices reworded; no phone box when fixing a name or email. AIU form says Est arrival time (local). Reload on the All Apps pill.

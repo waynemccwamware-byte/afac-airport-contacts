@@ -53,7 +53,7 @@ h1{font-size:19px;margin:0;font-weight:600}
 #list .nil{display:block;color:var(--muted)}
 .pb{width:100%;display:flex;gap:8px;justify-content:space-between}
 .purpose{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;align-items:center;margin-bottom:8px}
-.why{margin:4px 0!important;font-size:12.5px;max-width:88ch}
+.why{margin:4px 0!important;font-size:12.5px;max-width:none}
 .hold{color:var(--amber);margin:0 0 8px}
 .many{max-width:330px;border:1px dashed #8a7424;border-radius:6px;padding:0 10px}
 .pin{background:var(--note);color:var(--ink);font-size:12px;font-weight:600;padding:0 6px;border-radius:2px;transform:rotate(-3deg)}
@@ -140,7 +140,8 @@ label input,label select{margin-top:3px;color:var(--text)}
 #m-att a{color:inherit;font-weight:700}
 .sc{overflow-y:auto;border-bottom:1px solid var(--bezel);padding-right:8px;scrollbar-width:thin}
 .log{border-top:1px solid var(--bezel);padding:8px 0;display:flex;gap:10px;justify-content:space-between;align-items:center;font-size:13.5px}
-.fine,footer{color:var(--muted);font-size:13px;max-width:80ch}
+.fine,footer{color:var(--muted);font-size:13px}.fine{font-size:11.5px;margin:8px 0;padding:0 4px}
+.log .acts{margin:0}
 footer{margin:16px auto 0;border-top:1px solid var(--bezel);padding-top:10px}
 #say{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ok);color:#0b2417;font-weight:600;padding:10px 16px;border-radius:8px;max-width:90vw}
 [hidden]{display:none!important}
@@ -378,7 +379,7 @@ footer{margin:16px auto 0;border-top:1px solid var(--bezel);padding-top:10px}
 <div class="rig">
 <div class="ggp-nav-row"><nav id="ggpNav" class="ggp-nav" data-ggp-nav="home" aria-label="GeezerGeek Pilot apps"></nav>
 <div class="ggp-lang-switch" role="group" aria-label="Language / Idioma"><button type="button" data-ggp-lang="en" lang="en">English</button><button type="button" data-ggp-lang="es" lang="es">Español</button></div></div>
-<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.16.4</span></div>
+<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.16.5</span></div>
 <div class="purpose"><p class="why" data-s="why"></p><div class="pb"><button type="button" id="share"></button></div></div>
 <p class="hold" id="hold" hidden></p>
 <section class="step"><h2><span class="num">1</span><span data-s="find"></span></h2>

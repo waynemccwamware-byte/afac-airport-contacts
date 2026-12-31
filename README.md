@@ -9,6 +9,7 @@ Netlify publishes `site/` and `netlify/functions/` from `main` on every push. Sh
 - Env var `ADMIN_KEY` (secret): admin link `/#admin=<key>` shows Remove, Restore and Pause posting.
 
 ## Versions
+- v1.16.5 (31-Dec-2026): the Purpose text and the notes at the bottom run full width; the notes are 11.5 px (fine print); See note buttons are centered on their rows.
 - v1.16.4 (31-Dec-2026): pull-downs are full height in Safari; Purpose 12.5 px, airport name 17 px, version 11 px and the title's 4 px inset match the other apps.
 - v1.16.3 (31-Dec-2026): the registered owner is reduced to letters, digits and hyphens in the subject and the suggested PDF file name.
 - v1.16.2 (31-Dec-2026): the AFAC listing has one line, between Comandancia and Inspectors, and less height; vote counts sit beside the buttons.

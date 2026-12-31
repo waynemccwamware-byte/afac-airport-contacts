@@ -104,9 +104,11 @@ label input,label select{margin-top:3px;color:var(--text)}
 .try{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
 .try button{font-size:13px;min-height:36px;padding:3px 10px}
 /* Compose Email to AFAC pop-up */
-#mail{width:min(1100px,calc(100vw - 16px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;padding:0 14px 14px;background:var(--panel);color:var(--text);border:1px solid var(--hi);border-radius:10px;box-shadow:0 20px 60px #000a}
+/* clear of the iPhone clock and home bar where the page runs under them */
+#mail{--it:env(safe-area-inset-top,0px);--ib:env(safe-area-inset-bottom,0px);--il:env(safe-area-inset-left,0px);--ir:env(safe-area-inset-right,0px);inset:var(--it) var(--ir) var(--ib) var(--il);margin:auto;width:min(1100px,100vw - 16px - var(--il) - var(--ir));max-width:none;max-height:calc(100dvh - 24px - var(--it) - var(--ib));overflow:auto;overscroll-behavior:contain;padding:0 14px 14px;background:var(--panel);color:var(--text);border:1px solid var(--hi);border-radius:10px;box-shadow:0 20px 60px #000a}
 #mail::backdrop{background:#000a}
 #mail .mh{position:sticky;top:0;z-index:2;background:var(--panel);display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 -14px;padding:6px 6px 6px 14px;border-bottom:1px solid var(--bezel)}
+#mail .dmore{position:sticky;bottom:-14px;height:0;z-index:2;margin:0 -14px}.dmore.hasmore::before{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(transparent,var(--panel));pointer-events:none}#mail .mb{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:6px 16px;border-color:var(--amber);border-radius:18px;background:var(--bg);color:var(--amber);white-space:nowrap;box-shadow:0 4px 14px #000a}#mail .mb[hidden]{display:none}
 #mail h2{font-size:17px;font-weight:600;margin:0}
 #mail fieldset{border:0;margin:10px 0 0;padding:0}
 #mail legend{font-size:15px;font-weight:600;color:var(--amber);padding:0;margin-bottom:6px}
@@ -154,7 +156,7 @@ footer{margin:16px auto 0;border-top:1px solid var(--bezel);padding-top:10px}
 <div class="rig">
 <div class="ggp-nav-row"><nav id="ggpNav" class="ggp-nav" data-ggp-nav="home" aria-label="GeezerGeek Pilot apps"></nav>
 <div class="ggp-lang-switch" role="group" aria-label="Language / Idioma"><button type="button" data-ggp-lang="en" lang="en">English</button><button type="button" data-ggp-lang="es" lang="es">Español</button></div></div>
-<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.17</span></div>
+<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.18</span></div>
 <div class="purpose"><p class="why" data-s="why"></p><div class="pb"><button type="button" id="share"></button></div></div>
 <p class="hold" id="hold" hidden></p>
 <section class="step"><h2><span class="num">1</span><span data-s="find"></span></h2>

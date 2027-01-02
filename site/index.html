@@ -149,6 +149,7 @@ footer{margin:16px auto 0;border-top:1px solid var(--bezel);padding-top:10px}
 [hidden]{display:none!important}
 @media(max-width:560px){body{padding-top:calc(20px + env(safe-area-inset-top,0px))}.step{padding:8px 10px}}@media(max-width:760px){.row .rep{text-align:left}.row .vote{flex-direction:row;flex-wrap:wrap;margin-top:3px}#card summary{min-height:44px}.step .row button{min-height:36px}.row .acts{justify-content:flex-start}.row{grid-template-columns:1fr}form{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+html.emb body{padding:0;background:var(--panel)}html.emb body>*:not(#mail){display:none!important}html.emb #mail{inset:0;width:100%;height:100%;max-height:none;border:0;border-radius:0;box-shadow:none}html.emb #mail::backdrop{background:var(--panel)}
 </style>
 <!-- GGP-FOOTER-CSS START v1.25 · 30-Dec-2026 · shared footer styles + language core, App Conventions §5b · master: Control Panel repo tools/ggp-footer -->
 <script>
@@ -381,7 +382,7 @@ footer{margin:16px auto 0;border-top:1px solid var(--bezel);padding-top:10px}
 <div class="rig">
 <div class="ggp-nav-row"><nav id="ggpNav" class="ggp-nav" data-ggp-nav="home" aria-label="GeezerGeek Pilot apps"></nav>
 <div class="ggp-lang-switch" role="group" aria-label="Language / Idioma"><button type="button" data-ggp-lang="en" lang="en">English</button><button type="button" data-ggp-lang="es" lang="es">Español</button></div></div>
-<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.20</span></div>
+<div class="top"><h1 data-s="title"></h1><span class="ver mono">v1.21</span></div>
 <div class="purpose"><p class="why" data-s="why"></p><div class="pb"><button type="button" id="share"></button></div></div>
 <p class="hold" id="hold" hidden></p>
 <section class="step"><h2><span class="num">1</span><span data-s="find"></span></h2>
@@ -557,7 +558,12 @@ const codeAt=h=>{let i=DATA.findIndex(a=>a.id===h||a.o===h);if(i<0)i=DATA.findIn
 const byHash=()=>{const h=decodeURIComponent(location.hash.slice(1)).toUpperCase();return h?codeAt(h):-1};
 if(/^#admin=/.test(location.hash)){put('adm',location.hash.slice(7));history.replaceState(null,'',location.pathname+location.search)}
 let admin=get('adm',''),votes=get('votes',{}),mine=get('mine',{}),notes=[],tally={},paused=false,gone=[],loaded=0;
-let cur=byHash();if(cur<0){const l=get('last','GDL');cur=l===''?-1:Math.max(0,DATA.findIndex(a=>a.id===l))}   // -1 = no airport (cleared with the ×)
+// opened from another GeezerGeek app (the Checklist for Flying Outside the USA) at the email pop-up: #mail=aiu&ap=MMPE&tail=N123AB&date=2027-02-11...
+// The details are in the part of the address that browsers don't send to any server, and are taken out of it at once. po = that app's address: the page is in its pop-up (html.emb), shows only the email, and reports back to it
+const IN=/^#mail=(aiu|fp)\b/.test(location.hash)?Object.fromEntries(new URLSearchParams(location.hash.slice(1))):null;
+if(IN){history.replaceState(null,'',location.pathname+location.search);if(window===window.parent||!/^https:\/\/(checklist-outside-usa|geezer-geek-pilot-control-panel)\.netlify\.app$|^http:\/\/localhost:\d+$/.test(IN.po||''))delete IN.po;else document.documentElement.classList.add('emb')}
+const tell=(t,o)=>{if(IN?.po)parent.postMessage({afac:t,...o},IN.po)};
+let cur=IN?codeAt(String(IN.ap||'').toUpperCase()):byHash();if(cur<0&&!IN){const l=get('last','GDL');cur=l===''?-1:Math.max(0,DATA.findIndex(a=>a.id===l))}   // -1 = no airport (cleared with the ×)
 const A=()=>DATA[cur],of=id=>DATA.find(a=>a.id===id);
 // ---- shared notes
 async function api(op,body){
@@ -706,13 +712,13 @@ document.title=L.title;document.querySelectorAll('[data-s]').forEach(e=>{const v
 PK.q.placeholder=L.search;$('email').placeholder=(es?'p. ej. ':'e.g. ')+'nombre.apellido@afac.gob.mx';PK.q.setAttribute('aria-label',L.find);$('x').setAttribute('aria-label',L.clr);$('post').textContent=L.post;$('share').textContent=L.share;
 // ---- "Compose Email to AFAC" pop-up. Builds the email in the page and hands it to the pilot's own email app (mailto); nothing is sent to our server.
 // The emails are always Spanish and English, whatever language the page is in. Remembered on this device only: MK fields below.
-const M=es?{btn:'Redactar correo a la AFAC',which:'¿Qué correo?',aiu:'Solicitud de AIU',fp:'Plan de Vuelo (Enhanced)',gen:'General',detG:'Tu mensaje',doc:'Cómo presentarlo (en inglés)',subjL:'Asunto',es:'Mensaje en español',en:'Mensaje en inglés',either:'basta con uno de los dos',tr:'Traducir al español',tring:'Traduciendo…',trn:'Lo traduce un servicio de IA. No guardamos el mensaje.',trq:'¿Reemplazar tu texto en español?',trok:'<b>Traducción automática:</b> revísala antes de enviar.',trold:'<b>El mensaje en inglés cambió</b> después de traducirlo. Tradúcelo de nuevo o corrige el español.',trE:{mine:'Ya usaste tus 10 traducciones de hoy. Puedes escribir el español tú mismo o enviar solo el inglés.',day:'Se alcanzó el límite de traducciones de hoy en la app. Puedes enviar solo el inglés.',fail:'No se pudo traducir. Intenta de nuevo o envía solo el inglés.'},det:'Datos del vuelo',tail:'Matrícula',pilot:'Nombre del piloto',org:'Organización',opt:'opcional',orgH:'Organización',owner:'Propietario registrado',route:'Ruta: salida y luego cada aterrizaje',date:'Fecha de llegada',dateF:'Fecha de vuelo',time:'Hora est. llegada (local)',next:'Vuelo a {0}',pax:'Pasajeros (con comas)',sig:'Tu teléfono',mail:'Tu correo electrónico',hum:'Son vuelos humanitarios',nw:'Obtendré una AIU nueva al llegar (AOE)',
+const M=es?{btn:'Redactar correo a la AFAC',which:'¿Qué correo?',aiu:'Solicitud de AIU',fp:'Plan de Vuelo (Enhanced)',gen:'General',detG:'Tu mensaje',doc:'Cómo presentarlo (en inglés)',subjL:'Asunto',es:'Mensaje en español',en:'Mensaje en inglés',either:'basta con uno de los dos',tr:'Traducir al español',tring:'Traduciendo…',trn:'Lo traduce un servicio de IA. No guardamos el mensaje.',trq:'¿Reemplazar tu texto en español?',trok:'<b>Traducción automática:</b> revísala antes de enviar.',trold:'<b>El mensaje en inglés cambió</b> después de traducirlo. Tradúcelo de nuevo o corrige el español.',trE:{mine:'Ya usaste tus 10 traducciones de hoy. Puedes escribir el español tú mismo o enviar solo el inglés.',day:'Se alcanzó el límite de traducciones de hoy en la app. Puedes enviar solo el inglés.',fail:'No se pudo traducir. Intenta de nuevo o envía solo el inglés.'},det:'Datos del vuelo',tail:'Matrícula',pilot:'Nombre del piloto',org:'Organización',opt:'opcional',orgH:'Organización',owner:'Propietario registrado',route:'Ruta: salida y luego cada aterrizaje',date:'Fecha de llegada',dateF:'Fecha de vuelo',time:'Hora est. llegada (local)',next:'Vuelo a {0}',pax:'Pasajeros (con comas)',sig:'Tu teléfono',mail:'Tu correo electrónico',ltr:'El avión no está a mi nombre: va la carta del propietario',hum:'Son vuelos humanitarios',nw:'Obtendré una AIU nueva al llegar (AOE)',
 who:'¿A quién?',sticky:'Notas adhesivas',formal:'Directorio AFAC',insp:'Inspectores',posC:'Quizá no lo revisen con regularidad',hq:'Oficinas centrales de la AFAC',left:'Un piloto reporta que ya no está',changed:'Un piloto reporta otro correo',none:'Sin correos para este aeropuerto.',noap:'{0}: no está en este directorio.',notin:'<b>La ruta no incluye {0}.</b> Agrégalo a la ruta para completar la salida.',moved:'<b>Este correo va a {0}</b>, tu primer aterrizaje en la ruta, no a {1}.',
-prev:'Tu correo',more:'Hay más abajo ↓',to:'Para',subj:'Asunto',blanks:'<b>Falta completar:</b> {0}. Hazlo en el formulario o en tu correo.',att:'<b>Adjunta tú mismo un PDF</b> con estos documentos (la app no puede adjuntarlo):',attF:'<b>Adjunta los PDF combinados</b> (la app no puede adjuntarlos), con:',fn:'Nombre del archivo:',open:'Abrir en mi app de correo',cp:'Copiar:',cTo:'Direcciones',cS:'Asunto',cB:'Mensaje',cN:'Copiar nombre',done:'Copiado',pick:'Elige al menos una dirección.',long:'Este correo es largo y algunas apps de Windows lo cortan. Si falta texto, usa Copiar.',after:'¿No se abre nada? Usa Copiar. Si un correo rebota, toca "No funcionó" en ese contacto.',mem:'solo en este dispositivo',close:'Cerrar',cal:'Calendario',badD:'Escribe una fecha como 15-mar-2027.',past:'Esa fecha ya pasó.',dp:'dd-mmm-aaaa',ex:'15-mar-2027',eg:'p. ej. ',
+prev:'Tu correo',more:'Hay más abajo ↓',to:'Para',subj:'Asunto',blanks:'<b>Falta completar:</b> {0}. Hazlo en el formulario o en tu correo.',att:'<b>Adjunta tú mismo un PDF</b> con estos documentos (la app no puede adjuntarlo):',attF:'<b>Adjunta los PDF combinados</b> (la app no puede adjuntarlos), con:',fn:'Nombre del archivo:',open:'Abrir en mi app de correo',cp:'Copiar:',cTo:'Direcciones',cS:'Asunto',cB:'Mensaje',cN:'Copiar nombre',done:'Copiado',pick:'Elige al menos una dirección.',long:'Este correo es largo y algunas apps de Windows lo cortan. Si falta texto, usa Copiar.',after:'¿No se abre nada? Usa Copiar. Si un correo rebota, toca "No funcionó" en ese contacto.',mem:'solo en este dispositivo',memc:'guardados con su Checklist, menos los pasajeros',close:'Cerrar',cal:'Calendario',badD:'Escribe una fecha como 15-mar-2027.',past:'Esa fecha ya pasó.',dp:'dd-mmm-aaaa',ex:'15-mar-2027',eg:'p. ej. ',
 b:{subj:'ASUNTO',msg:'MENSAJE',tail:'MATRÍCULA',pilot:'NOMBRE DEL PILOTO',org:'ORGANIZACIÓN',owner:'PROPIETARIO',route:'RUTA',date:'FECHA',next:'FECHA DEL SIGUIENTE VUELO',time:'HORA',from:'AEROPUERTO DE SALIDA',sig:'TELÉFONO',email:'CORREO DEL PILOTO'}}
-:{btn:'Compose Email to AFAC',which:'Which email?',aiu:'AIU application',fp:'Enhanced AFAC Flight Plan',gen:'General',detG:'Your message',doc:'How to file',subjL:'Subject',es:'Message in Spanish',en:'Message in English',either:'either one is enough',tr:'Translate to Spanish',tring:'Translating…',trn:'An AI service translates it. We don’t keep the message.',trq:'Replace your Spanish text?',trok:'<b>Machine translation:</b> please check it before you send.',trold:'<b>The English changed</b> after it was translated. Translate again, or correct the Spanish.',trE:{mine:'You’ve used your 10 translations for today. You can write the Spanish yourself or send just the English.',day:'The app has reached its translation limit for today. You can send just the English.',fail:'The translation didn’t go through. Try again, or send just the English.'},det:'Flight details',tail:'Tail number',pilot:'Pilot name',org:'Organization',opt:'optional',orgH:'Organization',owner:'Registered owner',route:'Route: departure, then each landing',date:'Arrival date',dateF:'Flight date',time:'Est arrival time (local)',next:'On to {0}',pax:'Passengers (use commas)',sig:'Your phone',mail:'Your email address',hum:'These are humanitarian flights',nw:'Getting a new AIU on arrival (AOE)',
+:{btn:'Compose Email to AFAC',which:'Which email?',aiu:'AIU application',fp:'Enhanced AFAC Flight Plan',gen:'General',detG:'Your message',doc:'How to file',subjL:'Subject',es:'Message in Spanish',en:'Message in English',either:'either one is enough',tr:'Translate to Spanish',tring:'Translating…',trn:'An AI service translates it. We don’t keep the message.',trq:'Replace your Spanish text?',trok:'<b>Machine translation:</b> please check it before you send.',trold:'<b>The English changed</b> after it was translated. Translate again, or correct the Spanish.',trE:{mine:'You’ve used your 10 translations for today. You can write the Spanish yourself or send just the English.',day:'The app has reached its translation limit for today. You can send just the English.',fail:'The translation didn’t go through. Try again, or send just the English.'},det:'Flight details',tail:'Tail number',pilot:'Pilot name',org:'Organization',opt:'optional',orgH:'Organization',owner:'Registered owner',route:'Route: departure, then each landing',date:'Arrival date',dateF:'Flight date',time:'Est arrival time (local)',next:'On to {0}',pax:'Passengers (use commas)',sig:'Your phone',mail:'Your email address',ltr:'The airplane isn’t in my own name: the owner’s letter is included',hum:'These are humanitarian flights',nw:'Getting a new AIU on arrival (AOE)',
 who:'Who gets it?',sticky:'Sticky notes',formal:'AFAC listing',insp:'Inspectors',posC:'May not be monitored regularly',hq:'AFAC headquarters',left:'A pilot reports this person has left',changed:'A pilot reports a different email',none:'No email addresses for this airport.',noap:'{0}: not in this directory.',notin:'<b>The route does not include {0}.</b> Add it to the route so the departure can be filled in.',moved:'<b>This email goes to {0}</b>, the first landing on your route, not {1}.',
-prev:'Your email',more:'More below ↓',to:'To',subj:'Subject',blanks:'<b>Still to fill in:</b> {0}. Do it in the form, or in your email.',att:'<b>Attach one PDF yourself</b> (the app cannot) with these documents:',attF:'<b>Attach merged PDF files</b> (the app cannot attach them), including:',fn:'File name:',open:'Open in my email app',cp:'Copy:',cTo:'Addresses',cS:'Subject',cB:'Message',cN:'Copy name',done:'Copied',pick:'Tick at least one address.',long:'This is a long email, and some Windows email apps cut it off. If text is missing, use Copy.',after:'Nothing opens? Use Copy. If an address bounces, tap "Didn\'t work" on that contact.',mem:'saved on this device only',close:'Close',cal:'Calendar',badD:'Type a date like 15-Mar-2027.',past:'That date has passed.',dp:'dd-mmm-yyyy',ex:'15-Mar-2027',eg:'e.g. ',
+prev:'Your email',more:'More below ↓',to:'To',subj:'Subject',blanks:'<b>Still to fill in:</b> {0}. Do it in the form, or in your email.',att:'<b>Attach one PDF yourself</b> (the app cannot) with these documents:',attF:'<b>Attach merged PDF files</b> (the app cannot attach them), including:',fn:'File name:',open:'Open in my email app',cp:'Copy:',cTo:'Addresses',cS:'Subject',cB:'Message',cN:'Copy name',done:'Copied',pick:'Tick at least one address.',long:'This is a long email, and some Windows email apps cut it off. If text is missing, use Copy.',after:'Nothing opens? Use Copy. If an address bounces, tap "Didn\'t work" on that contact.',mem:'saved on this device only',memc:'kept with your Checklist, except passengers',close:'Close',cal:'Calendar',badD:'Type a date like 15-Mar-2027.',past:'That date has passed.',dp:'dd-mmm-yyyy',ex:'15-Mar-2027',eg:'e.g. ',
 b:{subj:'SUBJECT',msg:'MESSAGE',tail:'TAIL NUMBER',pilot:'PILOT NAME',org:'ORGANIZATION',owner:'REGISTERED OWNER',route:'ROUTE',date:'DATE',next:'ONWARD FLIGHT DATE',time:'TIME',from:'DEPARTURE AIRPORT',sig:'PHONE',email:'PILOT EMAIL'}};
 const HQ={fp:['coordinacion.safety@afac.gob.mx']},MK=['tail','pilot','org','owner','sig','email','time'];
 const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],mon3={es:MES.map(m=>m.slice(0,3)),en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']};
@@ -784,6 +790,8 @@ const here=()=>{const r=legs(),T=target(),i=r.findIndex((c,j)=>(j>0||r.length===
 const DIV='-------------------- English --------------------';
 const DOCS={es:['Licencia de piloto','Certificado médico del piloto','Certificado de matrícula','Certificado de aeronavegabilidad','Registro del ELT 406','Comprobante de seguro con cobertura en México','LOPA y datos de la aeronave'],
 en:['Pilot license','Pilot medical','Registration','Airworthiness certificate','406 ELT registration','Insurance (binder) showing coverage in Mexico','LOPA and aircraft details']};
+// with the AIU application, when the airplane is registered to a company, a club or another person
+const OWN={es:'Carta de autorización del propietario (notariada)',en:'Owner’s permission letter (notarized)'};
 // what goes with the Enhanced AFAC Flight Plan, in the filing order; the details are in Wayne's Google Doc behind "How to file"
 const FDOCS=es?['AIU','Recibo de la AIU','Matrícula','Aeronavegabilidad','Seguro','Licencia de piloto','Certificado médico del piloto','LOPA / plano de cabina','Manifiesto de pasajeros','Plan de vuelo de cada tramo']
 :['AIU','AIU receipt','Registration','Airworthiness','Insurance','Pilot license','Pilot medical','LOPA / cabin layout','Passenger manifest','Flight plan for each leg'];
@@ -794,8 +802,8 @@ function draft(){
   const tail=or(mv('tail').toUpperCase().replace(/\s+/g,''),'tail'),pilot=or(mv('pilot'),'pilot'),org=mv('org'),d=dv('date'),sig=or(mv('sig'),'sig')+'\n'+or(mv('email'),'email'),a=target(),hum=$('m-hum').checked;
   if(mk==='aiu'){
     const px=mv('pax').split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean),h=here(),at=codeName(a)+' ('+a.n+')',from=or(h.from,'from'),t=or(mv('time'),'time'),nd=dv('next'),o=org?` (${org})`:'';
-    const when=(v,l,k)=>v?dow(v,l)+' '+dmy(v,l):or('',k||'date'),docs=(l,p,q)=>DOCS[l].map(x=>'- '+x).join('\n')+`; 1 ${p} (${pilot})`+(px.length?`, ${px.length} ${q}${px.length===1?'':'s'} (${px.join(', ')})`:'');
-    return{s:`Solicitud de AIU / AIU Application: ${tail}, llegada ${d?dmy(d,'es'):or('','date')}`,docs:DOCS[es?'es':'en'],b:`Hola,
+    const when=(v,l,k)=>v?dow(v,l)+' '+dmy(v,l):or('',k||'date'),docs=(l,p,q)=>[...DOCS[l],...($('m-ltr').checked?[OWN[l]]:[])].map(x=>'- '+x).join('\n')+`; 1 ${p} (${pilot})`+(px.length?`, ${px.length} ${q}${px.length===1?'':'s'} (${px.join(', ')})`:'');
+    return{s:`Solicitud de AIU / AIU Application: ${tail}, llegada ${d?dmy(d,'es'):or('','date')}`,docs:[...DOCS[es?'es':'en'],...($('m-ltr').checked?[OWN[es?'es':'en']]:[])],f:IN?.file||'',b:`Hola,
 
 Soy ${pilot}${o} y me gustaría solicitar su ayuda para procesar la Autorización de Internación Única (AIU) para ${tail}, válida para salida/reentrada dentro de 180 días.
 
@@ -879,7 +887,7 @@ function preview(){
   $('m-open').href=to.length?u:'';$('m-open').classList.toggle('dis',!to.length);$('m-open').setAttribute('aria-disabled',!to.length);
   const h=here(),w=[];if(mk==='gen'&&T0.es&&mv('es')){if(mv('en')!==T0.en)w.push(M.trold);else if(mv('es')===T0.es)w.push(M.trok)}if(!T0.busy)$('m-tr').disabled=!mv('en');const T=target(),full=a=>E(codeName(a)+' '+a.n);if(mk==='aiu'&&T!==A())w.push(fill(M.moved,[full(T),full(A())]));else if(mk==='aiu'&&h.r.length&&h.i<0)w.push(fill(M.notin,[full(T)]));const bl=[...new Set([...raw.matchAll(/\u0001([^\u0002]*)\u0002/g)].map(m=>'['+m[1]+']'))];if(bl.length)w.push(fill(M.blanks,[bl.join(', ')]));if(/Windows/.test(navigator.userAgent)&&u.length>2000)w.push(M.long);
   $('m-warn').innerHTML=w.map(t=>`<li>${t}</li>`).join('');
-  $('m-att').hidden=mk==='gen';$('m-att').innerHTML=mk==='gen'?'':mk==='aiu'?`${M.att} ${E(o.docs.join(' · '))}`:`${M.attF} ${E(FDOCS.join(', '))}. <a href="${HOW}" target="_blank" rel="noopener">${M.doc}</a><br>${M.fn} <span class="em">${E(plain(o.f))}</span> <button type="button" data-c="f">${M.cN}</button>`;
+  $('m-att').hidden=mk==='gen';$('m-att').innerHTML=mk==='gen'?'':mk==='aiu'?`${M.att} ${E(o.docs.join(' · '))}${o.f?`<br>${M.fn} <span class="em">${E(o.f)}</span> <button type="button" data-c="f">${M.cN}</button>`:''}`:`${M.attF} ${E(FDOCS.join(', '))}. <a href="${HOW}" target="_blank" rel="noopener">${M.doc}</a><br>${M.fn} <span class="em">${E(plain(o.f))}</span> <button type="button" data-c="f">${M.cN}</button>`;
   const nx=mk==='aiu'?h.next:'';$('m-lnext').hidden=!nx;$('m-g').classList.toggle('nx',!!nx);$('m-lnext').querySelector('span').textContent=fill(M.next,[nx]);
 }
 // ---- English to Spanish (netlify/functions/translate.mjs). T0 = the last translation: the English it came from, what came back, the pilot's own subject
@@ -899,7 +907,7 @@ async function translate(){
 }
 function shape(){
   const f=mk==='fp',gen=mk==='gen',H=$('m-hum').checked;D.querySelectorAll('[name=mk]').forEach(r=>r.checked=r.value===mk);
-  for(const i of['ltime','lpax'])$('m-'+i).hidden=f||gen;$('m-lroute').hidden=$('m-ldate').hidden=gen;for(const i of['lsubj','les','len'])$('m-'+i).hidden=!gen;$('m-dt').textContent=gen?M.detG:M.det;$('m-dn').hidden=gen;$('m-lowner').hidden=$('m-lnew').hidden=!f;$('m-lhum').hidden=gen;$('m-org').placeholder=H?'':M.opt;$('m-lorg').hidden=gen||f&&!H;$('m-g').classList.toggle('fp',f);$('m-g').classList.toggle('hu',f&&H);
+  for(const i of['ltime','lpax'])$('m-'+i).hidden=f||gen;$('m-lroute').hidden=$('m-ldate').hidden=gen;for(const i of['lsubj','les','len'])$('m-'+i).hidden=!gen;$('m-dt').textContent=gen?M.detG:M.det;$('m-dn').hidden=gen;$('m-lowner').hidden=$('m-lnew').hidden=!f;$('m-lltr').hidden=f||gen;$('m-lhum').hidden=gen;$('m-org').placeholder=H?'':M.opt;$('m-lorg').hidden=gen||f&&!H;$('m-g').classList.toggle('fp',f);$('m-g').classList.toggle('hu',f&&H);
   $('m-lorg').firstElementChild.textContent=f?M.orgH:M.org;$('m-ldate').querySelector('span').textContent=f?M.dateF:M.date;
   people();preview();
 }
@@ -913,7 +921,7 @@ function mailOpen(){
 const dateF=(k,c)=>`<div class="${c}" id="m-l${k}"><label for="m-${k}"><span></span><span id="m-w${k}"></span></label><span class="datef"><input id="m-${k}" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${M.dp}" aria-describedby="m-h${k}"><span class="cal"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><input type="date" tabindex="-1" data-for="${k}" aria-label="${M.cal}"></span></span><small class="dh" id="m-h${k}" aria-live="polite"></small></div>`;
 D.innerHTML=`<div class="mh"><h2>${M.btn}: <span id="m-ap"></span></h2><button type="button" id="m-x" aria-label="${M.close}">×</button></div>
 <div class="cols"><div><fieldset><legend>${M.which}</legend><div class="two">${['aiu','fp','gen'].map(k=>`<label class="ck"><input type="radio" name="mk" value="${k}"><span><b>${M[k]}</b></span></label>`).join('')}</div></fieldset>
-<fieldset><legend><span id="m-dt"></span> <small id="m-dn">(${M.mem})</small></legend><div class="mg" id="m-g">
+<fieldset><legend><span id="m-dt"></span> <small id="m-dn">(${IN?.po?M.memc:M.mem})</small></legend><div class="mg" id="m-g">
 <label class="c6"><span>${M.pilot}</span><input id="m-pilot" maxlength="60" autocomplete="name"></label>
 <label class="c6"><span>${M.sig}</span><input id="m-sig" type="tel" maxlength="60" autocomplete="tel" placeholder="${M.eg}+1 805 555 0100"></label>
 <label class="c4"><span>${M.tail}</span><input id="m-tail" maxlength="10" autocapitalize="characters" spellcheck="false" placeholder="${M.eg}N123AB"></label>
@@ -926,6 +934,7 @@ ${dateF('date','')}
 <label id="m-ltime"><span>${M.time}</span><input id="m-time" maxlength="12"></label>
 ${dateF('next','')}
 <label class="ck" id="m-lhum"><input type="checkbox" id="m-hum"><span>${M.hum}</span></label>
+<label class="ck" id="m-lltr"><input type="checkbox" id="m-ltr"><span>${M.ltr}</span></label>
 <label id="m-lorg"><span></span><input id="m-org" maxlength="60" placeholder="${M.opt}"></label>
 <label class="ck" id="m-lnew"><input type="checkbox" id="m-new"><span>${M.nw}</span></label>
 <label id="m-lpax"><span>${M.pax}</span><input id="m-pax" maxlength="200" placeholder="${M.opt}"></label>
@@ -935,6 +944,7 @@ ${dateF('next','')}
 <div class="acts"><a id="m-open" class="go">${M.open}</a><span class="cpy"><small>${M.cp}</small><button type="button" data-c="to">${M.cTo}</button><button type="button" data-c="s">${M.cS}</button><button type="button" data-c="b">${M.cB}</button></span></div><p class="sub">${M.after}</p></fieldset></div></div>`;
 D.querySelectorAll('input:not([type]),textarea').forEach(e=>{for(const[k,v]of[['data-1p-ignore',''],['data-bwignore',''],['data-lpignore','true'],['data-form-type','other']])e.setAttribute(k,v)});
 MK.forEach(k=>$('m-'+k).value=get('m.'+k,''));{const o=String(get('m.sig','')),m=/\S+@\S+\.\S+/.exec(o);if(m||/\n/.test(o)){const v=o.replace(m?m[0]:'','').trim().replace(/\s*\n\s*/g,', ');$('m-sig').value=v;put('m.sig',v);if(m&&!mv('email')){$('m-email').value=m[0];put('m.email',m[0])}}}   // until v1.10 phone and email shared one box
+$('m-ltr').checked=!!get('m.ltr',0);
 if(!mv('time'))$('m-time').value='11:00';   // a real default, then the last time used
 // more to see below: a fade at the bottom edge while there is more, and a button until about half a screen has been scrolled (App Conventions 3w)
 let seen=0;const MB=document.createElement('div');MB.className='dmore';MB.innerHTML=`<button type="button" class="mb">${M.more}</button>`;D.append(MB);
@@ -944,15 +954,25 @@ D.addEventListener('scroll',more,{passive:true});{const o=new ResizeObserver(mor
 MB.firstChild.onclick=()=>D.scrollBy({top:D.clientHeight*.8,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 D.addEventListener('input',e=>{const t=e.target,k=t.id.slice(2);
   if(t.name==='mk'){mk=t.value;return shape()}if(t.dataset.e){ticks[t.dataset.e]=t.checked;D.querySelectorAll('[data-e]').forEach(x=>{if(x.dataset.e===t.dataset.e)x.checked=t.checked})}
-  if(MK.includes(k))put('m.'+k,t.value);if(k==='hum')return shape();if(k==='route')people();if(t.type==='date'){const x=$('m-'+t.dataset.for);x.value=t.value?dmy(t.value,es?'es':'en'):''}dates(t);preview()});
+  if(MK.includes(k))put('m.'+k,t.value);if(k==='ltr')put('m.ltr',t.checked?1:0);if(IN?.po&&BACK.includes(k))tell('set',{k,v:t.type==='checkbox'?t.checked?'1':'':k==='next'?dv(k):t.value});if(k==='hum')return shape();if(k==='route')people();if(t.type==='date'){const x=$('m-'+t.dataset.for);x.value=t.value?dmy(t.value,es?'es':'en'):''}dates(t);preview()});
 D.addEventListener('change',e=>{const k=e.target.id;if(k==='m-date'||k==='m-next'){const v=parseDay(e.target.value);if(v)e.target.value=dmy(v,es?'es':'en');dates()}});
 D.querySelectorAll('.cal input').forEach(d=>{d.addEventListener('pointerdown',()=>{const k=d.dataset.for,v=dv(k),lo=k==='next'?dv('date'):'';if(lo)d.min=lo;else d.removeAttribute('min');d.value=lo&&v<lo?'':v;d.seed='';if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))if(!d.value&&lo>day(Date.now()))d.value=d.seed=lo});d.addEventListener('input',()=>{d.seed=''},true);d.addEventListener('blur',()=>{const s=d.seed;d.seed='';if(s&&d.value===s)d.dispatchEvent(new Event('input',{bubbles:true}))});d.addEventListener('click',()=>{try{d.showPicker()}catch{}})});
 D.addEventListener('click',async e=>{const b=e.target.closest('button,a');
-  if(e.target===D||b?.id==='m-x')return D.close();if(b?.id==='m-tr')return translate();if(b?.id==='m-open'&&b.getAttribute('aria-disabled')==='true')return e.preventDefault();
+  if(e.target===D||b?.id==='m-x')return D.close();if(b?.id==='m-tr')return translate();if(b?.id==='m-open'&&b.getAttribute('aria-disabled')==='true')return e.preventDefault();if(b?.id==='m-open'&&IN?.po){e.preventDefault();return tell('open',{u:b.href})}
   if(b?.dataset.c){let ok=1;try{await navigator.clipboard.writeText(mOut[b.dataset.c])}catch{ok=0}if(ok){const t=b.dataset.t||(b.dataset.t=b.textContent);b.textContent='✓ '+M.done;setTimeout(()=>b.textContent=t,1600)}}});
 document.addEventListener('click',e=>{if(e.target.closest('[data-mail]'))mailOpen()});
+// arriving from another app (IN, in app.js): its details go in; a blank one leaves what this device remembers. BACK = what that app keeps for next time
+const BACK=['pilot','sig','email','route','time','next','org','hum'];
+function mailIn(){
+  if(cur<0)return tell('noap');
+  if(IN.po)document.body.append(D);   // out of the page that html.emb hides
+  mk=IN.mail;for(const k of['tail','owner','pilot','sig','email','route','time','pax','org'])if(IN[k])$('m-'+k).value=IN[k];
+  for(const k of['date','next'])if(/^\d{4}-\d\d-\d\d$/.test(IN[k]||''))$('m-'+k).value=dmy(IN[k],es?'es':'en');
+  if('ltr'in IN)$('m-ltr').checked=IN.ltr==='1';$('m-hum').checked=IN.hum==='1';
+  mailOpen();tell('ready');D.addEventListener('close',()=>tell('close'));
+}
 
-shut();card();log();formShape();load();
+shut();card();log();formShape();load().finally(()=>{if(IN&&D.open){people();preview()}});if(IN)mailIn();
 fetch('https://tally.yuki.sh/counters/wamware/afac-airport-contacts',{method:'POST'}).catch(()=>{});
 }
 </script>

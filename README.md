@@ -9,6 +9,7 @@ Netlify publishes `site/` and `netlify/functions/` from `main` on every push. Sh
 - Env var `ADMIN_KEY` (secret): admin link `/#admin=<key>` shows Remove, Restore and Pause posting.
 
 ## Versions
+- v1.21 (01-Jan-2027): the email pop-up opens by link with its details filled in, `#mail=aiu&ap=MMPE&tail=...&date=yyyy-mm-dd` (also owner, pilot, sig, email, route, time, pax, next, org, hum, ltr, file), and runs inside the Checklist for Flying Outside the USA (`po`, `html.emb`; see `IN` in app.js and `mailIn` in mail.js). The AIU application's document list can include the owner's letter.
 - v1.20 (31-Dec-2026): every sample value in an empty box starts with "e.g." (App Conventions 3d); date boxes show dd-mmm-yyyy; hints fit their boxes on phones.
 - v1.19 (31-Dec-2026): "More below" stays until about half a screen has been scrolled.
 - v1.18 (31-Dec-2026): the email pop-up shows "More below" and a fade while there is more to scroll to, and keeps clear of the iPhone clock (App Conventions 3w).

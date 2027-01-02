@@ -50,7 +50,12 @@ const codeAt=h=>{let i=DATA.findIndex(a=>a.id===h||a.o===h);if(i<0)i=DATA.findIn
 const byHash=()=>{const h=decodeURIComponent(location.hash.slice(1)).toUpperCase();return h?codeAt(h):-1};
 if(/^#admin=/.test(location.hash)){put('adm',location.hash.slice(7));history.replaceState(null,'',location.pathname+location.search)}
 let admin=get('adm',''),votes=get('votes',{}),mine=get('mine',{}),notes=[],tally={},paused=false,gone=[],loaded=0;
-let cur=byHash();if(cur<0){const l=get('last','GDL');cur=l===''?-1:Math.max(0,DATA.findIndex(a=>a.id===l))}   // -1 = no airport (cleared with the ×)
+// opened from another GeezerGeek app (the Checklist for Flying Outside the USA) at the email pop-up: #mail=aiu&ap=MMPE&tail=N123AB&date=2027-02-11...
+// The details are in the part of the address that browsers don't send to any server, and are taken out of it at once. po = that app's address: the page is in its pop-up (html.emb), shows only the email, and reports back to it
+const IN=/^#mail=(aiu|fp)\b/.test(location.hash)?Object.fromEntries(new URLSearchParams(location.hash.slice(1))):null;
+if(IN){history.replaceState(null,'',location.pathname+location.search);if(window===window.parent||!/^https:\/\/(checklist-outside-usa|geezer-geek-pilot-control-panel)\.netlify\.app$|^http:\/\/localhost:\d+$/.test(IN.po||''))delete IN.po;else document.documentElement.classList.add('emb')}
+const tell=(t,o)=>{if(IN?.po)parent.postMessage({afac:t,...o},IN.po)};
+let cur=IN?codeAt(String(IN.ap||'').toUpperCase()):byHash();if(cur<0&&!IN){const l=get('last','GDL');cur=l===''?-1:Math.max(0,DATA.findIndex(a=>a.id===l))}   // -1 = no airport (cleared with the ×)
 const A=()=>DATA[cur],of=id=>DATA.find(a=>a.id===id);
 // ---- shared notes
 async function api(op,body){
@@ -198,6 +203,6 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now(
 document.title=L.title;document.querySelectorAll('[data-s]').forEach(e=>{const v=L[e.dataset.s];if(e.dataset.s==='why')e.innerHTML=v;else e.textContent=v});
 PK.q.placeholder=L.search;$('email').placeholder=(es?'p. ej. ':'e.g. ')+'nombre.apellido@afac.gob.mx';PK.q.setAttribute('aria-label',L.find);$('x').setAttribute('aria-label',L.clr);$('post').textContent=L.post;$('share').textContent=L.share;
 /*MAIL*/
-shut();card();log();formShape();load();
+shut();card();log();formShape();load().finally(()=>{if(IN&&D.open){people();preview()}});if(IN)mailIn();
 fetch('https://tally.yuki.sh/counters/wamware/afac-airport-contacts',{method:'POST'}).catch(()=>{});
 }

@@ -9,6 +9,7 @@ Netlify publishes `site/` and `netlify/functions/` from `main` on every push. Sh
 - Env var `ADMIN_KEY` (secret): admin link `/#admin=<key>` shows Remove, Restore and Pause posting.
 
 ## Versions
+- v1.25 (02-Jan-2027): Enhanced AFAC Flight Plan: a request letter goes first, the manifest covers the crew, and scans rather than photos (AOPA, 11-Jun-2026; CST Flight Services; notice of May 2026).
 - v1.24 (02-Jan-2027): opened from the Checklist for an Enhanced AFAC Flight Plan, Compose knows the PDF's name and a pending AIU, and the way home also goes to the Mexican airport it leaves from. On its own, nothing changed.
 - v1.23 (01-Jan-2027): inside the Checklist, `gm=1` makes that button Create Gmail draft; the Checklist sends `sh=1` only from phones and tablets.
 - v1.22 (01-Jan-2027): inside the Checklist, an Email with PDF attached button (`sh=1`) hands the addresses, subject and message to the Checklist, which has the PDF and opens the share menu.

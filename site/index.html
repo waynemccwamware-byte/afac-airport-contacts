@@ -792,6 +792,8 @@ const DOCS={es:['Licencia de piloto','Certificado médico del piloto','Certifica
 en:['Pilot license','Pilot medical','Registration','Airworthiness certificate','406 ELT registration','Insurance (binder) showing coverage in Mexico','LOPA and aircraft details']};
 // with the AIU application, when the airplane is registered to a company, a club or another person
 const OWN={es:'Carta de autorización del propietario (notariada)',en:'Owner’s permission letter (notarized)'};
+// it goes before the LOPA, whose line ends with the number of pilots
+const dl=l=>{const d=[...DOCS[l]];if($('m-ltr').checked)d.splice(-1,0,OWN[l]);return d};
 // what goes with the Enhanced AFAC Flight Plan, in the filing order; the details are in Wayne's Google Doc behind "How to file"
 const FDOCS=es?['AIU','Recibo de la AIU','Matrícula','Aeronavegabilidad','Seguro','Licencia de piloto','Certificado médico del piloto','LOPA / plano de cabina','Manifiesto de pasajeros','Plan de vuelo de cada tramo']
 :['AIU','AIU receipt','Registration','Airworthiness','Insurance','Pilot license','Pilot medical','LOPA / cabin layout','Passenger manifest','Flight plan for each leg'];
@@ -802,8 +804,8 @@ function draft(){
   const tail=or(mv('tail').toUpperCase().replace(/\s+/g,''),'tail'),pilot=or(mv('pilot'),'pilot'),org=mv('org'),d=dv('date'),sig=or(mv('sig'),'sig')+'\n'+or(mv('email'),'email'),a=target(),hum=$('m-hum').checked;
   if(mk==='aiu'){
     const px=mv('pax').split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean),h=here(),at=codeName(a)+' ('+a.n+')',from=or(h.from,'from'),t=or(mv('time'),'time'),nd=dv('next'),o=org?` (${org})`:'';
-    const when=(v,l,k)=>v?dow(v,l)+' '+dmy(v,l):or('',k||'date'),docs=(l,p,q)=>[...DOCS[l],...($('m-ltr').checked?[OWN[l]]:[])].map(x=>'- '+x).join('\n')+`; 1 ${p} (${pilot})`+(px.length?`, ${px.length} ${q}${px.length===1?'':'s'} (${px.join(', ')})`:'');
-    return{s:`Solicitud de AIU / AIU Application: ${tail}, llegada ${d?dmy(d,'es'):or('','date')}`,docs:[...DOCS[es?'es':'en'],...($('m-ltr').checked?[OWN[es?'es':'en']]:[])],f:IN?.file||'',b:`Hola,
+    const when=(v,l,k)=>v?dow(v,l)+' '+dmy(v,l):or('',k||'date'),docs=(l,p,q)=>dl(l).map(x=>'- '+x).join('\n')+`; 1 ${p} (${pilot})`+(px.length?`, ${px.length} ${q}${px.length===1?'':'s'} (${px.join(', ')})`:'');
+    return{s:`Solicitud de AIU / AIU Application: ${tail}, llegada ${d?dmy(d,'es'):or('','date')}`,docs:dl(es?'es':'en'),f:IN?.file||'',b:`Hola,
 
 Soy ${pilot}${o} y me gustaría solicitar su ayuda para procesar la Autorización de Internación Única (AIU) para ${tail}, válida para salida/reentrada dentro de 180 días.
 

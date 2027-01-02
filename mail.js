@@ -43,7 +43,7 @@ function target(){
 // where to write: the AIU goes to target(); the flight plan to every Mexican airport landed at on the route
 function stops(){
   if(mk!=='fp')return{list:[target()],miss:[]};
-  const r=legs(),land=r.length>1?r.slice(1):r,list=[],miss=[];
+  const r=legs(),land=r.length>1?r.slice(IN?.po&&!/^MM/.test(r.at(-1))&&/^MM/.test(r[0])?0:1):r,list=[],miss=[];   // from the Checklist, the way home goes to the airport it leaves from too
   land.forEach(c=>{const i=at3(c);if(i>=0&&!DATA[i].id.startsWith('R-')){if(!list.includes(DATA[i]))list.push(DATA[i])}else if(/^(MM|X)|^[A-Z]{3}$/.test(c)&&!miss.includes(c))miss.push(c)});
   return{list:r.length?list:[A()],miss};
 }
@@ -93,7 +93,7 @@ function draft(){
   if(mk==='aiu'){
     const px=mv('pax').split(/[,;\n]+/).map(s=>s.trim()).filter(Boolean),h=here(),at=codeName(a)+' ('+a.n+')',from=or(h.from,'from'),t=or(mv('time'),'time'),nd=dv('next'),o=org?` (${org})`:'';
     const when=(v,l,k)=>v?dow(v,l)+' '+dmy(v,l):or('',k||'date'),docs=(l,p,q)=>dl(l).map(x=>'- '+x).join('\n')+`; 1 ${p} (${pilot})`+(px.length?`, ${px.length} ${q}${px.length===1?'':'s'} (${px.join(', ')})`:'');
-    return{s:`Solicitud de AIU / AIU Application: ${tail}, llegada ${d?dmy(d,'es'):or('','date')}`,docs:dl(es?'es':'en'),f:IN?.file||'',b:`Hola,
+    return{s:`Solicitud de AIU / AIU Application: ${tail}, llegada ${d?dmy(d,'es'):or('','date')}`,docs:dl(es?'es':'en'),f:IN?.mail==='aiu'&&IN.file||'',b:`Hola,
 
 Soy ${pilot}${o} y me gustaría solicitar su ayuda para procesar la Autorización de Internación Única (AIU) para ${tail}, válida para salida/reentrada dentro de 180 días.
 
@@ -140,7 +140,7 @@ As always, I'm very grateful for your assistance!`};
   // a new AIU is issued at the airport of entry: the first landing on the route that is in Mexico
   const nw=$('m-new').checked,lg=legs(),ae=(lg.length>1?lg.slice(1):lg).find(c=>/^MM/.test(c)||at3(c)>=0)||'',aoe=ae?` (${ae})`:'';
   const o=or(org,'org'),own=or(fn(mv('owner')),'owner'),r=or(legs().join('-'),'route'),[y,m,dd]=d.split('-'),ds=d?dd+MES[m-1]+y:or('','date');
-  return{s:`${ds} / ${tail} / ${own} / ${r}`,f:`${or(fn(mv('tail').toUpperCase().replace(/\s+/g,'')),'tail')}_${own}_${r}_${ds}`,b:`Hola,
+  return{s:`${ds} / ${tail} / ${own} / ${r}`,docs:FDOCS,f:IN?.po&&IN.mail==='fp'&&IN.file||`${or(fn(mv('tail').toUpperCase().replace(/\s+/g,'')),'tail')}_${own}_${r}_${ds}`,b:`Hola,
 
 Por medio del presente, enviamos para revisión documental los planes de vuelo adjuntos, correspondientes a vuelos privados${hum?' con fines humanitarios':''} bajo la Parte 91 de la FAA.
 ${hum?`
@@ -177,7 +177,7 @@ function preview(){
   $('m-open').href=to.length?u:'';$('m-open').classList.toggle('dis',!to.length);$('m-open').setAttribute('aria-disabled',!to.length);
   const h=here(),w=[];if(mk==='gen'&&T0.es&&mv('es')){if(mv('en')!==T0.en)w.push(M.trold);else if(mv('es')===T0.es)w.push(M.trok)}if(!T0.busy)$('m-tr').disabled=!mv('en');const T=target(),full=a=>E(codeName(a)+' '+a.n);if(mk==='aiu'&&T!==A())w.push(fill(M.moved,[full(T),full(A())]));else if(mk==='aiu'&&h.r.length&&h.i<0)w.push(fill(M.notin,[full(T)]));const bl=[...new Set([...raw.matchAll(/\u0001([^\u0002]*)\u0002/g)].map(m=>'['+m[1]+']'))];if(bl.length)w.push(fill(M.blanks,[bl.join(', ')]));if(/Windows/.test(navigator.userAgent)&&u.length>2000)w.push(M.long);
   $('m-warn').innerHTML=w.map(t=>`<li>${t}</li>`).join('');
-  $('m-att').hidden=mk==='gen';$('m-att').innerHTML=mk==='gen'?'':mk==='aiu'?`${IN?.po&&(IN.gm==='1'||IN.sh==='1')?M.atts.replace('{0}',IN.gm==='1'?M.gm:M.sh):M.att} ${E(o.docs.join(' · '))}${o.f?`<br>${M.fn} <span class="em">${E(o.f)}</span> <button type="button" data-c="f">${M.cN}</button>`:''}`:`${M.attF} ${E(FDOCS.join(', '))}. <a href="${HOW}" target="_blank" rel="noopener">${M.doc}</a><br>${M.fn} <span class="em">${E(plain(o.f))}</span> <button type="button" data-c="f">${M.cN}</button>`;
+  $('m-att').hidden=mk==='gen';$('m-att').innerHTML=mk==='gen'?'':mk==='aiu'||IN?.po&&IN.mail==='fp'&&IN.file?`${IN?.po&&(IN.gm==='1'||IN.sh==='1')?M.atts.replace('{0}',IN.gm==='1'?M.gm:M.sh):M.att} ${E(o.docs.join(' · '))}${o.f?`<br>${M.fn} <span class="em">${E(plain(o.f))}</span> <button type="button" data-c="f">${M.cN}</button>`:''}`:`${M.attF} ${E(FDOCS.join(', '))}. <a href="${HOW}" target="_blank" rel="noopener">${M.doc}</a><br>${M.fn} <span class="em">${E(plain(o.f))}</span> <button type="button" data-c="f">${M.cN}</button>`;
   const nx=mk==='aiu'?h.next:'';$('m-lnext').hidden=!nx;$('m-g').classList.toggle('nx',!!nx);$('m-lnext').querySelector('span').textContent=fill(M.next,[nx]);
 }
 // ---- English to Spanish (netlify/functions/translate.mjs). T0 = the last translation: the English it came from, what came back, the pilot's own subject
@@ -258,6 +258,6 @@ function mailIn(){
   if(IN.po)document.body.append(D);   // out of the page that html.emb hides
   mk=IN.mail;for(const k of['tail','owner','pilot','sig','email','route','time','pax','org'])if(IN[k])$('m-'+k).value=IN[k];
   for(const k of['date','next'])if(/^\d{4}-\d\d-\d\d$/.test(IN[k]||''))$('m-'+k).value=dmy(IN[k],es?'es':'en');
-  if('ltr'in IN)$('m-ltr').checked=IN.ltr==='1';$('m-hum').checked=IN.hum==='1';
+  if('ltr'in IN)$('m-ltr').checked=IN.ltr==='1';$('m-hum').checked=IN.hum==='1';$('m-new').checked=IN.nw==='1';
   mailOpen();tell('ready');D.addEventListener('close',()=>tell('close'));
 }
